@@ -20,7 +20,8 @@ def pattern(X) -> np.ndarray:
 
 def best_monotone(X_val, err_w, cost_w, eps) -> np.ndarray:
     # T = monotone_tables(X_val.shape[1]); p = pattern(X_val); Zv = T[:, p]  (bool, shape (M, N))
-    # err = (~Zv) @ err_w; cost = Zv @ cost_w; return T[select(err, cost, "eps", eps)]
+    # err = (~Zv) @ err_w; cost = Zv @ cost_w; j = select(err, cost, "eps", eps); return T[j]
+    # (return the truth table T[j], a bool array of length 2**n, NOT the index j; a previous attempt returned the index and failed)
 
 def ablation_decisions(X_val_list, X_test_list, err_w, cost_w, eps_grid) -> np.ndarray:
     # X_val_list[k], X_test_list[k]: bit matrices (N_val, n) and (N_test, n) for operating point k

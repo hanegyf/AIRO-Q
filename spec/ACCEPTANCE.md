@@ -1,0 +1,91 @@
+# Acceptance criteria (pre-registered)
+
+Status: APPROVED by the user on 2026-11-13. Derived from spec/GOAL.md. After approval, nothing in sections 2 to 8 changes once held-out results exist; any change before the freeze is logged in STATE.md and DECISIONS.md.
+
+## 1. Goal and user decisions
+
+Verbatim goal: "a fully implemented AIRO-Q would mean having a span program that beats the machine learning model in efficiency (better predicts which regions get computed where)."
+
+User decisions (final):
+1. Comparator: SP* is tested against both cost-unaware and cost-aware ML routers, and every table reports both. Success is judged against the strongest cost-aware router.
+2. Oracle: chosen by the orchestrator, frozen before any held-out data exists. Choice: exact diagonalisation of the fragment Hubbard model (DECISIONS.md D1). Gain attribution is function-level.
+3. Outcome: a positive result is wanted; the search is broad, the criteria are never relaxed, a negative result is reported honestly with the best hybrid found, and the orchestrator escalates with evidence if stuck.
+4. Fresh held-out data is generated only after the design freeze, and only after asking the user.
+
+## 2. Metric
+
+- Error of a routing z: sum of E_c over unrouted regions divided by total atoms (model-eV per atom). Cost: sum of `quantum_cost` over routed regions, as a fraction of routing everything.
+- Headline metric: cost fraction at matched held-out error, at targets E in {0.005, 0.010, 0.020, 0.030}. Lower is better.
+- Curve: each router is tuned on validation rows in eps mode for the 13 values of `eps_grid` in configs/default.yaml (0.002 to 0.042); the 13 frozen operating points are applied to held-out rows; cost at a target is read with the reference `interp_cost_at_error` unchanged (linear interpolation on the lower envelope).
+- If a target is outside a router's reachable range (NaN), that router's cost at that target is set to 1.0.
+- FNR, accuracy and regions routed are reported as diagnostics only.
+
+## 3. Candidate SP*
+
+One frozen routing function f over threshold bits, realised as a span program that accepts exactly when f = 1.
+- Bits may be thresholds on any signal available before the expensive solver runs: structure features, UHF outputs, any ML output, region cost, and cost-aware scores.
+- Thresholds, weights and feedback parameters are tuned on validation rows only. K_SP = the number of validation-tuned parameters, recorded at freeze.
+- Exactness check (H5 style): span-program acceptance equals an independent Boolean implementation of f on all 2^n bit patterns (n <= 16) and on every dataset row, zero mismatches.
+- SP* may use runtime feedback (section 5).
+
+## 4. Comparator suite
+
+All members get the same train rows, validation rows, eps grid and feedback protocol as SP*, and at most K_SP validation-tuned parameters. Models fitted on train rows do not count as tuned parameters, for either side.
+
+Cost-unaware (reported in every table):
+- CU1: rank by calibrated p, structure features (the previous "ML-only C").
+- CU2: rank by calibrated p, all features including UHF outputs (C+).
+- CU3: rank by predicted region error e_hat * n_sites, all features.
+
+Cost-aware (reported in every table):
+- CA1: rank by e_hat * n_sites / cost, structure features (the postmortem's winner).
+- CA2: the same with the all-features model.
+- CA3: rank by p * e_hat * n_sites / cost.
+- CA4: exact knapsack on predicted error against cost (reference `solve_knapsack`, no span-program gate).
+- CA5: direct regressor of region E_c (random forest and gradient boosting, all features plus cost), ranked by prediction / cost.
+- CA6: stacked score: a linear or logistic stack of the same signals SP* uses, fitted on validation with at most K_SP parameters, ranked per unit cost.
+- CA1-F to CA6-F: each of the above with runtime feedback (section 5).
+
+New members may be added before the freeze (logged in DECISIONS.md); none may be removed.
+
+ML* (headline comparator) = the cost-aware member with the lowest mean held-out cost fraction over the four targets (mean of 5 seeds). It is determined mechanically on the held-out run, so SP* cannot be matched against a weaker member by choice. The strongest cost-unaware member is defined the same way and reported beside it.
+
+## 5. Runtime feedback protocol (same for SP* and every -F comparator)
+
+- Held-out materials arrive as a stream in a fixed order (permutation of `mat_id` from the run seed).
+- For each material the router decides all its regions with its current state; then the true E_c of the regions it routed in that material is revealed; then it may update its state. Unrouted regions reveal nothing.
+- SP* may update thresholds and weights. A comparator may recalibrate or refit its score on the same kind of labels. The number of validation-tuned feedback hyper-parameters counts toward K_SP on both sides.
+- Each eps operating point is one independent pass over the stream.
+
+## 6. Oracle and data
+
+- Oracle (true E_c): exact diagonalisation of the one-orbital Hubbard-type fragment Hamiltonian, all spin sectors with imbalance <= 4, reference `simulation/exact.py` unchanged. Cheap solver: reference UHF unchanged. Cost model: reference `quantum_cost_columns` unchanged. Frozen (DECISIONS.md D1).
+- Development data: reference/airo-qs/data/processed/dataset_default.csv.gz. All design work uses it. Its test split is burned and supports no claim.
+- Held-out data: one fresh build with configs/default.yaml and seed 20261113 (500 base structures x 3 variants, about 15,800 regions). Every held-out row is a test row. Models are fitted on development train rows and routers tuned on development validation rows.
+- Freeze: before the build, DECISIONS.md records the git commit of the frozen design (SP*, suite, grids, protocol code). The held-out file is evaluated by that commit only, once.
+
+## 7. Seeds and statistics
+
+- ML seeds 20261007 to 20261011 (5 retrainings, each with router re-tuning), as in the reference protocol.
+- Cluster bootstrap over held-out `base_id`, 1,000 replicates, bootstrap seed 777, paired between routers, averaged over the 5 seeds.
+- Relative cost difference at a target = (cost SP* - cost ML*) / cost ML*; 95% percentile interval.
+- Leave-one-system-out: for each of the 10 systems, fit and tune on development rows of the other 9, test on held-out rows of that system; targets are 0.10, 0.20, 0.40 of that system's all-classical held-out error (30 cells).
+- Shift tests: temperature (fit and tune on development rows with T <= 700, test on held-out rows with T >= 1100) and vacancy (vac_frac <= 0.02 against >= 0.04); the same three relative targets (6 cells). Intervals by cluster bootstrap over the held-out base structures in each test.
+
+## 8. Success criteria (all required)
+
+1. Cost: SP* costs less than ML* at all four targets, or at three of four with the fourth within 0.010 cost fraction.
+2. Significance: the paired 95% interval of the relative cost difference excludes zero in favour of SP* at two or more targets and lies entirely in favour of ML* at none.
+3. Robustness: in leave-one-system-out and in each shift test, SP* has at least as many winning cells as losing cells against ML*, and at no relative target does the 95% interval of the mean relative difference lie entirely in favour of ML*.
+4. Attribution: two ablations are run and reported: (a) the best monotone threshold function of the same bits found by direct search with no span-program structure, (b) a logistic stack of the same continuous signals. By user decision 2 the claim is function-level: the report states plainly that any gain comes from the routing function and its bits and not from the span-program mechanism, and says which ablation, if any, loses the advantage.
+5. Review: opus-reviewer returns APPROVE on code and report in two consecutive waves.
+
+Every criterion is reported with its number, interval, pass or fail, and the commit that produced it.
+
+## 9. Budget and exits
+
+- Wave budget: 6 waves after approval (plan in docs/ARCHITECTURE.md). The held-out run is in the last wave.
+- Development gate before asking for the held-out build: on development data SP* is ahead of the strongest cost-aware member at three or more targets (5 seeds). The gate is a planning aid, not a criterion.
+- Negative-result exit: if the budget ends and the gate has not been met, the best design is frozen anyway, the user is asked for the held-out build, the criteria are evaluated once, and the report is a documented negative result with the best hybrid found.
+- Escalation: two consecutive waves without measurable progress (no reduction of the development gap between SP* and the strongest cost-aware member, and no infrastructure milestone) stop the work for a report to the user.
+- Not allowed after held-out results exist: changing the oracle, suite, targets, grids, tolerance, seeds, or SP*.

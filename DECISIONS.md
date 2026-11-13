@@ -60,3 +60,7 @@ The system Python is 3.14.10 with no numpy, pandas, scikit-learn, ase or pytest.
 - CA4-F: a knapsack with an online multiplier is a ratio threshold, which is CA2-F; CA4 is reported static and CA2-F stands for its feedback version.
 - Feedback versions replace an "off" (infinite) threshold by 1.001 * the largest validation score so that the multiplier can act.
 - Attribution ablation (a): for SP*'s tuned bits, the validation-optimal function among all 168 monotone Boolean functions of the four bits, evaluated by table lookup with no span program. Ablation (b) is CA6.
+
+## D10 Wave 2 review (opus-reviewer): APPROVE, no blocking finding
+Applied before the freeze: floating-point tolerance 1e-12 on the 0.010 allowance of criterion 1 (with a boundary test); CA4 uses 64 budget levels and a 20 s solver limit so its frontier is not coarser than the other comparators. Clarification of D9: in SP*-F only the thresholds a and b get the "off" replacement; an "off" Q or I bit stays removed (this can only disadvantage SP*). Deferred to the clean-up task: copied spec comments, blank-line style, stronger tests for decide.py and for "decisions come from the span program".
+Orchestrator edits to code: these two one-line changes (criteria.py line 37, decide.py line 32).

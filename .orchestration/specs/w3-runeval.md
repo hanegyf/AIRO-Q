@@ -48,6 +48,10 @@ def main() -> None:
 ```
 End the file with `if __name__ == "__main__": main()`.
 </interface>
+Two things a previous attempt got wrong (both failed tests):
+1. In make_settings EVERY returned frame (train, val and test part, in every setting, including "indist") must end with `.reset_index(drop=True)`, so its index is 0..len-1.
+2. save_run must start with `Path(path).parent.mkdir(parents=True, exist_ok=True)` before np.savez_compressed.
+In load_run use `np.load(path, allow_pickle=False)`.
 <tests>tests/test_run_eval.py (exists, do not edit). Acceptance command (about 2 minutes):
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_run_eval.py -q</tests>
 <constraints>No new dependencies (joblib is installed). Do not edit tests or any other file. Do not copy the spec comments into the code. Style: no section-header comments, no dashed comment lines, spaces around operators and after commas, one blank line after a function ends, no blank line after `def`. Under 110 lines.</constraints>

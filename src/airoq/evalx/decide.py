@@ -29,7 +29,7 @@ def all_decisions(prep, eps_grid, eta, stream_seed, with_knapsack=True):
                    feedback=name.startswith("CA"))
 
     if with_knapsack:
-        out["CA4"] = knapsack_decisions(V["g"]["CA2"], V["cost"], V["err_w"], T["g"]["CA2"], T["cost"], eps_grid)
+        out["CA4"] = knapsack_decisions(V["g"]["CA2"], V["cost"], V["err_w"], T["g"]["CA2"], T["cost"], eps_grid, n_budgets=64, time_limit=20.0)
 
     rv, qv, iv = V["scores"]["CA5H"], V["scores"]["CA2"], V["i"]
     rt, qt, it = T["scores"]["CA5H"], T["scores"]["CA2"], T["i"]

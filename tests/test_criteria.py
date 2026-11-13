@@ -71,3 +71,10 @@ def test_criterion_3():
     assert ok["pass"] is True and ok["wins"] == 15 and ok["losses"] == 15
     assert criterion_3(ml + 0.01, ml, rng.normal(0.0, 0.01, (300, 3)))["pass"] is False
     assert criterion_3(sp, ml, rng.normal([0.0, 0.05, 0.0], 0.01, (300, 3)))["pass"] is False
+
+
+def test_criterion_1_boundary_and_tie():
+    ml = np.array([0.30, 0.5, 0.4, 0.3])
+    assert criterion_1(np.array([0.31, 0.4, 0.3, 0.2]), ml)["pass"] is True
+    tie = criterion_1(np.array([0.30, 0.4, 0.3, 0.2]), ml)
+    assert tie["wins"] == 3 and tie["pass"] is True

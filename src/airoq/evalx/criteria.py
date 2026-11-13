@@ -34,7 +34,7 @@ def paired_rel(runs, a, b, rel=None, n_boot=1000, seed=777):
 def criterion_1(cost_sp, cost_ml):
     d = cost_sp - cost_ml
     wins = int((d < 0).sum())
-    passed = wins == len(d) or (wins == len(d) - 1 and float(d.max()) <= 0.010)
+    passed = wins == len(d) or (wins == len(d) - 1 and float(d.max()) <= 0.010 + 1e-12)
     return {"pass": bool(passed), "wins": wins, "diff": d.tolist()}
 
 def criterion_2(rel):

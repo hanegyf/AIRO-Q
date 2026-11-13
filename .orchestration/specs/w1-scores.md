@@ -7,7 +7,7 @@ A `Split` object (already exists, do not edit) has these attributes:
 - `split.cost_w`: numpy float array, equal to `split.df["quantum_cost"]`.
 All have the same row order and length N. A larger score means "route this region first".
 </context>
-<files>src/airoq/suite/scores.py (create). Nothing else.</files>
+<files>src/airoq/suite/scores.py (create). Nothing else. The previous attempt was rejected only because it left a scratch file `test_import.py` in the repository root: create NO other file anywhere, not even a temporary one; to check your work run only the acceptance command.</files>
 <interface>
 ```python
 import numpy as np

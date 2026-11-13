@@ -33,3 +33,30 @@ QWEN_SLOTS = 2 (measured 2026-11-13 with `python3 scripts/bench_parallel.py --le
 
 ## D5 Environment (approved 2026-11-13)
 The system Python is 3.14.10 with no numpy, pandas, scikit-learn, ase or pytest. Proposal: create `.venv` in the workspace (ignored by git) and install the pinned reference requirements except qiskit, qiskit-aer, matplotlib, networkx and the notebook packages. No package outside reference/airo-qs/requirements.txt.
+
+## D6 Routing of work and reviews
+- Wave 1 review (opus-reviewer): APPROVE, no blocking finding. Deferred minor items: style clean-up of Qwen files, guard for cost_b = 0 in `paired_bootstrap`, a leakage test for `run_seed`.
+- Reviewer note taken into the plan: the 5-seed average of the paired bootstrap belongs in the held-out driver (mean of the per-replicate relative difference over seeds, same bootstrap weights).
+- w1-matched went to Sonnet after two Qwen failures. All other merged code is Qwen's. Orchestrator edits to code: a two-line fix in `dev_baseline.main` (seed list, rounding).
+
+## D7 Evidence from development data that shapes the design (2026-11-13, one seed unless stated; scratch scripts, no claim)
+- In-distribution, the best cost-aware ML rankings (CA2, direct regressors CA5) are within about 0.007 cost fraction of the unrealisable oracle ranking at every target (5-seed baseline: CA2 .643 .526 .351 .216, oracle .635 .517 .342 .208).
+- Thermometer bits on an ML score combined with physics bits (I, I per cost, C) by AND/OR changed the cost by less than 0.001; validation tuning switches the physics clauses off.
+- On unseen systems the pure ranking quality of ML scores stays better than the physics signals in all 10 systems (cost at relative target 0.2: CA2 .543, I per cost .626, oracle .522), and rank blends with physics signals are worse than ML alone.
+- What fails on unseen systems is the transfer of validation-tuned thresholds (4 of 30 cells unreachable for CA2 and CA5). An online threshold multiplier removes that failure (mean cost at relative target 0.2 from .699 to .550) and costs about 0.001 to 0.003 in-distribution. It works as well without the true labels as with them, and it is equally available to ML rankings.
+- Consequence: no information is available to a span-program router that an ML router with the same feedback lacks. Criteria 1 and 2 are therefore unlikely to be met; the build continues to the pre-registered held-out evaluation so that the result, positive or negative, is documented.
+
+## D8 SP* design (to be frozen with the freeze commit)
+- Signals: r = direct-regressor (HGB) predicted E_c / cost; q = all-features e_hat * n_sites / cost; i = spin_contamination * n_sites / cost.
+- Bits: A = [r >= a], B = [r >= b] with b = a * ratio, Q = [q >= c], I = [i >= d]. Function f = A or (B and (Q or I)), read-once and monotone, span program built with the reference formula composition; decisions are read from the span program's acceptance table.
+- Tuning: exhaustive grid on validation rows per eps (61 quantile levels for a plus "off", ratios 1, 0.9, 0.8, 0.65, 0.5, six levels plus "off" for c and for d).
+- Feedback (SP*-F, the headline candidate): all four thresholds are multiplied by a common factor lam, updated after each material from the calibrated predicted unrouted error (src/airoq/feedback/stream.py), step eta = 0.035, prior mass m0 = 20 * mean validation prediction.
+- eta was selected from {0, 0.01, 0.02, 0.035, 0.05, 0.07, 0.1} by leave-one-system-out emulation on train and validation rows only (lowest mean cost over the three relative targets: 0.671, 0.552, 0.365). The same eta and m0 are used by every feedback comparator.
+- K_SP = 5 (a, ratio, c, d, eta). Rejected: more bits (S, D, U were dead in the postmortem; C added nothing here), static OR with a physics bit (no gain on unseen systems).
+
+## D9 Suite clarifications before the freeze
+- CA5 has two members: CA5H (gradient boosting) and CA5R (random forest).
+- CA6 is a non-negative linear stack w1 * r + w2 * q + w3 * i fitted on validation rows against E_c / cost (3 parameters, within K_SP).
+- CA4-F: a knapsack with an online multiplier is a ratio threshold, which is CA2-F; CA4 is reported static and CA2-F stands for its feedback version.
+- Feedback versions replace an "off" (infinite) threshold by 1.001 * the largest validation score so that the multiplier can act.
+- Attribution ablation (a): for SP*'s tuned bits, the validation-optimal function among all 168 monotone Boolean functions of the four bits, evaluated by table lookup with no span program. Ablation (b) is CA6.

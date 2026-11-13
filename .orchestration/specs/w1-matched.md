@@ -15,7 +15,7 @@ cluster_bootstrap_weights(groups, n_boot, seed) -> np.ndarray  # shape (n_boot, 
 ```
 Terms: a routing z is a bool array (N,), True = routed. Z is a stack of K routings, shape (K, N).
 </context>
-<files>src/airoq/evalx/matched.py (create). Nothing else.</files>
+<files>src/airoq/evalx/matched.py (create). Nothing else. Work only inside the current directory with relative paths. A previous attempt was rejected only because it left a scratch file in the repository root: create NO other file anywhere, not even a temporary test script; to check your work run only the acceptance command.</files>
 <interface>
 ```python
 def tune_score_router(score_val, err_w, cost_w, eps_grid) -> np.ndarray:

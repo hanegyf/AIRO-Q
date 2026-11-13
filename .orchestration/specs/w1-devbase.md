@@ -16,7 +16,7 @@ from airoq.evalx.matched import tune_score_router, decisions_from_thresholds, cu
 ```
 The eps grid is `cfg["experiments"]["eps_grid"]`. The dataset file is ROOT / "data" / "processed" / "dataset_default.csv.gz".
 </context>
-<files>src/airoq/experiments/dev_baseline.py (create). Nothing else.</files>
+<files>src/airoq/experiments/dev_baseline.py (create). Nothing else. Work only inside the current directory with relative paths. A previous attempt was rejected only because it left a scratch file in the repository root: create NO other file anywhere, not even a temporary test script; to check your work run only the acceptance command.</files>
 <interface>
 ```python
 TARGETS = (0.005, 0.010, 0.020, 0.030)

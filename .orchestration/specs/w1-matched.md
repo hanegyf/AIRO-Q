@@ -48,6 +48,6 @@ def summarize(rel) -> dict:
 Convert inputs with np.asarray(..., dtype=float) (Z with dtype=bool, W rows to float64). In `curve`, compute all K rows with matrix products, not a Python loop over regions.
 </interface>
 <tests>tests/test_matched.py (exists, do not edit). Acceptance command:
-PYTHONDONTWRITEBYTECODE=1 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_matched.py -q</tests>
+/home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_matched.py -q</tests>
 <constraints>No new dependencies (numpy only). No refactors. Do not edit tests or any other file. Style: no section-header comments, no dashed comment lines, spaces around operators and after commas, one blank line after a function ends, no blank line after `def`. Under 90 lines.</constraints>
 <stop_conditions>If blocked or the spec is ambiguous, stop and explain; do not improvise an interface.</stop_conditions>

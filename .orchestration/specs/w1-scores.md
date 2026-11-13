@@ -31,6 +31,6 @@ Formulas, with n = n_sites as float, c = quantum_cost as float, all elementwise:
 Use `.to_numpy(dtype=np.float64)` on columns. Do not modify the split.
 </interface>
 <tests>tests/test_scores.py (exists, do not edit). Acceptance command:
-PYTHONDONTWRITEBYTECODE=1 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_scores.py -q</tests>
+/home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_scores.py -q</tests>
 <constraints>No new dependencies (numpy only). No refactors. Do not edit tests or any other file. Style: no section-header comments, no dashed comment lines, spaces around operators and after commas, one blank line after a function ends, no blank line after `def`. Under 60 lines.</constraints>
 <stop_conditions>If blocked or the spec is ambiguous, stop and explain; do not improvise an interface.</stop_conditions>

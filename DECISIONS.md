@@ -64,3 +64,11 @@ The system Python is 3.14.10 with no numpy, pandas, scikit-learn, ase or pytest.
 ## D10 Wave 2 review (opus-reviewer): APPROVE, no blocking finding
 Applied before the freeze: floating-point tolerance 1e-12 on the 0.010 allowance of criterion 1 (with a boundary test); CA4 uses 64 budget levels and a 20 s solver limit so its frontier is not coarser than the other comparators. Clarification of D9: in SP*-F only the thresholds a and b get the "off" replacement; an "off" Q or I bit stays removed (this can only disadvantage SP*). Deferred to the clean-up task: copied spec comments, blank-line style, stronger tests for decide.py and for "decisions come from the span program".
 Orchestrator edits to code: these two one-line changes (criteria.py line 37, decide.py line 32).
+
+## D11 Literature check on super-quadratic span-program speedups (2026-11-13, orchestrator web search; the workspace guard refused a research subagent)
+- Any quantum query speedup can be written as a span program (general adversary bound), so "span program" does not limit the speedup; the function does.
+- Total Boolean functions: proven randomized-versus-quantum gaps are polynomial (power 2.5 by cheat sheets, arXiv:1511.01937; cubic conditional on k-fold Forrelation in that paper). The functions are artificial (pointer functions, cheat sheets) and have no honest mapping to region routing.
+- Promise problems: exponential gaps exist (welded trees in O(n) queries by multidimensional quantum walks, arXiv:2208.13492; Forrelation), but they need a structural promise that region data does not have.
+- Natural candidates give at most quadratic gains: span programs built from a classical decision tree (cost about sqrt(G * T), arXiv:1905.13095, arXiv:2203.02968) and st-connectivity span programs (effective resistance and capacitance, arXiv:1804.10591).
+- All of these reduce the number of signal reads. None changes which regions are routed, so none affects the approved metric (quantum solve cost at matched error). They matter only under a total-cost metric that prices reads.
+- Proposed remaining method: an ML model that learns an adaptive read policy (a cost-sensitive decision tree over region signals), compared on read counts with the span program compiled from that same tree. Not started; needs the user's decision on the metric.

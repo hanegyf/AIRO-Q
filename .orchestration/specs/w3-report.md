@@ -51,6 +51,7 @@ def main(argv=None) -> None:
 ```
 End the file with `if __name__ == "__main__": main()`.
 </interface>
+A previous attempt failed in to_markdown with "TypeError: unsupported format string passed to list.__format__": the criterion values "diff", "mean", "lo", "hi" and the table rows are LISTS of floats. Never write f"{value:.4f}" on a list; define a helper `fmt = lambda xs: ", ".join(f"{x:.4f}" for x in xs)` and use it for every list, and " | ".join(f"{x:.4f}" for x in row) for table rows.
 <tests>tests/test_final_report.py (exists, do not edit). Acceptance command:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_final_report.py -q</tests>
 <constraints>No new dependencies. Do not edit tests or any other file. Do not copy the spec comments into the code. Style: no section-header comments, no dashed comment lines, spaces around operators and after commas, one blank line after a function ends, no blank line after `def`. Under 130 lines.</constraints>

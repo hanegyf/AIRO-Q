@@ -30,7 +30,7 @@ Read in this order before the first wave: spec/GOAL.md, spec/SPAN_PROGRAM_POSTMO
 | Fallback implementer | Sonnet 5.5, high effort | Agent tool, subagent_type `sonnet-implementer`, only after two failed Qwen attempts, with a line `ESCALATION: <task_id>` in the prompt | counted with reviewers: at most 3 non-Qwen agents at once |
 | Reviewer | Opus 5.5, medium effort | Agent tool, subagent_type `opus-reviewer` | one batched review per wave; several in parallel only when more than about 8 files changed |
 
-Never start a Fable agent, a fork, or any agent type other than the two above. These limits are enforced by software, not only by this file: `.claude/settings.json` caps non-Qwen subagents at 3 and denies the built-in agent types, and a hook refuses `sonnet-implementer` until two Qwen attempts on the same task have failed. A denial message states the reason; comply with it and never try to get around a hook. Qwen is the main coder: you write specs and tests, not implementation code.
+Delegate only to the two agent types above. The workspace configuration also checks this: it allows at most 3 non-Qwen agents at a time, and it accepts `sonnet-implementer` only after two Qwen attempts on the same task have failed. If a call is refused, the message says why: follow the routing in this file, or ask the user if you think the refusal is wrong. Qwen is the main coder: you write specs and tests, not implementation code.
 
 ## One wave
 
@@ -48,7 +48,7 @@ Never start a Fable agent, a fork, or any agent type other than the two above. T
   `scripts/qwen-worker.sh <id> .orchestration/specs/<id>.md "<acceptance command>" <allowed path>...`
 - Hard task (new algorithm, linear algebra or SDP, Qiskit circuit construction): split it into file-sized tasks and write the exact formulas and signatures into the specs. Qwen is still the first implementer; nothing goes to Sonnet first.
 - Surplus: if more tasks are ready than 2 x QWEN_SLOTS, they wait on the slot lock. Do not move them to Sonnet.
-- Retry and escalation: if a Qwen task fails, read `accept_log_tail` in its result file, make the spec smaller or more explicit (paste the failing assertion and the exact signature), and rerun with `QWEN_ATTEMPT=2`. After a second failure, start `sonnet-implementer` with `ESCALATION: <task_id>` in the prompt and the two failed result files named; the hook refuses it otherwise.
+- Retry and escalation: if a Qwen task fails, read `accept_log_tail` in its result file, make the spec smaller or more explicit (paste the failing assertion and the exact signature), and rerun with `QWEN_ATTEMPT=2`. After a second failure, start `sonnet-implementer` with `ESCALATION: <task_id>` in the prompt and the two failed result files named; the workspace refuses it otherwise.
 - Why so strict: on this machine qwen3-coder:30b spills to CPU, has about 16k tokens of context per slot, and was measured earlier at about 3 tokens/second under default Ollama settings; it fails on long multi-file edits. One task is one file plus its test. A spec stays under about 1,500 words. Never ask a local worker for a repo-wide change.
 
 ## Task spec template

@@ -35,7 +35,8 @@ def run_seed(df, cfg, seed, n_jobs=1) -> dict:
     # returns {router name: list of 4 floats}
 
 def aggregate(per_seed: list) -> dict:
-    # per_seed is a list of dicts as returned by run_seed; returns {name: list = mean over seeds, per target}
+    # implement exactly: return {name: np.mean([d[name] for d in per_seed], axis=0).tolist() for name in per_seed[0]}
+    # (iterate over the keys of per_seed[0], NOT over ROUTERS; the previous attempt failed test_aggregate with IndexError)
 
 def main() -> None:
     # argparse: --seeds (int, default 5), --jobs (int, default 20), --out (str, default "results/dev_baseline.json")

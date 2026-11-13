@@ -1,0 +1,8 @@
+score,auroc
+D (defects),0.5110294232887233
+S (strain),0.53477037410648
+U (uncertainty),0.7067710751019792
+I (UHF instability),0.7186141375974378
+C (corr. index),0.788996365366833
+P (ML structure),0.9563224237346818
+P (ML all features),0.9629761818256946

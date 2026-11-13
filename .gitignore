@@ -1,0 +1,6 @@
+.orchestration/results/
+.orchestration/events.jsonl
+.orchestration/report.html
+.venv/
+__pycache__/
+*.pyc

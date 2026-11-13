@@ -1,0 +1,39 @@
+{
+  "truth_table_full": {
+    "n_patterns": 64,
+    "mismatches": 0
+  },
+  "truth_table_noml": {
+    "n_patterns": 64,
+    "mismatches": 0
+  },
+  "truth_table_vote2": {
+    "n_patterns": 64,
+    "mismatches": 0
+  },
+  "witness_size": {
+    "program_dimension_d_and_columns": [
+      2,
+      6
+    ],
+    "n_accepted_inputs": 55,
+    "n_rejected_inputs": 9,
+    "positive_witness_size_squared_min_max": [
+      0.3636363636363638,
+      1.9999999999999998
+    ],
+    "negative_witness_size_squared_min_max": [
+      2.7500000000000004,
+      4.999999999999998
+    ],
+    "W_plus": 1.9999999999999998,
+    "W_minus": 4.999999999999998,
+    "witness_size_W": 3.1622776601683786,
+    "unweighted_formula_program": true
+  },
+  "dataset_level": {
+    "rows_checked": 205608,
+    "mismatches": 0,
+    "operating_points": 13
+  }
+}

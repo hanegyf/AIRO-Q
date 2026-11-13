@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "airo-qs"
+version = "0.1.0"
+description = "AIRO-QS: span-program-based routing of material regions between classical and quantum solvers (research prototype)"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+    "pandas>=2.2",
+    "matplotlib>=3.8",
+    "joblib>=1.4",
+    "PyYAML>=6.0",
+    "networkx>=3.3",
+    "ase>=3.23",
+    "mendeleev>=0.17",
+    "qiskit>=2.0",
+    "qiskit-aer>=0.17",
+    "cvxpy>=1.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "nbformat", "nbconvert", "ipykernel"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["slow: slower tests (quantum circuit simulation, SDP)"]

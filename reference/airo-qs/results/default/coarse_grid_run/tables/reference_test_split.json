@@ -1,0 +1,9 @@
+{
+  "route_all_cost": 35308590820.495445,
+  "route_all_qubits_total": 37434,
+  "n_test_regions": 3992,
+  "n_test_atoms": 18717.0,
+  "err_classical_only": 0.05413105029875507,
+  "route_all_cx_total": 1425706.0000000005,
+  "route_all_depth_max": 640.7843977450108
+}

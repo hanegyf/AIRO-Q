@@ -1,0 +1,356 @@
+{
+  "classical_measures": {
+    "decision_tree_depth_D": 6,
+    "certificate_complexity_C0_C1": [
+      5,
+      2,
+      5
+    ],
+    "sensitivity": 5,
+    "block_sensitivity": 5
+  },
+  "adversary_bound_SDP": 2.449489917102968,
+  "optimised_program": {
+    "leaf_weights_IPCSDU": [
+      0.82907280279978,
+      0.8290772688381902,
+      1.658148992409706,
+      0.9573379814343298,
+      0.9573301599592379,
+      0.9573301599592096
+    ],
+    "W_plus": 1.454838088947981,
+    "W_minus": 4.124188911078338,
+    "W": 2.4494952773691288
+  },
+  "composition": {
+    "1": {
+      "W_plus": 1.454838088947982,
+      "W_minus": 4.124188911078337,
+      "W": 2.449495277369129,
+      "n_input_classes_checked": 64,
+      "by_t": [
+        {
+          "t_ancillas": 1,
+          "oracle_calls_per_run": 1,
+          "min_p_accept_over_f1": 0.8000007577462178,
+          "max_p_accept_over_f0": 0.8000007577462209,
+          "total_queries_for_error_1_3": null
+        },
+        {
+          "t_ancillas": 2,
+          "oracle_calls_per_run": 3,
+          "min_p_accept_over_f1": 0.5120003940317206,
+          "max_p_accept_over_f0": 0.43200145775258103,
+          "total_queries_for_error_1_3": null
+        },
+        {
+          "t_ancillas": 3,
+          "oracle_calls_per_run": 7,
+          "min_p_accept_over_f1": 0.5003627691344799,
+          "max_p_accept_over_f0": 0.04501000015830496,
+          "total_queries_for_error_1_3": [
+            14,
+            2,
+            "any"
+          ]
+        },
+        {
+          "t_ancillas": 4,
+          "oracle_calls_per_run": 15,
+          "min_p_accept_over_f1": 0.5003545339055553,
+          "max_p_accept_over_f0": 0.01919295192057233,
+          "total_queries_for_error_1_3": [
+            30,
+            2,
+            "any"
+          ]
+        },
+        {
+          "t_ancillas": 5,
+          "oracle_calls_per_run": 31,
+          "min_p_accept_over_f1": 0.5000078316195261,
+          "max_p_accept_over_f0": 0.005610278798093848,
+          "total_queries_for_error_1_3": [
+            62,
+            2,
+            "any"
+          ]
+        },
+        {
+          "t_ancillas": 6,
+          "oracle_calls_per_run": 63,
+          "min_p_accept_over_f1": 0.5000077813746873,
+          "max_p_accept_over_f0": 0.001683263784893849,
+          "total_queries_for_error_1_3": [
+            126,
+            2,
+            "any"
+          ]
+        },
+        {
+          "t_ancillas": 7,
+          "oracle_calls_per_run": 127,
+          "min_p_accept_over_f1": 0.5000051014077908,
+          "max_p_accept_over_f0": 0.00039452757648902534,
+          "total_queries_for_error_1_3": [
+            254,
+            2,
+            "any"
+          ]
+        },
+        {
+          "t_ancillas": 8,
+          "oracle_calls_per_run": 255,
+          "min_p_accept_over_f1": 0.5000047752412933,
+          "max_p_accept_over_f0": 3.929979093377166e-05,
+          "total_queries_for_error_1_3": [
+            510,
+            2,
+            "any"
+          ]
+        }
+      ],
+      "best_total_queries": [
+        14,
+        2,
+        "any"
+      ],
+      "best_t": 3,
+      "classical_worst_case_reads_D": 6
+    },
+    "2": {
+      "W_plus": 1.4548380889479835,
+      "W_minus": 8.248377822156673,
+      "W": 3.46410944222427,
+      "n_input_classes_checked": 2080,
+      "by_t": [
+        {
+          "t_ancillas": 1,
+          "oracle_calls_per_run": 1,
+          "min_p_accept_over_f1": 0.8888893566332696,
+          "max_p_accept_over_f0": 0.8888893566332736,
+          "total_queries_for_error_1_3": null
+        },
+        {
+          "t_ancillas": 2,
+          "oracle_calls_per_run": 3,
+          "min_p_accept_over_f1": 0.6200283876572198,
+          "max_p_accept_over_f0": 0.641976528378008,
+          "total_queries_for_error_1_3": null
+        },
+        {
+          "t_ancillas": 3,
+          "oracle_calls_per_run": 7,
+          "min_p_accept_over_f1": 0.5006615873900035,
+          "max_p_accept_over_f0": 0.16148764157981116,
+          "total_queries_for_error_1_3": [
+            14,
+            2,
+            "any"
+          ]
+        },
+        {
+          "t_ancillas": 4,
+          "oracle_calls_per_run": 15,
+          "min_p_accept_over_f1": 0.5005386811232232,
+          "max_p_accept_over_f0": 0.045363553919894425,
+          "total_queries_for_error_1_3": [
+            30,
+            2,
+            "any"
+          ]
+        },
+        {
+          "t_ancillas": 5,
+          "oracle_calls_per_run": 31,
+          "min_p_accept_over_f1": 0.5000000001334551,
+          "max_p_accept_over_f0": 0.010834940413514437,
+          "total_queries_for_error_1_3": [
+            62,
+            2,
+            "any"
+          ]
+        },
+        {
+          "t_ancillas": 6,
+          "oracle_calls_per_run": 63,
+          "min_p_accept_over_f1": 0.5000000001334551,
+          "max_p_accept_over_f0": 0.003171586508389902,
+          "total_queries_for_error_1_3": [
+            126,
+            2,
+            "any"
+          ]
+        },
+        {
+          "t_ancillas": 7,
+          "oracle_calls_per_run": 127,
+          "min_p_accept_over_f1": 0.5000000001334551,
+          "max_p_accept_over_f0": 0.0007362928745564185,
+          "total_queries_for_error_1_3": [
+            254,
+            2,
+            "any"
+          ]
+        },
+        {
+          "t_ancillas": 8,
+          "oracle_calls_per_run": 255,
+          "min_p_accept_over_f1": 0.500000000133455,
+          "max_p_accept_over_f0": 0.00019273299086598275,
+          "total_queries_for_error_1_3": [
+            510,
+            2,
+            "any"
+          ]
+        }
+      ],
+      "best_total_queries": [
+        14,
+        2,
+        "any"
+      ],
+      "best_t": 3,
+      "classical_worst_case_reads_D": 12
+    },
+    "3": {
+      "W_plus": 1.454838088947981,
+      "W_minus": 12.372566733235015,
+      "W": 4.24265027330335,
+      "n_input_classes_checked": 45760,
+      "by_t": [
+        {
+          "t_ancillas": 1,
+          "oracle_calls_per_run": 1,
+          "min_p_accept_over_f1": 0.9230772593546317,
+          "max_p_accept_over_f0": 0.9230772593546382,
+          "total_queries_for_error_1_3": null
+        },
+        {
+          "t_ancillas": 2,
+          "oracle_calls_per_run": 3,
+          "min_p_accept_over_f1": 0.702777462567663,
+          "max_p_accept_over_f0": 0.7401011114651669,
+          "total_queries_for_error_1_3": null
+        },
+        {
+          "t_ancillas": 3,
+          "oracle_calls_per_run": 7,
+          "min_p_accept_over_f1": 0.5001454689088608,
+          "max_p_accept_over_f0": 0.28745378019189977,
+          "total_queries_for_error_1_3": null
+        },
+        {
+          "t_ancillas": 4,
+          "oracle_calls_per_run": 15,
+          "min_p_accept_over_f1": 0.5000009298637699,
+          "max_p_accept_over_f0": 0.048452216739768905,
+          "total_queries_for_error_1_3": [
+            30,
+            2,
+            "any"
+          ]
+        },
+        {
+          "t_ancillas": 5,
+          "oracle_calls_per_run": 31,
+          "min_p_accept_over_f1": 0.5000009150352834,
+          "max_p_accept_over_f0": 0.01627796290163979,
+          "total_queries_for_error_1_3": [
+            62,
+            2,
+            "any"
+          ]
+        },
+        {
+          "t_ancillas": 6,
+          "oracle_calls_per_run": 63,
+          "min_p_accept_over_f1": 0.5000008580874941,
+          "max_p_accept_over_f0": 0.004575630550737685,
+          "total_queries_for_error_1_3": [
+            126,
+            2,
+            "any"
+          ]
+        },
+        {
+          "t_ancillas": 7,
+          "oracle_calls_per_run": 127,
+          "min_p_accept_over_f1": 0.5000006648534071,
+          "max_p_accept_over_f0": 0.0009946448253060772,
+          "total_queries_for_error_1_3": [
+            254,
+            2,
+            "any"
+          ]
+        },
+        {
+          "t_ancillas": 8,
+          "oracle_calls_per_run": 255,
+          "min_p_accept_over_f1": 0.5000002762143594,
+          "max_p_accept_over_f0": 0.0002868728261611395,
+          "total_queries_for_error_1_3": [
+            510,
+            2,
+            "any"
+          ]
+        }
+      ],
+      "best_total_queries": [
+        30,
+        2,
+        "any"
+      ],
+      "best_t": 4,
+      "classical_worst_case_reads_D": 18
+    }
+  },
+  "circuit_vs_matrix_max_abs_diff_t3": 1.199040866595169e-13,
+  "qpe_circuit_resources_M1": {
+    "2": {
+      "qubits": 8,
+      "depth": 14630,
+      "size": 19550,
+      "cx": 6965,
+      "two_qubit_depth": 6879,
+      "ops": {
+        "rz": 10577,
+        "cx": 6965,
+        "sx": 2008
+      },
+      "oracle_calls": 3
+    },
+    "3": {
+      "qubits": 9,
+      "depth": 34126,
+      "size": 45585,
+      "cx": 16249,
+      "two_qubit_depth": 16050,
+      "ops": {
+        "rz": 24662,
+        "cx": 16249,
+        "sx": 4674
+      },
+      "oracle_calls": 7
+    },
+    "4": {
+      "qubits": 10,
+      "depth": 73114,
+      "size": 97650,
+      "cx": 34818,
+      "two_qubit_depth": 34393,
+      "ops": {
+        "rz": 52828,
+        "cx": 34818,
+        "sx": 10004
+      },
+      "oracle_calls": 15
+    }
+  },
+  "multi_t_routine_vs_reference_max_abs_diff": 0.0,
+  "reject_window_weight_over_bound_max_ratio": 0.7950280988791094,
+  "accept_overlap_min_over_f1": 0.4999999999999998,
+  "accept_overlap_theory_bound_min": 0.49999999999999983,
+  "accept_overlap_holds_for_all_f1_inputs": true
+}

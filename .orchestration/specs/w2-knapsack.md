@@ -15,14 +15,14 @@ from airo_qs.evaluation.protocol import select
 def knapsack_decisions(v_val, c_val, errw_val, v_test, c_test, eps_grid, n_budgets=16, time_limit=3.0) -> np.ndarray:
     # v_*: predicted error (value) per region; c_*: cost per region; errw_val: true error weight per validation region
     # fracs = np.linspace(0.0, 1.0, n_budgets + 1)
-    # for each j: zv = np.asarray(solve_knapsack(v_val, c_val, fracs[j] * c_val.sum(), np.ones(len(v_val), bool), time_limit), dtype=bool)
+    # for each j: zv = np.asarray(solve_knapsack(v_val, c_val, fracs[j] * c_val.sum() * (1 + 1e-9), np.ones(len(v_val), bool), time_limit), dtype=bool)
     #             err[j] = errw_val[~zv].sum(); cost[j] = c_val[zv].sum()
     # for each eps in eps_grid: j = select(err, cost, "eps", eps)
-    #             Z[k] = np.asarray(solve_knapsack(v_test, c_test, fracs[j] * c_test.sum(), np.ones(len(v_test), bool), time_limit), dtype=bool)
+    #             Z[k] = np.asarray(solve_knapsack(v_test, c_test, fracs[j] * c_test.sum() * (1 + 1e-9), np.ones(len(v_test), bool), time_limit), dtype=bool)
     #             (cache the test solution per j in a dict so each j is solved once)
     # returns bool array (len(eps_grid), len(v_test))
 ```
-Convert all inputs with np.asarray(..., dtype=float) first.
+Convert all inputs with np.asarray(..., dtype=float) first. Keep the factor (1 + 1e-9) on both budgets: without it rounding makes the solver drop one region at fraction 1.0 (this failed a previous attempt: `assert Z[0].all()`).
 </interface>
 <tests>tests/test_knapsack.py (exists, do not edit). Acceptance command:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_knapsack.py -q</tests>

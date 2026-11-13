@@ -39,9 +39,9 @@ def seed_measures(train, val, test, cfg, seed, ml_name, n_jobs=1, n_boot=1000) -
     #     ml_reads = 3 if ml_name starts with "CA6" else 1; quantum_ideal = quantum_reads(routed_fraction, 1); quantum_realistic = quantum_reads(routed_fraction, 6);
     #     break_even_ideal = break_even_fraction(lazy, 1); break_even_realistic = break_even_fraction(lazy, 6)
     # "time": seconds per test region, best of 3 runs with time.perf_counter, models set to n_jobs = 1 before timing:
-    #     hgb (predict_energy of the "hgb" direct model), rf_all (m_a.predict), rf_struct (m_s.predict), lookup_sp (decide at thr4[1]), threshold (r >= thr4[1][0]);
+    #     hgb (predict_energy of the "hgb" direct model), rf_all (m_a.predict), rf_struct (m_s.predict), lookup_sp (decide at thr4[5]), threshold (r >= thr4[5][0]);
     #     per_router = {name: sum of the times of MODELS_READ[name] (rf_direct counts as rf_all) + (lookup_sp if name starts with "SP" else threshold)} for every name in Z
-    # "subsets": masks = subset_masks(test, u) with u = m_a.predict(test)["u"]; k = 1 (eps 0.010); for each mask:
+    # "subsets": masks = subset_masks(test, u) with u = m_a.predict(test)["u"]; k = 5 (the position of eps 0.010 in the 13-value eps grid; Z[name][5]); for each mask:
     #     n; "SP", "SP-F", "ML" (= Z[ml_name]), "PHYS": list [unrouted share, routed cost share] from subset_shares;
     #     diff_mean, diff_lo, diff_hi: mean and 2.5 / 97.5 percentiles over bootstrap replicates of
     #     (unrouted share of SP-F minus unrouted share of ML), weights W = cluster_bootstrap_weights(prep["test"]["base_id"], n_boot, 777)

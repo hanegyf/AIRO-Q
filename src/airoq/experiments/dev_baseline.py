@@ -62,7 +62,7 @@ def main():
     cfg = load_config()
     df = load_dataset(ROOT / "data" / "processed" / "dataset_default.csv.gz")
 
-    seeds = cfg["seed"] + list(range(args.seeds))
+    seeds = [cfg["seed"] + k for k in range(args.seeds)]
     per_seed = []
 
     for seed in seeds:
@@ -84,7 +84,7 @@ def main():
         json.dump(output, f, indent=2)
 
     for name in ROUTERS:
-        print(f"{name}: {mean_result[name]}")
+        print(f"{name}: {[round(v, 4) for v in mean_result[name]]}")
 
 if __name__ == "__main__":
     main()

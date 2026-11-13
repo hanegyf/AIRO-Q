@@ -27,8 +27,18 @@ def tune(r, q, i, err_w, cost_w, eps_grid, n_a=61, n_side=6, chunk=2000) -> np.n
     # C = candidates(r, q, i, n_a, n_side); tt = truth_table()
     # for each candidate row c: z = tt[pattern index of bits(r, q, i, c)];
     #     err[c] = err_w[~z].sum(); cost[c] = cost_w[z].sum()
-    # compute this vectorised in chunks of `chunk` candidates (broadcast r[None, :] >= C[:, 0:1] and so on,
-    #     pattern index k = A + 2 * B + 4 * Q + 8 * I, Z = tt[k], err = (~Z) @ err_w, cost = Z @ cost_w)
+    # implement the loop exactly like this (a previous attempt got the array shapes wrong):
+    #     err = np.empty(len(C)); cost = np.empty(len(C))
+    #     for s in range(0, len(C), chunk):
+    #         Cc = C[s:s + chunk]                                   # (m, 4)
+    #         A = r[None, :] >= Cc[:, 0:1]                          # (m, N) bool
+    #         B = r[None, :] >= Cc[:, 1:2]
+    #         Q = q[None, :] >= Cc[:, 2:3]
+    #         I = i[None, :] >= Cc[:, 3:4]
+    #         k = A.astype(np.int64) + 2 * B + 4 * Q + 8 * I        # (m, N) pattern index
+    #         Z = tt[k]                                             # (m, N) bool
+    #         err[s:s + chunk] = (~Z) @ err_w                       # (m,)
+    #         cost[s:s + chunk] = Z @ cost_w                        # (m,)
     # for each eps in eps_grid: j = select(err, cost, "eps", eps); take C[j]
     # returns float array (len(eps_grid), 4)
 ```

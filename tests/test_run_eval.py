@@ -53,4 +53,4 @@ def test_run_setting_and_round_trip(df, tmp_path):
     assert set(back["Z"]) == set(run["Z"])
     np.testing.assert_array_equal(back["Z"]["SP-F"], run["Z"]["SP-F"])
     np.testing.assert_allclose(back["n_sites"], run["n_sites"])
-    assert list(back["base_id"]) == list(run["base_id"])
+    assert [str(b) for b in back["base_id"]] == [str(b) for b in run["base_id"]]

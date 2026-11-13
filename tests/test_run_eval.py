@@ -5,7 +5,7 @@ import pytest
 
 from airo_qs.config import ROOT, load_config
 from airo_qs.data.dataset import load_dataset
-from airoq.experiments.run_eval import load_run, make_settings, run_setting, save_run
+from airoq.experiments.run_eval import existing_ok, file_sha256, load_run, make_settings, run_setting, save_run
 
 
 @pytest.fixture(scope="module")
@@ -54,3 +54,23 @@ def test_run_setting_and_round_trip(df, tmp_path):
     np.testing.assert_array_equal(back["Z"]["SP-F"], run["Z"]["SP-F"])
     np.testing.assert_allclose(back["n_sites"], run["n_sites"])
     assert [str(b) for b in back["base_id"]] == [str(b) for b in run["base_id"]]
+
+
+def test_meta_round_trip_and_skip_rule(tmp_path):
+    run = {"Z": {"A": np.zeros((2, 3), bool)}, "e_c": np.ones(3), "n_sites": np.ones(3), "cost": np.ones(3), "base_id": np.array(["a", "b", "c"])}
+    f = tmp_path / "data.txt"
+    f.write_text("hello")
+    sha = file_sha256(f)
+    assert sha == "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+    meta = {"test": str(f), "sha256": sha, "n_test": "3", "commit": "abc"}
+    save_run(run, tmp_path / "r.npz", meta)
+    back = load_run(tmp_path / "r.npz")
+    assert back["meta"] == meta and set(back["Z"]) == {"A"}
+    save_run(run, tmp_path / "plain.npz")
+    assert load_run(tmp_path / "plain.npz")["meta"] == {}
+    assert existing_ok(tmp_path / "missing.npz", sha) is False
+    assert existing_ok(tmp_path / "r.npz", sha) is True
+    with pytest.raises(RuntimeError):
+        existing_ok(tmp_path / "r.npz", "otherhash")
+    with pytest.raises(RuntimeError):
+        existing_ok(tmp_path / "plain.npz", sha)

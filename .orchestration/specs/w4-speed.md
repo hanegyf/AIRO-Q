@@ -53,6 +53,17 @@ def subset_shares(z, e_c, cost, mask, w=None) -> tuple:
     # returns (float(unrouted), float(routed))
 ```
 </interface>
+A previous attempt failed test_subsets on one mask. Implement subset_masks exactly like this:
+```python
+    e = df["E_c_site"].to_numpy(); sc = df["spin_contamination"].to_numpy(); ci = df["corr_index"].to_numpy()
+    q = df["q"].to_numpy(); jw = df["jw_span"].to_numpy(); u = np.asarray(u, dtype=float)
+    return {"all": np.ones(len(df), dtype=bool),
+            "C1 label boundary": np.abs(e - 0.07) <= 0.014,
+            "C2 instability onset": (sc > 1e-6) & (sc <= np.median(sc[sc > 1e-6])),
+            "C3 correlation crossover": (ci >= np.quantile(ci, 0.4)) & (ci <= np.quantile(ci, 0.6)),
+            "C4 hardest circuits": (q == 12) & (jw >= np.quantile(jw, 0.75)),
+            "C5 ML-flat region": u <= np.quantile(u, 0.2)}
+```
 <tests>tests/test_speed.py (exists, do not edit). Acceptance command:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_speed.py -q</tests>
 <constraints>numpy and itertools only. Do not edit tests or any other file. Do not copy the spec comments into the code. Style: no section-header comments, no dashed comment lines, spaces around operators and after commas, one blank line after a function ends, no blank line after `def`. Under 80 lines.</constraints>

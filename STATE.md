@@ -9,11 +9,18 @@ Updated 2026-11-13, wave 1 in progress.
 
 ## Done
 - Wave 0: ACCEPTANCE.md, ARCHITECTURE.md, DECISIONS.md (D1 oracle frozen: exact diagonalisation), QWEN_SLOTS = 2.
-- Wave 1 so far: `.venv` (pinned reference requirements, no qiskit); reference modules copied to src/airo_qs (without quantum/ and plotting/), config, development dataset, tests (56 pass); src/airoq/suite/scores.py merged (Qwen, attempt 2).
+- Wave 1 (closed, opus-reviewer APPROVE): environment, reference copies, scores.py (Qwen), matched.py (Sonnet), dev_baseline.py (Qwen); 5-seed baseline reproduces the reference within 0.003 (results/dev_baseline.json).
+- Wave 2 modules merged with passing tests: feedback/stream.py, suite/direct.py, evalx/build.py, spstar/function.py, evalx/criteria.py (all Qwen); evalx/ablation.py, spstar/tune.py, suite/knapsack.py (Sonnet after two Qwen failures each).
+- Design decisions D6 to D9 in DECISIONS.md (SP* form, eta = 0.035, suite clarifications).
 
-## In progress
-- w1-matched (src/airoq/evalx/matched.py): Qwen failed twice (a1 scope violation, a2 failing tests); escalated to sonnet-implementer.
-- w1-devbase (src/airoq/experiments/dev_baseline.py): spec and test committed, waits for w1-matched.
+## Stopped here (usage limit reached during wave 2)
+Specs and tests are committed but NOT yet dispatched for:
+1. w2-decide: .orchestration/specs/w2-decide.md, tests/test_decide.py -> src/airoq/evalx/decide.py
+2. w3-runeval: .orchestration/specs/w3-runeval.md, tests/test_run_eval.py -> src/airoq/experiments/run_eval.py (needs 1)
+3. w3-report: .orchestration/specs/w3-report.md, tests/test_final_report.py -> src/airoq/experiments/final_report.py (needs 2)
+Dispatch with scripts/qwen-worker.sh, gate with scripts/gate.sh <id> <attempt> <source file> <test file>.
+Then: wave 2 review (opus-reviewer), development run `python -m airoq.experiments.run_eval` and final_report on results/dev_eval, freeze commit, held-out build (seed 20261113, config copy with the new seed), one held-out evaluation, final report in docs/.
+The full test suite does not collect until 1 to 3 exist (their tests import missing modules).
 
 ## Lessons about the Qwen workers
 - They leave scratch test files (scope violation) unless the spec forbids it in so many words.

@@ -33,7 +33,8 @@ def verify_exact() -> int:
     # number of the 16 inputs where truth_table() differs from boolean_f_array(all_inputs(4)); 0 means exact
 
 def bits(r, q, i, thr, lam=1.0) -> np.ndarray:
-    # bool (N, 4) with the four columns defined in the context, in the order A, B, Q, I
+    # implement exactly: return np.stack([r >= thr[0] * lam, r >= thr[1] * lam, q >= thr[2] * lam, i >= thr[3] * lam], axis=1)
+    # (a previous attempt failed test_bits_and_decide because a column used the wrong array or threshold)
 
 def decide(r, q, i, thr, lam=1.0) -> np.ndarray:
     # X = bits(...); k = (X.astype(np.int64) << np.arange(4)).sum(axis=1); return truth_table()[k]

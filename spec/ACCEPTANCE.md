@@ -89,3 +89,26 @@ Every criterion is reported with its number, interval, pass or fail, and the com
 - Negative-result exit: if the budget ends and the gate has not been met, the best design is frozen anyway, the user is asked for the held-out build, the criteria are evaluated once, and the report is a documented negative result with the best hybrid found.
 - Escalation: two consecutive waves without measurable progress (no reduction of the development gap between SP* and the strongest cost-aware member, and no infrastructure milestone) stop the work for a report to the user.
 - Not allowed after held-out results exist: changing the oracle, suite, targets, grids, tolerance, seeds, or SP*.
+
+## 10. Amendment 1 (2026-11-13, before any held-out data exists; requested by the user)
+
+Sections 1 to 9 are unchanged and remain the test of the user's original definition (Part A). This amendment adds two pre-registered reports. They do not replace or soften criteria 1 to 5.
+
+### Part B: which router is faster (decision cost), reported even when accuracy is equal
+Measured on held-out rows, 5 seeds, at the operating points tuned for eps = 0.006, 0.010, 0.020, 0.030, for SP* (static and with feedback), ML*, the strongest cost-unaware router, and a physics-only span program (bits on spin contamination per cost and correlation index per cost, no ML).
+- B1 Signal reads per region. A signal is one of r, q, i (ACCEPTANCE section 3, DECISIONS D8). Reported: read-all count; the expected reads of the best lazy classical policy (the learned adaptive read order: the order of r, q, i with the lowest validation expected reads, stopping when f is decided); the same lazy policy is credited to the ML router where it applies (a single-score router reads 1 signal).
+- B2 Quantum read count for the same decisions: finding all K routed regions among M by amplitude-amplified search, (pi / 2) * sqrt(M * K) oracle calls, reported with 1 read per call (ideal) and with compute and uncompute of all three signals (6 reads per call). Reported with the routed fraction K / M and the break-even routed fraction below which the quantum count is lower than the lazy classical count. Coherent access to the signals is an assumption and is stated as such.
+- B3 Wall-clock time per region, measured on this machine, single process: ML inference for each model a router needs, the decision step (threshold, table lookup), and for reference the cheap-solver and exact-solver time per region from the dataset build. A router's decision time includes the inference of every model whose output it reads.
+- B4 Model size: number of validation-tuned parameters, number of fitted trees a router depends on.
+- Verdict rule for "faster": stated per measure (B1, B2, B3) as SP* lower, equal (within 5%), or higher than ML*. No overall pass or fail is derived from Part B.
+
+### Part C: accuracy on hard subsets and out of distribution
+At the eps = 0.010 operating point, for each router: the share of the subset's correlation energy left unrouted and the share of the subset's cost routed, 5 seeds, with a paired cluster-bootstrap interval for SP* minus ML* on the unrouted share. Subsets are defined from features only, except C1 which is a labelled diagnostic:
+- C1 label boundary: E_c per site within 20% of 0.07.
+- C2 instability onset: spin contamination above 1e-6 and at most the median of the positive values.
+- C3 correlation crossover: middle fifth of corr_index.
+- C4 hardest circuits (trainability risk, the stand-in for barren plateaus in a benchmark whose quantum solver is a cost model): 12 qubits and top quartile of jw_span.
+- C5 ML-flat region: lowest fifth of the all-features tree disagreement u.
+Out-of-distribution accuracy is criterion 3 of Part A (leave-one-system-out, temperature and vacancy shift), unchanged; the report adds SP* against the strongest feedback comparator beside SP* against ML*.
+
+Development-data values of all Part B and C quantities (one seed) are in DECISIONS.md D12.

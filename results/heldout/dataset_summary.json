@@ -1,0 +1,27 @@
+{
+  "n_fragments": 15898,
+  "n_materials": 1500,
+  "n_base_structures": 500,
+  "critical_fraction": 0.3193483457038621,
+  "critical_fraction_by_system": {
+    "Co-Al": 0.204,
+    "Fe-Al": 0.29,
+    "Fe-Cr": 0.67,
+    "Nb-Mo": 0.349,
+    "Ni-Al": 0.209,
+    "Ni-Co": 0.042,
+    "Ni-Cr": 0.25,
+    "Ni-Fe": 0.067,
+    "Ti-Al": 0.25,
+    "Ti-V": 0.781
+  },
+  "fragments_by_split": {
+    "train": 8756,
+    "test": 4026,
+    "val": 3116
+  },
+  "min_raw_correlation_energy": -3.197442310920451e-14,
+  "uhf_converged_fraction": 0.9822619197383319,
+  "tolerance_per_site": 0.07,
+  "build_seconds": 33.8
+}

@@ -1,5 +1,6 @@
 # Final evaluation report
 
+Provenance: test file dev, sha256 824391918a870a005a21b1394990564e34c49efac7b56bd03e36f7493ef0c417, commit 89802e4b5e890c61021809608717c04943bec645, test regions 3992.
 Candidate (SP*): SP-F. Strongest cost-aware machine learning router (ML*): CA6. Strongest cost-unaware router: CU3.
 Seeds in the in-distribution test: 5. Tables show mean compute cost, lower is better.
 
@@ -128,6 +129,17 @@ Criterion 1 (vs cost-unaware): PASS. The candidate is cheaper at 4 of 4 error ta
 
 Criterion 2 (vs cost-unaware): PASS. Relative cost difference per target (negative means the candidate is cheaper), mean: -1.8%, -4.0%, -7.4%, -10.3%; 95% interval low: -2.4%, -4.8%, -8.6%, -11.9%, high: -1.3%, -3.2%, -6.5%, -8.7%.
 
+## SP-F against the strongest feedback comparator (CA5H-F)
+
+Criterion 1 (vs feedback): FAIL. The candidate is cheaper at 0 of 4 error targets. Cost difference (candidate minus rival, negative is better) per target: 0.0011, 0.0008, 0.0002, 0.0002.
+
+Criterion 2 (vs feedback): FAIL. Relative cost difference per target (negative means the candidate is cheaper), mean: +0.2%, +0.1%, +0.1%, +0.1%; 95% interval low: +0.1%, +0.0%, -0.0%, +0.0%, high: +0.3%, +0.2%, +0.2%, +0.4%.
+
+Criterion 3 (vs feedback): FAIL. Overall result over leave-one-system-out and the two shift tests.
+- Leave-one-system-out: PASS. Wins 15, losses 13. Relative difference, mean: +0.0%, +0.9%, +0.0%; 95% interval low: -1.5%, -1.6%, -0.3%, high: +2.5%, +6.1%, +2.1%.
+- Temperature shift: FAIL. Wins 0, losses 3. Relative difference, mean: +0.1%, +0.2%, +0.1%; 95% interval low: -0.2%, -0.1%, -0.2%, high: +0.3%, +0.5%, +0.4%.
+- Vacancy shift: FAIL. Wins 0, losses 3. Relative difference, mean: +0.1%, +0.1%, +0.4%; 95% interval low: -0.0%, -0.1%, +0.0%, high: +0.3%, +0.4%, +0.8%.
+
 ## Ablation: SP-F against each variant
 
 ### ABL-mono
@@ -161,4 +173,8 @@ Mean cost at the absolute targets: 0.6427, 0.5250, 0.3497, 0.2152.
 Criterion 1 vs SP: FAIL. The candidate is cheaper at 0 of 4 error targets. Cost difference (candidate minus rival, negative is better) per target: 0.0023, 0.0024, 0.0027, 0.0016.
 
 Criterion 2 vs SP: FAIL. Relative cost difference per target (negative means the candidate is cheaper), mean: +0.4%, +0.5%, +0.8%, +1.0%; 95% interval low: +0.3%, +0.3%, +0.5%, +0.6%, high: +0.5%, +0.6%, +1.1%, +1.4%.
+
+## Attribution (criterion 4)
+
+Any difference between SP-F and a comparator comes from the routing function and its bits, and not from the span-program mechanism. Cost difference between SP (static) and ABL-mono per target (negative means SP is cheaper): 0.0000, 0.0000, 0.0000, -0.0001.
 

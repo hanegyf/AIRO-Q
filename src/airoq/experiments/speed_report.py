@@ -245,7 +245,7 @@ def to_markdown(agg) -> str:
             "Measured on this machine, every model and decision step single-threaded, best of 3 runs, in microseconds per region. "
             "A router's time includes every model whose output it reads and one decision step. "
             "Every router also needs the cheap solver output for the region, which is not included in these times. "
-            f"Reference from the dataset build: cheap solver {1e3 * ref['cheap_solver']:.2f} ms per region, exact solver {1e3 * ref['exact_solver']:.2f} ms per region.", ""]
+            f"Reference from the earlier development dataset build (reported in spec/BENCHMARK_REPORT.md, not re-measured here): cheap solver {1e3 * ref['cheap_solver']:.2f} ms per region, exact solver {1e3 * ref['exact_solver']:.2f} ms per region.", ""]
     per_router = agg["time"]["per_router"]
     out += _table(["router", "wall clock time per region (microseconds)"], [[name, f"{1e6 * v:.2f}"] for name, v in sorted(per_router.items(), key=lambda kv: kv[1])])
     out += ["", "Model inference alone, in microseconds per region: " + ", ".join(f"{k} {1e6 * agg['time'][k]:.2f}" for k in ("hgb", "rf_all", "rf_struct", "rf_direct", "lookup_sp", "threshold")) + ".", "",

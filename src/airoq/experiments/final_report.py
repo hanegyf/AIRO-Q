@@ -25,8 +25,11 @@ def check_complete(results, n_settings=13, n_seeds=5) -> None:
         if len(runs) != n_seeds:
             raise ValueError(f"setting {name} has {len(runs)} runs, expected {n_seeds}")
     hashes = {run.get("meta", {}).get("sha256") for runs in results.values() for run in runs}
-    if len(hashes) > 1:
-        raise ValueError(f"runs come from more than one dataset (sha256 values: {sorted(map(str, hashes))})")
+    if len(hashes) > 1 or None in hashes:
+        raise ValueError(f"runs lack provenance or come from more than one dataset (sha256 values: {sorted(map(str, hashes))})")
+    commits = {run.get("meta", {}).get("commit") for runs in results.values() for run in runs}
+    if len(commits) > 1:
+        raise ValueError(f"runs were produced by more than one commit: {sorted(map(str, commits))}")
 
 
 def evaluate(results, n_boot=1000) -> dict:

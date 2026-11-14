@@ -90,3 +90,11 @@ Development measurements (seed 20261007, scratch script, not a claim):
 
 ## D14 Pre-freeze re-review (opus-reviewer): APPROVE
 All eight findings of D13 confirmed fixed; development numbers consistent between the two reports. Non-blocking items applied before the freeze (orchestrator edits, three lines): the completeness check also refuses run files without provenance and run files from more than one commit; the solver reference times are labelled as coming from the earlier development build. Handled by procedure: the held-out run is started only from a clean working tree at the freeze commit (checked with `git status --porcelain -- src configs scripts`), and that check is recorded with the freeze. Left as is and stated in the report: the physics-only read count charges 2 reads when its first threshold is off; break-even fractions above 100% mean "any routed fraction"; the lazy count for the stacked router can be 0 reads while the span-program count is at least 1, which errs against SP*.
+
+## FREEZE (2026-11-14)
+- Code, configuration, comparator suite, SP* design, grids, seeds and report code are frozen at commit e65e582. This entry is the only change after it; the held-out run executes at the commit that adds this entry, which differs from e65e582 in DECISIONS.md only.
+- Frozen: oracle = exact diagonalisation (D1); SP* = SP-F (D8, eta 0.035, K_SP = 5); suite = CU1 to CU3, CA1, CA2, CA3, CA3A, CA4, CA5H, CA5R, CA6 and the feedback versions (D2, D9); ML* rule = lowest mean held-out cost among names starting with "CA"; criteria 1 to 5 (ACCEPTANCE section 8); Parts B and C (ACCEPTANCE section 10).
+- Reviews before the freeze: wave 1 APPROVE, wave 2 APPROVE, waves 3 and 4 REQUEST_CHANGES then APPROVE after fixes (D13, D14).
+- Working tree checked clean for src, configs, scripts and tests before the held-out build.
+- Held-out data: configs/heldout.yaml, seed 20261113, built once; evaluated once into results/heldout_eval. No held-out row has been generated or read before this entry.
+- Development expectation recorded before seeing held-out data: criteria 1, 2 and 3 fail against ML*; SP-F beats the strongest cost-unaware router; Part B verdicts are "equal".

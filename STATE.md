@@ -10,7 +10,7 @@ Updated 2026-11-14 UTC. The project has reached the negative-result exit of spec
 - Full account: docs/FINAL_REPORT.md. Machine tables: results/heldout_report.md, results/heldout_speed.md. Decisions and reviews: DECISIONS.md D1 to D15 and FREEZE.
 
 ## Reviews
-Wave 1 APPROVE; wave 2 APPROVE; waves 3 and 4 REQUEST_CHANGES then APPROVE (pre-freeze); final report REQUEST_CHANGES twice on wording, corrections applied (see DECISIONS.md D15 and its follow-up line for the last verdict).
+Wave 1 APPROVE; wave 2 APPROVE; waves 3 and 4 REQUEST_CHANGES then APPROVE (pre-freeze); final report REQUEST_CHANGES twice on wording, then APPROVE after corrections (DECISIONS.md D15).
 
 ## Not done / open for the user
 - The held-out seed 20261113 is spent. Any new design needs a new seed and a new pre-registration.

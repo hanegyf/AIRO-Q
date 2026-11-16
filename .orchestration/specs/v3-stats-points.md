@@ -37,3 +37,11 @@ def boot_points(results, a, b, W) -> np.ndarray:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v3_stats_points.py -q</tests>
 <constraints>Only the imports above. Convert arrays to float64 before the matrix products. Do not edit tests or any other file. Write the file with a relative path inside the current directory. Create NO other file anywhere (no scratch, demo or test scripts); the only command you may run is the acceptance command. Do not copy the spec comments into the code. Style: spaces around operators and after commas, one blank line after a function ends, no blank line after `def`, file ends with a newline. Under 60 lines.</constraints>
 <stop_conditions>If blocked or the spec is ambiguous, stop and explain; do not improvise an interface.</stop_conditions>
+<retry_note>Attempt 1 failed two tests.
+1. boot_points indexed arrays with the router NAMES. a and b are names: use ia = results[0]["routers"].index(a), ib = results[0]["routers"].index(b). Implement literally:
+       out = np.empty((len(W), P))
+       for i, w in enumerate(W):
+           out[i] = np.mean([point_metrics(res, w)[0][ia] - point_metrics(res, w)[0][ib] for res in results], axis=0)
+   (average over SEEDS of the per-point difference; never average over points or routers).
+2. point_metrics: build the raw values first with NaN kept (raw[r, p]); void for an error-target point = np.isnan(raw[index of "Oracle", p]) if "Oracle" is in res["routers"] else False; void for a fraction point is always False; only then replace NaN (1.0 for error-target columns, e0 for fraction columns). e0 = res["offset"] + (res["e_tot"] @ w) / (res["atoms"] @ w).
+Create exactly one file inside the current directory; no scratch or test files.</retry_note>

@@ -22,7 +22,7 @@ def members(names, cands, cls) -> list:
 
 def combine(tables, mode) -> tuple:
     # (metric, void). "concat": np.hstack of the metrics and np.concatenate of the voids.
-    # "mean": mean of the metrics over the tables (same shape); void = logical OR of the voids
+    # "mean": per point, the mean of the metrics over the tables where that point is not void (plain mean if it is void in all); void = void in every table
 
 def score(metric, void) -> np.ndarray:
     # (R,): over the non-void points, the mean of metric[:, p] / np.median(metric[:, p])

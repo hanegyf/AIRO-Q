@@ -35,7 +35,12 @@ def evaluate(cells, mode, champion, cands, n_boot, boot_seed):
         rs = [subset(r, [champion, ml_star, "Oracle"]) for r in cells[c]]
         W = boot_weights(len(rs[0]["atoms"]), n_boot, boot_seed)
         boots.append(boot_points(rs, champion, ml_star, W))
-    boot = np.hstack(boots) if mode == "concat" else np.mean(boots, axis=0)
+    if mode == "concat":
+        boot = np.hstack(boots)
+    else:
+        keep = np.array([~cell_table(cells[c])["void"] for c in sorted(cells)], dtype=float)
+        keep = np.where(keep.sum(axis=0) == 0, 1.0, keep)
+        boot = np.einsum("cbp,cp->bp", np.array(boots), keep) / keep.sum(axis=0)
     i, j = names.index(champion), names.index(ml_star)
     d = metric[i] - metric[j]
     v = verdict(d, metric[j], boot, void)

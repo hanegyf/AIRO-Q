@@ -118,3 +118,10 @@ All eight findings of D13 confirmed fixed; development numbers consistent betwee
 - Temple bound: not rigorous without a lower bound on the first excited energy; T uses the Anderson bound unless wave 1 finds one.
 - A 6-structure timing pilot was refused by the workspace (dataset build without approval); build times in FEASIBILITY_V3 are estimates.
 - No v3 freeze yet. No held-out row exists for any v3 seed.
+
+## D17 Approval and wave 1 evidence (2026-11-15)
+- The user approved spec/ACCEPTANCE_V3.md as drafted (areas X, R, Q and S2-low included), chose the business-parameter sweep, and approved a timing pilot.
+- Pilot (throwaway seed 999001, scratch folder, 6 base structures, 6 processes): 192 regions of 3 to 6 atoms in 2.3 s; 124 regions with target size 7 to 8 (115 of them 7 or 8 atoms) in 2.2 s. UHF + ED builds are minutes at any planned size; no solver change is needed for S5.
+- Bit V as written in appendix A (HVA L = 1 from the UHF determinant) gains nothing: 0.0000 of E_c on 8 of 8 random models under three optimiser settings; the UHF determinant is a stationary point of the one-layer ansatz, and a computational-basis start ends far above the UHF energy. L = 2 with 3 restarts recovers 30 to 90% of E_c but needs 435 to 600 energy evaluations, against 100 for a full solve in the cost model. Scratch runs, not a claim. Decision: `variational_gain` takes L as an argument; F2 and F15 are evaluated with L = 1 as written and with L = 2 as a logged variant (F2b, F15b), both charged per evaluation. Expectation: V is dead at L = 1 and too expensive at L = 2.
+- L = 3 VQE (S9 solver) takes 1.5 to 2.0 s per region: about 25 minutes for the development set and about 50 minutes for HO-core on 20 processes. The HO-core part exceeds 30 minutes and needs the user's approval.
+- src/airoq/bits/hva_np.py is a mechanical copy of the numpy parts of reference quantum/hva.py (qiskit parts left out); no new dependency. Author: none (reference code).

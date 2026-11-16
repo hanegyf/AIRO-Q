@@ -1,6 +1,6 @@
 # AIRO-Q v3 goal
 
-Status: DRAFT for user approval (wave 0, 2026-11-15). Replaces spec/GOAL.md for the v3 run; spec/GOAL.md and the v2 result stay untouched.
+Status: APPROVED by the user on 2026-11-15. Replaces spec/GOAL.md for the v3 run; spec/GOAL.md and the v2 result stay untouched.
 
 ## 1. Question
 

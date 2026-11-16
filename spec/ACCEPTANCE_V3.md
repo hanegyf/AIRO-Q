@@ -1,6 +1,6 @@
 # Acceptance criteria v3 (pre-registered)
 
-Status: DRAFT for user approval (wave 0, 2026-11-15). Derived from spec/GOAL_V3.md. After approval nothing in sections 2 to 9 changes once any held-out row exists; a change before the freeze is logged in STATE.md and DECISIONS.md.
+Status: APPROVED by the user on 2026-11-15 as drafted, including areas X, R, Q and S2-low. Derived from spec/GOAL_V3.md. After approval nothing in sections 2 to 9 changes once any held-out row exists; a change before the freeze is logged in STATE.md and DECISIONS.md.
 
 ## 1. User decisions carried over
 
@@ -81,6 +81,6 @@ Pass requires: no `base_id` or structure hash shared between train, validation a
 - Wave budget: 8 waves after approval (W1 to W8 of the launch prompt). W7 and W8 are review fixes only.
 - Escalation: two waves in a row without measurable progress stop the work for a report.
 - Negative exit: at the end of W5, or when the budget ends, the best candidates are frozen as champions whatever the development numbers say, the held-out builds are requested, every area is evaluated once and gets its verdict. If no area is a WIN the result is a documented negative result. A scenario dropped for feasibility is reported as DROPPED with the reason.
-- Business parameters: price per circuit execution, CPU cost per core-hour, penalty per target miss. Values from the user, or the sweep: price 1e-5, 1e-4, 1e-3 dollars; CPU 0.02, 0.05, 0.20 dollars per core-hour; penalty 0, 1e3, 1e4, 1e5 dollars per miss, with a sensitivity table. Recorded here before the freeze: PENDING.
+- Business parameters: price per circuit execution, CPU cost per core-hour, penalty per target miss. Values from the user, or the sweep: price 1e-5, 1e-4, 1e-3 dollars; CPU 0.02, 0.05, 0.20 dollars per core-hour; penalty 0, 1e3, 1e4, 1e5 dollars per miss, with a sensitivity table. User decision 2026-11-15: use the sweep.
 - Equivalence for recommendations: routers within 0.5% relative cost are called equivalent and the simpler one (fewer parameters, fewer dependencies) is recommended.
 - Review: opus-reviewer APPROVE in two consecutive waves.

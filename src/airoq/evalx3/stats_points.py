@@ -20,17 +20,22 @@ def point_metrics(res, w=None):
         raw[r, :len(targets)] = [interp_cost_at_error(err[r], cost[r], t) for t in targets]
         raw[r, len(targets):] = [interp_cost_at_error(frac[r], err[r], f) for f in fracs]
     void = np.zeros(raw.shape[1], dtype=bool)
-    if "Oracle" in res["routers"]:
+    if "err_min" in res:
+        void[:len(targets)] = np.asarray(targets, dtype=float) < float(res["err_min"]) - 1e-12
+    elif "Oracle" in res["routers"]:
         void[:len(targets)] = np.isnan(raw[list(res["routers"]).index("Oracle"), :len(targets)])
     m = raw.copy()
     m[:, :len(targets)] = np.where(np.isnan(raw[:, :len(targets)]), 1.0, raw[:, :len(targets)])
     m[:, len(targets):] = np.where(np.isnan(raw[:, len(targets):]), e0, raw[:, len(targets):])
     return m, void
 
-def cell_table(results):
+def cell_table(results, min_bases=30):
     pms = [point_metrics(res) for res in results]
     per_seed = np.stack([m for m, _ in pms])
-    return {"routers": list(results[0]["routers"]), "per_seed": per_seed, "metric": per_seed.mean(axis=0), "void": np.logical_or.reduce([v for _, v in pms])}
+    void = np.logical_or.reduce([v for _, v in pms])
+    if len(results[0]["atoms"]) < min_bases:
+        void = np.ones_like(void, dtype=bool)
+    return {"routers": list(results[0]["routers"]), "per_seed": per_seed, "metric": per_seed.mean(axis=0), "void": void}
 
 def boot_weights(G, n_boot, seed):
     rng = np.random.default_rng(seed)

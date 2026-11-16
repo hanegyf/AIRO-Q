@@ -3,7 +3,7 @@ import json
 import numpy as np
 import pytest
 
-from airoq.experiments.report_v3 import COMBINE, final_report, load_dir, select, to_markdown
+from airoq.experiments.report_v3 import COMBINE, SUITE, final_report, load_dir, missing_suite, select, to_markdown
 
 CANDS = {"F1": {"class": "sp", "names": ["A", "B"]}, "F2": {"class": "sp", "names": ["A", "B", "C"]}, "H1": {"class": "hybrid", "names": ["A", "B"]},
          "CA-MAT": {"class": "ml", "names": ["A", "S", "X", "Y"]}}
@@ -53,6 +53,11 @@ def test_select_and_final_report(tmp_path):
     assert rep["areas"]["S1"]["sp"]["status"] == "LOSS" and rep["areas"]["S1"]["sp"]["p_holm"] is None
     assert rep["areas"]["S2"]["hybrid"]["status"] == "LOSS" and rep["areas"]["S1"]["hybrid"]["status"] in ("TIE", "LOSS", "WIN")
     json.dumps(rep)
+    miss = missing_suite(data)
+    assert ("S1", "core", 1, "CA5H+") in miss and ("S1", "core", 1, "CA4") in miss and not any(m[3] == "CA5H" for m in miss) and not any(m[0] == "S2-low" for m in miss)
+    assert "CA-MAT" in SUITE and len(SUITE) == 16
+    with pytest.raises(RuntimeError):
+        final_report(data, champs, CANDS, 50, 1, require_suite=True)
     mixed = {a: {c: [dict(r) for r in rs] for c, rs in cells.items()} for a, cells in data.items()}
     mixed["S1"]["core"][0]["commit"] = "zzz"
     with pytest.raises(RuntimeError):

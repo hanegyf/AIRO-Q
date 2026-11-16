@@ -3,7 +3,7 @@ import json
 import numpy as np
 import pytest
 
-from airoq.experiments.run_v3 import AREAS, build_cells, load_cands, load_result, run_all
+from airoq.experiments.run_v3 import AREAS, build_cells, files_sha, load_cands, load_result, run_all, tree_is_clean
 from airoq.spv3.formula import truth_table
 from v3_fixture import tiny_aug
 
@@ -29,7 +29,7 @@ def test_build_cells_covers_every_area():
 
 def test_load_cands():
     cands, tts = load_cands("configs/v3_candidates.yaml", only=["F0", "H15"])
-    assert list(cands) == ["F0", "H15"] and np.array_equal(tts["F0"], truth_table(cands["F0"]["tree"], cands["F0"]["names"]))
+    assert list(cands) == ["F0", "H15", "CA-MAT", "CA-ACQ"] and np.array_equal(tts["F0"], truth_table(cands["F0"]["tree"], cands["F0"]["names"]))
     assert len(load_cands("configs/v3_candidates.yaml")[0]) == 30
 
 
@@ -56,3 +56,12 @@ def test_a_formula_that_differs_from_its_span_program_is_refused(tmp_path, monke
     with pytest.raises(ValueError):
         m.load_cands("configs/v3_candidates.yaml", only=["F0"])
 
+
+
+def test_file_hash_and_clean_tree_check(tmp_path):
+    a, b = tmp_path / "a", tmp_path / "b"
+    a.write_bytes(b"one")
+    b.write_bytes(b"two")
+    import hashlib
+    assert files_sha([a, b]) == hashlib.sha256(b"onetwo").hexdigest() and files_sha([a]) != files_sha([a, b])
+    assert isinstance(tree_is_clean(), bool)

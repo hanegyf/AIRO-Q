@@ -19,7 +19,8 @@ def point_metrics(res, w=None) -> tuple:
     # error target t:      m[r, p] = interp_cost_at_error(err[r], cost[r], t), NaN replaced by 1.0            (cost at matched error)
     # fraction target f:   m[r, p] = interp_cost_at_error(frac[r], err[r], f), NaN replaced by e0             (error at matched routed fraction)
     #                      with e0 = res["offset"] + (res["e_tot"] @ w) / (res["atoms"] @ w)
-    # void[p] is True when the value of the router named "Oracle" was NaN before the replacement; all False if there is no "Oracle"
+    # void[p] for an error-target point is True when the value of the router named "Oracle" was NaN before the replacement (False if there is no "Oracle");
+    # void[p] for a fraction point is always False
 
 def cell_table(results) -> dict:
     # results: list of res, one per seed, same routers. per_seed = np.stack of the m arrays (S, R, P)

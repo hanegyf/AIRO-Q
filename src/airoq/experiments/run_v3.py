@@ -14,7 +14,7 @@ from airoq.evalx3.cells_core import cells_s1, cells_s2, cells_group_out, cells_s
 from airoq.evalx3.cells_hw import cells_s9, cells_s13, cells_s14
 from airoq.evalx3.cells_mod import cells_s7, cells_s8, cells_s11, cells_s12, cells_x
 from airoq.evalx3.run_cell import run_cell
-from airoq.spv3.formula import truth_table
+from airoq.spv3.formula import mismatches, truth_table
 
 AREAS = ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S11", "S12", "S13", "S14", "S15", "X")
 
@@ -41,11 +41,16 @@ def load_cands(path, only=None) -> tuple:
         cands = yaml.safe_load(f)["candidates"]
     if only is not None:
         cands = {k: cands[k] for k in only}
+    if any(mismatches(c["tree"], c["names"]) != 0 for c in cands.values()):
+        raise ValueError("a candidate formula differs from its span program")
     return cands, {k: truth_table(c["tree"], c["names"]) for k, c in cands.items()}
 
 def run_one(cell, cfg, cands, tts, seed, out_dir, keep, meta):
     path = Path(out_dir) / f"{cell['area']}__{cell['name']}__{seed}.npz"
     if path.exists():
+        old = load_result(path)
+        if any(str(old.get(k)) != str(v) for k, v in meta.items()):
+            raise RuntimeError(f"{path} was produced by another commit or dataset")
         return path
     res = run_cell(cell, cfg, cands, tts, seed, 1, keep)
     res.update(meta)
@@ -80,7 +85,10 @@ def main():
     cands, tts = load_cands(args.cands, args.only)
     keep = Path(args.keep).read_text().split() if args.keep else None
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    meta = {"commit": commit, "data_sha": hashlib.sha256(Path(args.test or args.dev).read_bytes()).hexdigest()}
+    sha = hashlib.sha256(Path(args.test or args.dev).read_bytes())
+    if args.test_large:
+        sha.update(Path(args.test_large).read_bytes())
+    meta = {"commit": commit, "data_sha": sha.hexdigest()}
     paths = run_all(args.areas, args.seeds, dev, test, test_large, cfg, hw_fit, cands, tts, args.out, args.jobs, keep, meta)
     print(f"files {len(paths)}")
 

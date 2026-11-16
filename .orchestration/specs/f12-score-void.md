@@ -12,3 +12,4 @@ def score(metric, void) -> np.ndarray:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v3_stats_area.py -q</tests>
 <constraints>Edit only that function. Do not edit tests or any other file. Create NO other file anywhere (no scratch or test scripts); the only command you may run is the acceptance command. Add no comments. Keep the existing style.</constraints>
 <stop_conditions>If blocked or the spec is ambiguous, stop and explain; do not improvise an interface.</stop_conditions>
+<retry_note>Attempt 1 did not implement the fallback: with void = [True, True, True] the result must equal metric.mean(axis=1) over ALL points. Replace the body of score by exactly the four lines of the interface. Create no other file.</retry_note>

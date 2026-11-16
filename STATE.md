@@ -6,23 +6,20 @@ Updated 2026-11-15. v2 is closed (negative result, docs/FINAL_REPORT.md, DECISIO
 - Wave 0: planning files approved by the user 2026-11-15 (sweep for business parameters); D16, D17.
 - Wave 1: src/airoq/bits/ anderson.py (T), mp2.py (M), uhfmult.py (G), vqe1.py (V), signals.py: Qwen. conformal.py (K): Qwen, alpha fix by Sonnet after two Qwen failures. experiments/augment.py: Sonnet after two Qwen failures. hva_np.py: copy of reference code. Review: APPROVE (D18).
 
-## Stopped mid wave 2 (2026-11-16, usage limit reached)
+## Status (2026-11-16, late morning): waves 2 and 3 code merged, development run in progress
 - User permissions for the unattended run: DECISIONS.md D19 (all waves, held-out builds after the freeze, local commits only because the push needs a passphrase).
-- J1 done and committed: data/processed/dataset_default_aug.csv.gz. Findings in D20 (T valid but loose, V dropped, M strongest new signal).
-- Merged in wave 2 (Qwen): src/airoq/spv3/formula.py, lazy.py. Committed by the orchestrator: configs/v3.yaml, configs/v3_candidates.yaml, configs/v3_hw_fit.json, src/airoq/hw/ (copies of reference hw_model.py and noise_model.py).
-- Running when the session stopped: Qwen attempt 2 of v2-tune (spv3/tune.py) and v2-plus (evalx3/plus.py), with gate.sh after them: check `git log` and .orchestration/results/v2-tune-a2.result.json, v2-plus-a2.result.json; a second failure goes to sonnet-implementer with ESCALATION.
-- Running when the session stopped: job J2 (three-layer VQE energies, 16 processes), output in the session scratch folder as dev_l3.csv.gz. If that file is gone, rerun: `python -m airoq.experiments.augment --config configs/default.yaml --data data/processed/dataset_default.csv.gz --out <file> --jobs 16 --layers 3`, then copy columns v_gain3 and v_nfev3 into dataset_default_aug.csv.gz (join on mat_id, frag_id).
-- Specs and failing tests committed, not yet dispatched: v2-prep (evalx3/prep.py), v2-routers (evalx3/routers.py), v3-cells-core (evalx3/cells_core.py).
+- Data: dataset_default_aug.csv.gz (J1 + J2 columns), dataset_v3_devL_aug.csv.gz (Dev-L, 7 to 8 atoms). Held-out configs written, NOT built: configs/v3_ho_core.yaml, configs/v3_ho_L.yaml.
+- Code merged. Qwen: spv3/formula.py, spv3/lazy.py, evalx3/plus.py, evalx3/prep.py, evalx3/routers.py, evalx3/cells_mod.py, evalx3/cells_hw.py, evalx3/leakage.py. Sonnet (each after two Qwen failures): spv3/tune.py, evalx3/cells_core.py, evalx3/stats_points.py, evalx3/stats_area.py, evalx3/area_eval.py, evalx3/run_cell.py, experiments/run_v3.py. Orchestrator: configs, copies of reference hw_model.py and noise_model.py.
+- Running: development run `python -m airoq.experiments.run_v3 --dev data/processed/dataset_default_aug.csv.gz --test-large data/processed/dataset_v3_devL_aug.csv.gz --out results/v3/dev --jobs 18` (about 250 cell-seed files in results/v3/dev; rerunning the command skips finished files). Qwen task v3-report (experiments/report_v3.py): gate with `scripts/gate.sh v3-report 1 src/airoq/experiments/report_v3.py tests/test_v3_report.py`.
 
 ## Next
-1. Gate tune and plus; dispatch prep, then routers and cells-core.
-2. Still to specify: evalx3/cells_mod.py (S7, S8, S9, S11 to S14, X: frame changes, offsets, eps grids; design notes below), evalx3/run_cell.py (one cell and seed: prepare3, run_routers, CA4 knapsack, sums per base structure and per block of 50 stream materials), evalx3/stats.py (point metrics, ML* choice, 10,000-replicate paired bootstrap, Holm), reports, S10 generator, S16 audit, F10, F12, CA-PSF.
-3. Development runs for all areas, champion selection, freeze entry in DECISIONS.md, held-out builds (seeds 20261201 to 20261203), one evaluation, reports, reviews.
+1. Report: `python -m airoq.experiments.report_v3 --dir results/v3/dev --mode select --champions results/v3/champions.json`, then `--mode final` on the development files for the development expectation.
+2. Wave review by opus-reviewer of the wave 2 and 3 files.
+3. Freeze entry in DECISIONS.md (champions, suite, commit, development expectation), then build HO-core (seed 20261201, with layers 1 and 3) and HO-L (seed 20261202), run the leakage audit, evaluate once with `--only` champions and `--keep`, write the reports.
+4. Not built: S10 (coupled regions), areas R and Q, F10, F12, CA-PSF, the appendix C statistics beyond cost at matched error. Decide per item: build before the freeze or record as DROPPED with the reason.
 
-## Design notes for the unwritten modules
-- S9: E_c is replaced by the gain E_c - residual, residual from `quantum_region_error` with recovered = v_gain3 / E_c per region; offset = residual sum per atom; targets 0.60, 0.70, 0.85 of the original all-classical error. S14: E_c set to 0 on infeasible regions, offset = their error. S13: test cost = shots_per_eval x depth from `attach_hw_columns`.
-- Cells with an offset or relative targets tune on eps values that are fractions (REL_EPS) of the validation all-classical error, in addition to the absolute grid.
-- Area X: one priced read (the UHF run), D20. Feedback versions are not run when prices are set.
+## One-seed development smoke result (S1, seed 20261007, not a claim)
+Oracle .634 .517 .342 .208; CA5H+ .637 .520 .346 .211; best hybrid about .638 .520 .346 .211; CA5H .640 .524 .349 .215; F1 .641 .526 .349 .216; physics-only F14 .656 .542 .362 .224; CU3 .656 .550 .381 .242.
 
 ## Risks
 - T coverage may be near zero; V's charge is close to a full solve; S10 may reduce to S1 (5% drop rule); S9 depends on the VQE job time.

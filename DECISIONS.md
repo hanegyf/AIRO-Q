@@ -104,3 +104,17 @@ All eight findings of D13 confirmed fixed; development numbers consistent betwee
 - First verdict REQUEST_CHANGES on the report's claims, all accepted: the unseen-system saving of 13% to 14% comes from the 1.0 rule for unreachable targets in two systems (Ni-Co, Ni-Fe), not from cheaper routing; "matches ML*" replaced by the measured significant loss; the win over the cost-unaware router is attributed to cost-awareness, which ML* has too; the wrong development expectation for Part B is stated; ablation (b) is reported; subset shares are flagged as not cost-matched; config file name, timezone, eps 0.006 and the solver-time ratio are corrected or disclosed; SHA-256 list of the run files recorded in results/heldout_eval.sha256.
 - Negative-result exit of spec/GOAL.md applies: criteria 1, 2 and 3 fail on held-out data against ML* (CA5H). No criterion was relaxed.
 - Follow-up to D15: after two rounds of wording corrections (commits b740560 and b370fb4) the final review verdict is APPROVE: held-out run intact, numbers match the result files, negative result stated plainly, criteria applied as pre-registered. Criterion 5 (APPROVE in two consecutive waves): the pre-freeze code review (D14) and this final review of run and report are both APPROVE.
+
+# v3
+
+## D16 v3 wave 0 plan (2026-11-15, DRAFT until the user approves spec/ACCEPTANCE_V3.md)
+- Documents: spec/V3_CANDIDATES.md (appendices A to C, verbatim), spec/GOAL_V3.md, spec/ACCEPTANCE_V3.md, spec/FEASIBILITY_V3.md.
+- Reused from v2 with no reason found to change: ED oracle (D1), UHF cheap solver, `quantum_cost_columns`, cluster bootstrap over base_id, ML seeds 20261007 to 20261011, QWEN_SLOTS = 2 (D4).
+- Seeds. Spent: 20261113 (v2 held-out; file not read in v3). Development dataset seeds: 20261007 (existing), 20261121 (Dev-L, 7 to 8 atoms), 20261122 (Dev-C, coupled pairs). Held-out dataset seeds, none built: 20261201 (HO-core), 20261202 (HO-L), 20261203 (HO-C). Bootstrap seed 778, 10,000 replicates (1,000 replicates cannot resolve a Holm-adjusted p-value over about 40 claims).
+- ML*_area is chosen mechanically on the held-out run among cost-aware members with at most the champion's number of tuned parameters (as D2). Rejected: naming ML* from development data.
+- Added by the orchestrator to the 16 scenarios, for approval: areas X (priced signal reads), R (risk-weighted cost) and Q (query model), because "expensive bits", "guarantees" and "coherent access" from the structural fact have no scenario of their own in appendix B; sub-area S2-low (1 to 10% labels).
+- Void-point rule added: a point the oracle ranking cannot reach does not count. Reason: in v2 the 1.0 rule for unreachable targets produced apparent savings of 13 to 14% that were not cheaper routing (D15).
+- S10 coupling definition proposed in FEASIBILITY_V3 section 3; to be frozen before the Dev-C build. Drop rule: coupling share of error below 5%.
+- Temple bound: not rigorous without a lower bound on the first excited energy; T uses the Anderson bound unless wave 1 finds one.
+- A 6-structure timing pilot was refused by the workspace (dataset build without approval); build times in FEASIBILITY_V3 are estimates.
+- No v3 freeze yet. No held-out row exists for any v3 seed.

@@ -47,8 +47,10 @@ def test_s9_cells():
 def test_s13_changes_only_the_test_cost():
     v3, dev, test = frames()
     (c,) = cells_s13(dev, test, v3, FIT)
-    want = test.shots_per_eval * attach_hw_columns(test, FIT, 3)["depth"]
-    assert np.allclose(c["test"].quantum_cost, want) and c["targets"] == v3["abs_targets"]
+    raw = test.shots_per_eval * attach_hw_columns(test, FIT, 3)["depth"]
+    want = raw * (test.quantum_cost.sum() / raw.sum())
+    assert np.allclose(c["test"].quantum_cost, want) and c["targets"] == v3["abs_targets"] and c["name"] == "depthnorm"
+    assert np.isclose(c["test"].quantum_cost.sum(), test.quantum_cost.sum())
     assert np.allclose(c["train"].quantum_cost, dev[dev.split == "train"].quantum_cost)
     assert c["test"].drop(columns="quantum_cost").equals(test.drop(columns="quantum_cost"))
 

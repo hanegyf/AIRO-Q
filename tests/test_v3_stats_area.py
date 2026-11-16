@@ -26,6 +26,7 @@ def test_combine_score_and_best():
     void = np.array([False, False, True])
     s = score(metric, void)
     assert np.allclose(s, [0.35, 0.325, 0.5])
+    assert np.allclose(score(metric, np.array([True, True, True])), metric.mean(axis=1))
     assert best(["a", "b", "c"], metric, void, ["a", "c"]) == "a" and best(["a", "b", "c"], metric, void, ["a", "b", "c"]) == "b"
 
 

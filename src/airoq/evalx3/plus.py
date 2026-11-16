@@ -25,7 +25,7 @@ def oof_predict(df, feats, kind, seed, n_folds=3) -> np.ndarray:
     bases = np.unique(df["base_id"])
     np.random.default_rng(seed).shuffle(bases)
 
-    for part in np.array_split(bases, n_folds):
+    for part in np.array_split(bases, min(n_folds, len(bases))):
         test = df["base_id"].isin(part).to_numpy()
         out[test] = predict_reg(fit_reg(df[~test], feats, kind, seed), df[test], feats)
 
@@ -42,16 +42,18 @@ def material_agg(df, pred) -> dict:
     smat = (p.groupby(mat).transform("sum") / n.groupby(mat).transform("sum")).to_numpy()
     return {"rmax": rmax, "smat": smat}
 
-def fit_plus(train, kind, seed, n_jobs=1) -> dict:
+def fit_plus(train, kind, seed, n_jobs=1, extra=None) -> dict:
+    extra = {} if extra is None else extra
     feats = direct_features()
-    plus_feats = feats + NEWF + ["rmax", "smat"]
+    plus_feats = feats + NEWF + ["rmax", "smat"] + sorted(extra)
     base = fit_reg(train, feats, kind, seed, n_jobs)
     agg = material_agg(train, oof_predict(train, feats, kind, seed))
-    plus = fit_reg(train.assign(**agg), plus_feats, kind, seed, n_jobs)
+    plus = fit_reg(train.assign(**agg, **extra), plus_feats, kind, seed, n_jobs)
     return {"base": base, "plus": plus, "feats": feats, "plus_feats": plus_feats}
 
-def predict_plus(models, df) -> dict:
+def predict_plus(models, df, extra=None) -> dict:
+    extra = {} if extra is None else extra
     base = predict_reg(models["base"], df, models["feats"])
     agg = material_agg(df, base)
-    plus = predict_reg(models["plus"], df.assign(**agg), models["plus_feats"])
+    plus = predict_reg(models["plus"], df.assign(**agg, **extra), models["plus_feats"])
     return {"base": base, "plus": plus, "rmax": agg["rmax"], "smat": agg["smat"]}

@@ -33,9 +33,7 @@ def combine(tables, mode) -> tuple:
     return (ms * w).sum(axis=0) / w.sum(axis=0), all_void
 
 def score(metric, void) -> np.ndarray:
-    nv = ~void
-    med = np.median(metric[:, nv], axis=0)
-    return np.mean(metric[:, nv] / med, axis=1)
+    return metric[:, ~void].mean(axis=1)
 
 def best(names, metric, void, allowed) -> str:
     s = score(metric, void)
@@ -71,6 +69,6 @@ def holm(pvals) -> dict:
 def final(v, p_adj) -> str:
     if v["void"]:
         return "VOID"
-    if v["claim"] and p_adj <= 0.05:
+    if v["claim"] and p_adj < 0.05:
         return "WIN"
     return "LOSS" if v["loss"] else "TIE"

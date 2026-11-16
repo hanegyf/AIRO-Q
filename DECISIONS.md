@@ -146,3 +146,26 @@ All eight findings of D13 confirmed fixed; development numbers consistent betwee
 - Rank correlation with E_c (Spearman, raw / per cost): M 0.79 / 0.83, V2 0.74 / 0.80, G spread 0.71 / 0.72, spin contamination 0.63 / 0.70, G count 0.54 / 0.68, T bound 0.42 / 0.64. M is the strongest physics signal so far (the v1 ML probability had 0.84).
 - Area X clarification (before the freeze): there is one priced read, the UHF run. M, G, T, spin contamination and every ML score that uses UHF features become available with that one read; structure-only scores are free. The acceptance text listed them as separate reads; they are not separate computations.
 - Suite clarification: the acquisition cascade CA-ACQ, the material screen CA-MAT and the hybrids are expressed in the same formula machinery as the span-program candidates (configs/v3_candidates.yaml, field `class`). ML-plus regressors (CA5H+, CA5R+) get every new signal and the material aggregates as features. CA-PSF, F10 and F12 are pending.
+
+## D21 Development run 1 and the wave 2-3 review (2026-11-16): REQUEST_CHANGES, fix wave before any freeze
+Development run 1 (250 cell-seed files, results/v3/dev, report results/v3/dev_report.md, produced before the fixes below; not a claim): no area is a win. Span-program champions lose by 0.3% to 2.5% in most areas (7.8% in S8); hybrid champions are within 0.2% of ML* in every area except S8 and X; S9 is void. At 1% labels the physics-only program F14 (no trained model) costs 0.555 / 0.381 at errors 0.010 / 0.020, against 0.537 / 0.493 for CA5H+, 0.538 / 0.361 for CA6+, 0.569 / 0.391 for CA5H and 0.600 / 0.418 for CU3.
+
+Review (opus-reviewer, two parallel passes). Blocking findings, all accepted:
+- The ML-plus regressors did not get every signal the bits read (base HGB and RF predictions, their disagreement, the structure-only prediction). Fix: these four are added as plus features, out-of-fold on the training rows (tasks f7, f8).
+- ML* and the champions were ranked by a median-normalised score instead of the pre-registered plain mean. Fix: plain mean over non-void points (f3). The WIN test uses a Holm-adjusted p strictly below 0.05.
+- The "fewer than 30 test base structures" void rule was missing, and "the oracle cannot reach the target" was judged from a validation-tuned oracle. Fix: a cell with fewer than 30 test bases is void; a target is void when it is below the lowest error any routing can reach on the test rows (f1, f2). In mean mode the bootstrap uses the same non-void cells as the estimate (f4).
+- The leakage audit used a signature that is not a structure identity. Fix: a per-material hash of the feature rows (f9). The audit is run for train against validation and for development against each held-out set; if it finds duplicates, the areas are also evaluated on a test file without them and that verdict is the one reported.
+- Result files could be reused across commits or datasets. Fix: a file with other provenance is refused; the report refuses mixed files; the hash covers both test files (f10, f11). Candidate formulas are checked against their span programs at load time.
+Other accepted changes: S6 test rows bounded above (vacancies <= 6%) (f5); CA-CONF has no feedback version because its score can be negative (f6); CA-ACQ and H13 read the own-region model r, so that the lazy charge is correct (catalogue).
+
+Deviations from the approved text, recorded before the freeze (none was made after seeing held-out data; there is none):
+- Operating grids: cells with relative targets or an offset (S3 to S6, S9, S14, S15) tune on the absolute grid plus 13 fractions of the validation all-classical error; S7 tunes on 0.0005 to 0.003 plus 8 fractions between 0.80 and 0.99, because its targets lie outside the standard grid. Same grid for every router.
+- S13: the depth-based test cost is rescaled to the same total as the original cost; only the relative cost of regions changes. Without it every router missed every target (unit mismatch).
+- S14: a region over the hardware limit has its label set to zero and stays routable; routing it costs budget and removes no error. This applies to every router alike. A hard mask was not built.
+- S12: multiplicative label noise can make a feedback label negative (about 2% at SD 0.5); both sides see the same labels.
+- Area X: one priced read (D20); CA4 and the feedback versions are not run there.
+- F8: "neighbours" are the regions of the same material, and the neighbour bit has its own threshold. F9: the screen is a threshold on the material's predicted error per atom. F6: unweighted k-of-4 votes (weights change the witness size, not the function).
+- Parameter counts: one per bit of a formula, one per score router, four for the stack CA6+, plus one for a feedback version. The conformal offset is fitted on validation rows and not counted, for either side.
+- Tie-break of the champion rule: fewer parameters, then catalogue order.
+- The bootstrap divides by the fixed ML* point metric, not the resampled one.
+- Not built, reported as DROPPED: S10 (coupled regions; needs a non-additive objective that the per-region harness cannot express, not built within the wave budget), F10, F12 and its ML counterpart CA-PSF. F2 and the V clause of F15: D20.

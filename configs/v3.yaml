@@ -1,0 +1,82 @@
+# AIRO-Q v3 configuration: default.yaml plus extra eps values, 10,000 bootstrap replicates and the v3 scenario parameters (spec/ACCEPTANCE_V3.md).
+seed: 20261007
+data:
+  n_base: 500
+  variants_per_base: 3
+  systems:
+    Ni-Al: [A1, L12, B2]
+    Ni-Cr: [A1]
+    Ni-Fe: [A1, L12]
+    Ni-Co: [A1]
+    Fe-Cr: [A2]
+    Fe-Al: [A2, B2]
+    Ti-Al: [A3, L10]
+    Ti-V: [A2]
+    Nb-Mo: [A2]
+    Co-Al: [B2]
+  fragment_sizes: {3: 0.1, 4: 0.3, 5: 0.35, 6: 0.25}
+  min_fragment_size: 3
+  vacancy_max: 0.06
+  swap_max: 0.08
+  strain_max: 0.03
+  T_range: [100.0, 1500.0]
+  sigma_T_ref: 0.045
+  composition_range: [0.1, 0.5]
+  external_dir: data/external
+model:
+  t0: 1.0
+  hop_exponent: 5.0
+  bond_cutoff_factor: 1.35
+  kappa: 2.0
+  U0: 4.0
+  U_period_factor: {4: 1.0, 5: 0.7, 6: 0.55}
+  U_sp_factor: 0.45
+  filling_divisor: 6.0
+  filling_clip: [0.1, 1.9]
+solver: {uhf_guesses: 4, uhf_max_iter: 200, uhf_tol: 1.0e-08, max_spin_imbalance: 4}
+label: {tolerance_per_site: 0.07}
+quantum_cost: {precision_fraction: 0.25, n_energy_evaluations: 100, hva_layers: 3}
+split: {train: 0.55, val: 0.2, test: 0.25}
+ml: {n_estimators: 300, min_samples_leaf: 3}
+experiments:
+  n_seeds: 5
+  n_boot: 10000
+  eps_grid: [0.0005, 0.001, 0.0015, 0.002, 0.003, 0.004, 0.005, 0.006, 0.008, 0.01, 0.013, 0.016, 0.02, 0.025, 0.03, 0.036, 0.042]
+  targets: [0.005, 0.01, 0.02, 0.03]
+  budget_fracs: [0.15, 0.25, 0.35, 0.5]
+  rel_targets: [0.1, 0.2, 0.4]
+  gate_eps: 0.004
+  hardware:
+    q_max: [6, 8, 10, 12]
+    depth_quantiles: [0.25, 0.5, 0.75, 1.0]
+  noise:
+    p2q: [0.0, 1.0e-06, 1.0e-05, 0.0001, 0.001]
+  feature_noise: [0.0, 0.1, 0.25, 0.5]
+  threshold_shift: [-0.1, -0.05, 0.05, 0.1]
+  shifts:
+    temperature: {col: T, train_max: 700.0, test_min: 1100.0}
+    vacancy: {col: vac_frac, train_max: 0.02, test_min: 0.04}
+v3:
+  boot_seed: 778
+  eta: 0.035
+  conformal_alpha: 0.1
+  abs_targets: [0.005, 0.01, 0.02, 0.03]
+  abs2: [0.01, 0.02]
+  rel_targets: [0.1, 0.2, 0.4]
+  label_fractions: [0.01, 0.03, 0.1, 0.3, 1.0]
+  routed_fractions: [0.01, 0.02, 0.05]
+  tight_errors: [0.001, 0.002]
+  uhf_noise_sd: [0.5, 0.75, 1.0]
+  p2q: [0.0, 1.0e-05, 0.0001, 0.001]
+  s9_targets: [0.6, 0.7, 0.85]
+  fb_noise_sd: [0.25, 0.5]
+  fb_bias: [0.7, 1.3]
+  q_max: [8, 10]
+  depth_quantiles: [0.5, 0.75]
+  s14_fracs: [0.2, 0.4]
+  prices: [0.005, 0.02, 0.05]
+  miss_factor: 1.1
+  block_materials: 50
+  penalties: [0, 1000, 10000, 100000]
+  exec_price: [1.0e-05, 0.0001, 0.001]
+  cpu_price: [0.02, 0.05, 0.2]

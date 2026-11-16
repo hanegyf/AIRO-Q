@@ -1,0 +1,718 @@
+candidates:
+  F0:
+    class: sp
+    names: [A, B, Q, I]
+    tree:
+    - or
+    - A
+    - - and
+      - B
+      - [or, Q, I]
+    bits:
+      A: {signal: r, kind: primary}
+      B:
+        signal: r
+        kind: ratio
+        ratios: &id002 [1.0, 0.9, 0.8, 0.65, 0.5]
+      Q:
+        signal: q
+        kind: side
+        q: &id001 [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
+        'off': .inf
+      I:
+        signal: i
+        kind: side
+        q: *id001
+        'off': .inf
+    order: []
+    note: v2 function
+  F1:
+    class: sp
+    names: [A, B, I, U, Tn]
+    tree:
+    - and
+    - Tn
+    - - or
+      - A
+      - - and
+        - B
+        - [or, I, U]
+    bits:
+      A: {signal: r, kind: primary}
+      B:
+        signal: r
+        kind: ratio
+        ratios: *id002
+      I:
+        signal: i
+        kind: side
+        q: *id001
+        'off': .inf
+      U:
+        signal: u
+        kind: side
+        q: *id001
+        'off': .inf
+      Tn:
+        signal: tn
+        kind: side
+        q: &id005 [0.01, 0.02, 0.05, 0.1, 0.2, 0.3]
+        'off': -.inf
+    order: []
+    note: certified skip; Tn = not T
+  F3:
+    class: sp
+    names: [B, M, I]
+    tree:
+    - or
+    - M
+    - [and, B, I]
+    bits:
+      B: {signal: r, kind: primary}
+      M:
+        signal: m
+        kind: side
+        q: [0.5, 0.6, 0.7, 0.8, 0.9, 0.95]
+        'off': .inf
+      I:
+        signal: i
+        kind: side
+        q: *id001
+        'off': .inf
+    order: []
+    note: ''
+  F3a:
+    class: sp
+    names: [A, B, M, I]
+    tree:
+    - or
+    - A
+    - - and
+      - B
+      - [or, M, I]
+    bits:
+      A: {signal: r, kind: primary}
+      B:
+        signal: r
+        kind: ratio
+        ratios: *id002
+      M:
+        signal: m
+        kind: side
+        q: *id001
+        'off': .inf
+      I:
+        signal: i
+        kind: side
+        q: *id001
+        'off': .inf
+    order: []
+    note: 'variant: M as a side clause'
+  F4:
+    class: sp
+    names: [A, B, G]
+    tree:
+    - or
+    - A
+    - [and, B, G]
+    bits:
+      A: {signal: r, kind: primary}
+      B:
+        signal: r
+        kind: ratio
+        ratios: *id002
+      G:
+        signal: g
+        kind: side
+        q: *id001
+        'off': .inf
+    order: []
+    note: ''
+  F5:
+    class: sp
+    names: [A3, A4, A5, A6]
+    tree: [or, A3, A4, A5, A6]
+    bits:
+      A3: {signal: r3, kind: primary}
+      A4:
+        signal: r4
+        kind: ratio
+        ratios: [0.5, 0.75, 1.0, 1.5, 2.0]
+      A5:
+        signal: r5
+        kind: ratio
+        ratios: [0.5, 0.75, 1.0, 1.5, 2.0]
+      A6:
+        signal: r6
+        kind: ratio
+        ratios: [0.5, 0.75, 1.0, 1.5, 2.0]
+    order: []
+    note: size selector; r_k = r on size k, -inf elsewhere
+  F6k2:
+    class: sp
+    names: &id003 [A, Q, M, I]
+    tree:
+    - or
+    - [and, A, Q]
+    - [and, A, M]
+    - [and, A, I]
+    - [and, Q, M]
+    - [and, Q, I]
+    - [and, M, I]
+    bits: &id004
+      A: {signal: r, kind: primary}
+      Q:
+        signal: q
+        kind: side
+        q: *id001
+        'off': .inf
+      M:
+        signal: m
+        kind: side
+        q: *id001
+        'off': .inf
+      I:
+        signal: i
+        kind: side
+        q: *id001
+        'off': .inf
+    order: []
+    note: THR_2^4 vote
+  F6k3:
+    class: sp
+    names: *id003
+    tree:
+    - or
+    - [and, A, Q, M]
+    - [and, A, Q, I]
+    - [and, A, M, I]
+    - [and, Q, M, I]
+    bits: *id004
+    order: []
+    note: THR_3^4 vote
+  F7:
+    class: sp
+    names: [A, Q, M, U]
+    tree:
+    - or
+    - [and, A, Q]
+    - [and, A, M]
+    - [and, Q, M]
+    - [and, A, U]
+    bits:
+      A: {signal: r, kind: primary}
+      Q:
+        signal: q
+        kind: side
+        q: *id001
+        'off': .inf
+      M:
+        signal: m
+        kind: side
+        q: *id001
+        'off': .inf
+      U:
+        signal: u
+        kind: side
+        q: *id001
+        'off': .inf
+    order: []
+    note: ''
+  F8:
+    class: sp
+    names: [A, B, N]
+    tree:
+    - or
+    - A
+    - [and, B, N]
+    bits:
+      A: {signal: r, kind: primary}
+      B:
+        signal: r
+        kind: ratio
+        ratios: *id002
+      N:
+        signal: rmax
+        kind: side
+        q: *id001
+        'off': .inf
+    order: []
+    note: neighbour = same material
+  F9:
+    class: sp
+    names: [A, B, I, S]
+    tree:
+    - and
+    - S
+    - - or
+      - A
+      - [and, B, I]
+    bits:
+      A: {signal: r, kind: primary}
+      B:
+        signal: r
+        kind: ratio
+        ratios: *id002
+      I:
+        signal: i
+        kind: side
+        q: *id001
+        'off': .inf
+      S:
+        signal: smat
+        kind: side
+        q: *id005
+        'off': -.inf
+    order: []
+    note: material screen
+  F11:
+    class: sp
+    names: [A, K]
+    tree: [or, K, A]
+    bits:
+      A: {signal: r, kind: primary}
+      K:
+        signal: k
+        kind: side
+        q: [0.5, 0.6, 0.7, 0.8, 0.9, 0.95]
+        'off': .inf
+    order: []
+    note: ''
+  F14:
+    class: sp
+    names: [M, I, G, C, Tn]
+    tree:
+    - and
+    - Tn
+    - - or
+      - M
+      - - and
+        - I
+        - [or, G, C]
+    bits:
+      M: {signal: m, kind: primary}
+      I:
+        signal: i
+        kind: side
+        q: *id001
+        'off': .inf
+      G:
+        signal: g
+        kind: side
+        q: [0.5, 0.7, 0.9]
+        'off': .inf
+      C:
+        signal: c
+        kind: side
+        q: [0.5, 0.7, 0.9]
+        'off': .inf
+      Tn:
+        signal: tn
+        kind: side
+        q: *id005
+        'off': -.inf
+    order: []
+    note: physics only
+  H0:
+    class: hybrid
+    names: [A, B, Q, I]
+    tree:
+    - or
+    - A
+    - - and
+      - B
+      - [or, Q, I]
+    bits:
+      A: {signal: rp, kind: primary}
+      B:
+        signal: rp
+        kind: ratio
+        ratios: [1.0, 0.9, 0.8, 0.65, 0.5]
+      Q:
+        signal: q
+        kind: side
+        q: &id006 [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
+        'off': .inf
+      I:
+        signal: i
+        kind: side
+        q: *id006
+        'off': .inf
+    order: []
+    note: v2 function
+  H1:
+    class: hybrid
+    names: [A, B, I, U, Tn]
+    tree:
+    - and
+    - Tn
+    - - or
+      - A
+      - - and
+        - B
+        - [or, I, U]
+    bits:
+      A: {signal: rp, kind: primary}
+      B:
+        signal: rp
+        kind: ratio
+        ratios: [1.0, 0.9, 0.8, 0.65, 0.5]
+      I:
+        signal: i
+        kind: side
+        q: &id007 [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
+        'off': .inf
+      U:
+        signal: u
+        kind: side
+        q: *id007
+        'off': .inf
+      Tn:
+        signal: tn
+        kind: side
+        q: [0.01, 0.02, 0.05, 0.1, 0.2, 0.3]
+        'off': -.inf
+    order: []
+    note: certified skip; Tn = not T
+  H3:
+    class: hybrid
+    names: [B, M, I]
+    tree:
+    - or
+    - M
+    - [and, B, I]
+    bits:
+      B: {signal: rp, kind: primary}
+      M:
+        signal: m
+        kind: side
+        q: [0.5, 0.6, 0.7, 0.8, 0.9, 0.95]
+        'off': .inf
+      I:
+        signal: i
+        kind: side
+        q: [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
+        'off': .inf
+    order: []
+    note: ''
+  H3a:
+    class: hybrid
+    names: [A, B, M, I]
+    tree:
+    - or
+    - A
+    - - and
+      - B
+      - [or, M, I]
+    bits:
+      A: {signal: rp, kind: primary}
+      B:
+        signal: rp
+        kind: ratio
+        ratios: [1.0, 0.9, 0.8, 0.65, 0.5]
+      M:
+        signal: m
+        kind: side
+        q: &id008 [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
+        'off': .inf
+      I:
+        signal: i
+        kind: side
+        q: *id008
+        'off': .inf
+    order: []
+    note: 'variant: M as a side clause'
+  H4:
+    class: hybrid
+    names: [A, B, G]
+    tree:
+    - or
+    - A
+    - [and, B, G]
+    bits:
+      A: {signal: rp, kind: primary}
+      B:
+        signal: rp
+        kind: ratio
+        ratios: [1.0, 0.9, 0.8, 0.65, 0.5]
+      G:
+        signal: g
+        kind: side
+        q: [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
+        'off': .inf
+    order: []
+    note: ''
+  H5:
+    class: hybrid
+    names: [A3, A4, A5, A6]
+    tree: [or, A3, A4, A5, A6]
+    bits:
+      A3: {signal: rp3, kind: primary}
+      A4:
+        signal: rp4
+        kind: ratio
+        ratios: [0.5, 0.75, 1.0, 1.5, 2.0]
+      A5:
+        signal: rp5
+        kind: ratio
+        ratios: [0.5, 0.75, 1.0, 1.5, 2.0]
+      A6:
+        signal: rp6
+        kind: ratio
+        ratios: [0.5, 0.75, 1.0, 1.5, 2.0]
+    order: []
+    note: size selector; r_k = r on size k, -inf elsewhere
+  H6k2:
+    class: hybrid
+    names: [A, Q, M, I]
+    tree:
+    - or
+    - [and, A, Q]
+    - [and, A, M]
+    - [and, A, I]
+    - [and, Q, M]
+    - [and, Q, I]
+    - [and, M, I]
+    bits:
+      A: {signal: rp, kind: primary}
+      Q:
+        signal: q
+        kind: side
+        q: &id009 [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
+        'off': .inf
+      M:
+        signal: m
+        kind: side
+        q: *id009
+        'off': .inf
+      I:
+        signal: i
+        kind: side
+        q: *id009
+        'off': .inf
+    order: []
+    note: THR_2^4 vote
+  H6k3:
+    class: hybrid
+    names: [A, Q, M, I]
+    tree:
+    - or
+    - [and, A, Q, M]
+    - [and, A, Q, I]
+    - [and, A, M, I]
+    - [and, Q, M, I]
+    bits:
+      A: {signal: rp, kind: primary}
+      Q:
+        signal: q
+        kind: side
+        q: &id010 [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
+        'off': .inf
+      M:
+        signal: m
+        kind: side
+        q: *id010
+        'off': .inf
+      I:
+        signal: i
+        kind: side
+        q: *id010
+        'off': .inf
+    order: []
+    note: THR_3^4 vote
+  H7:
+    class: hybrid
+    names: [A, Q, M, U]
+    tree:
+    - or
+    - [and, A, Q]
+    - [and, A, M]
+    - [and, Q, M]
+    - [and, A, U]
+    bits:
+      A: {signal: rp, kind: primary}
+      Q:
+        signal: q
+        kind: side
+        q: &id011 [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
+        'off': .inf
+      M:
+        signal: m
+        kind: side
+        q: *id011
+        'off': .inf
+      U:
+        signal: u
+        kind: side
+        q: *id011
+        'off': .inf
+    order: []
+    note: ''
+  H8:
+    class: hybrid
+    names: [A, B, N]
+    tree:
+    - or
+    - A
+    - [and, B, N]
+    bits:
+      A: {signal: rp, kind: primary}
+      B:
+        signal: rp
+        kind: ratio
+        ratios: [1.0, 0.9, 0.8, 0.65, 0.5]
+      N:
+        signal: rpmax
+        kind: side
+        q: [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
+        'off': .inf
+    order: []
+    note: neighbour = same material
+  H9:
+    class: hybrid
+    names: [A, B, I, S]
+    tree:
+    - and
+    - S
+    - - or
+      - A
+      - [and, B, I]
+    bits:
+      A: {signal: rp, kind: primary}
+      B:
+        signal: rp
+        kind: ratio
+        ratios: [1.0, 0.9, 0.8, 0.65, 0.5]
+      I:
+        signal: i
+        kind: side
+        q: [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
+        'off': .inf
+      S:
+        signal: smat
+        kind: side
+        q: [0.01, 0.02, 0.05, 0.1, 0.2, 0.3]
+        'off': -.inf
+    order: []
+    note: material screen
+  H11:
+    class: hybrid
+    names: [A, K]
+    tree: [or, K, A]
+    bits:
+      A: {signal: rp, kind: primary}
+      K:
+        signal: k
+        kind: side
+        q: [0.5, 0.6, 0.7, 0.8, 0.9, 0.95]
+        'off': .inf
+    order: []
+    note: ''
+  H15:
+    class: hybrid
+    names: [A, Tn]
+    tree: [and, Tn, A]
+    bits:
+      A: {signal: rp, kind: primary}
+      Tn:
+        signal: tn
+        kind: side
+        q: *id005
+        'off': -.inf
+    order: []
+    note: F15 with the dead V clause removed
+  CA-MAT:
+    class: ml
+    names: [A, S]
+    tree: [and, S, A]
+    bits:
+      A: {signal: rp, kind: primary}
+      S:
+        signal: smat
+        kind: side
+        q: *id005
+        'off': -.inf
+    order: []
+    note: ML ranking with a material screen
+  CA-ACQ:
+    class: ml
+    names: [S, Sb, A]
+    tree:
+    - or
+    - S
+    - [and, Sb, A]
+    bits:
+      S: {signal: rs, kind: primary}
+      Sb:
+        signal: rs
+        kind: ratio
+        ratios: [1.0, 0.8, 0.65, 0.5, 0.35]
+      A:
+        signal: rp
+        kind: side
+        q: [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9]
+        'off': .inf
+    order:
+    - bits: [A]
+      price: uhf
+    note: acquisition cascade, area X only
+  F13:
+    class: sp
+    names: [S, Sb, I, M]
+    tree:
+    - or
+    - S
+    - - and
+      - Sb
+      - [or, I, M]
+    bits:
+      S: {signal: rs, kind: primary}
+      Sb:
+        signal: rs
+        kind: ratio
+        ratios: [1.0, 0.8, 0.65, 0.5, 0.35]
+      I:
+        signal: i
+        kind: side
+        q: *id001
+        'off': .inf
+      M:
+        signal: m
+        kind: side
+        q: *id001
+        'off': .inf
+    order:
+    - bits: [I, M]
+      price: uhf
+    note: lazy read, area X only
+  H13:
+    class: hybrid
+    names: [S, Sb, A, I]
+    tree:
+    - or
+    - S
+    - - and
+      - Sb
+      - [or, A, I]
+    bits:
+      S: {signal: rs, kind: primary}
+      Sb:
+        signal: rs
+        kind: ratio
+        ratios: [1.0, 0.8, 0.65, 0.5, 0.35]
+      A:
+        signal: rp
+        kind: side
+        q: [0.05, 0.2, 0.35, 0.5, 0.65, 0.8]
+        'off': .inf
+      I:
+        signal: i
+        kind: side
+        q: *id001
+        'off': .inf
+    order:
+    - bits: [A, I]
+      price: uhf
+    note: lazy read, area X only
+dropped: {F2: V at L = 1 never fires (to be confirmed on J1 data); F2 then equals F0, F2b: V at L = 2 costs more than routing the region (to be confirmed on J1 data), F10: pending, F12: pending, F15: see
+    H15}

@@ -32,7 +32,7 @@ def make_order(mat_ids, e_c, n_sites, system, kind, seed) -> np.ndarray:
 def aggregate(Z, extra, e_c, cost, base_idx, G, block_idx, B) -> dict:
     # Z bool (K, N); extra float (K, N) or None; base_idx and block_idx int (N,). All results float32.
     # U = (~Z) * e_c;  C = Z * cost + (extra if extra is not None else 0.0)
-    # "err": (K, G) sums of U per base;  "cost": (K, G) sums of C per base;  "cnt": (K, G) number of routed regions per base;  "berr": (K, B) sums of U per block
+    # "err": (K, G) sums of U per base;  "cost": (K, G) sums of C per base;  "cnt": (K, G) number of routed regions per base;  "berr": (K, B) sums of U per block;  "bcost": (K, B) sums of C per block
     # (one way: onehot = np.eye(G)[base_idx]  (N, G);  U @ onehot)
 
 def run_cell(cell, cfg, cands, tts, seed, n_jobs=1, keep=None) -> dict:
@@ -48,8 +48,8 @@ def run_cell(cell, cfg, cands, tts, seed, n_jobs=1, keep=None) -> dict:
     # agg = [aggregate(out[n][0], out[n][1], T["e_c"], T["cost"], base_idx, G, block_idx, B) for n in names]
     # return {"area": cell["area"], "name": cell["name"], "seed": seed, "routers": names, "eps": np.array(eps), "targets": np.array(cell["targets"], float),
     #         "frac_targets": np.array(cell["frac_targets"], float), "offset": float(cell["offset"]), "base_ids": bases,
-    #         "err": np.stack([a["err"] for a in agg]), "cost": ..., "cnt": ..., "berr": ...,          each (R, K, G) or (R, K, B)
-    #         "atoms": per-base sum of n_sites (G,), "cost_tot": per-base sum of cost, "e_tot": per-base sum of e_c, "nreg": per-base number of regions (int), "batoms": per-block sum of n_sites (B,)}
+    #         "err": np.stack([a["err"] for a in agg]), "cost": ..., "cnt": ..., "berr": ..., "bcost": ...,          each (R, K, G) or (R, K, B)
+    #         "atoms": per-base sum of n_sites (G,), "cost_tot": per-base sum of cost, "e_tot": per-base sum of e_c, "nreg": per-base number of regions (int), "batoms": per-block sum of n_sites (B,), "bcost_tot": per-block sum of cost (B,)}
 ```
 </interface>
 <tests>tests/test_v3_run_cell.py (exists, do not edit; several minutes). Acceptance command:

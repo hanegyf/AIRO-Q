@@ -45,6 +45,7 @@ def test_aggregate_sums():
     a = aggregate(Z, extra, e, c, np.array([0, 0, 1, 1]), 2, np.array([0, 1, 1, 1]), 2)
     assert a["err"].tolist() == [[2.0, 4.0], [3.0, 3.0]] and a["cost"].tolist() == [[11.0, 30.0], [0.0, 41.0]]
     assert a["cnt"].tolist() == [[1.0, 1.0], [0.0, 1.0]] and a["berr"].tolist() == [[0.0, 6.0], [1.0, 5.0]]
+    assert a["bcost"].tolist() == [[10.5, 30.5], [0.0, 41.0]]
     assert aggregate(Z, None, e, c, np.array([0, 0, 1, 1]), 2, np.array([0, 1, 1, 1]), 2)["cost"].tolist() == [[10.0, 30.0], [0.0, 40.0]]
 
 
@@ -68,6 +69,7 @@ def test_run_cell_matches_a_direct_run_of_the_routers():
         assert np.allclose(res["cnt"][r].sum(axis=1), Z.sum(axis=1)) and np.allclose(res["berr"][r].sum(axis=1), res["err"][r].sum(axis=1), rtol=1e-5)
     assert np.isclose(res["atoms"].sum(), T["n_sites"].sum()) and np.isclose(res["cost_tot"].sum(), T["cost"].sum(), rtol=1e-6)
     assert np.isclose(res["e_tot"].sum(), T["e_c"].sum()) and res["nreg"].sum() == len(test) and np.isclose(res["batoms"].sum(), T["n_sites"].sum())
+    assert np.isclose(res["bcost_tot"].sum(), T["cost"].sum(), rtol=1e-6) and np.allclose(res["bcost"].sum(axis=2), res["cost"].sum(axis=2), rtol=1e-5)
     assert (res["area"], res["name"], res["seed"], res["offset"]) == ("S1", "core", 3, 0.0) and list(res["targets"]) == cfg["v3"]["abs_targets"]
     assert len(res["base_ids"]) == G and list(res["eps"]) == eps
     kept = run_cell(c, cfg, cands, tts, 3, keep=["CA5H+", "F0"])

@@ -131,3 +131,9 @@ All eight findings of D13 confirmed fixed; development numbers consistent betwee
 - Fixed after the review: the VQE signal now starts from the caller's own UHF orbitals (argument `start`) and leaves the random generator untouched; conformal_quantile returns -inf for alpha >= 1 and accepts lists; spec comments removed from anderson.py and uhfmult.py (orchestrator edit, comment lines only); tests widened (dense h, negative U, all fillings, ties).
 - Left as is and noted: the mu grid [-12, 12] keeps the bound valid but can be loose outside it; MP2 uses a denominator floor of 1e-6; n_distinct counts runs that did not converge.
 - Routing: Qwen passed 3 of 5 bit modules first time and 2 on retry, plus vqe1 edit and signals on retry; Sonnet escalations: v1b-conformal, v1-augment.
+
+## D19 User decisions for the unattended run (2026-11-16)
+- All waves may run without asking, including job J1, the long VQE jobs and the three held-out builds after the freeze (each built once, evaluated once, freeze recorded first).
+- Edit only files inside this directory. Commit after every step; push main to GitHub after each wave only if the push works without a passphrase prompt (SSH batch mode), otherwise commit locally only.
+- 20 processes allowed (the lid stays open). Safety measures chosen by the orchestrator: one BLAS thread per process, low priority (nice 10), no job that needs more than a few GB of memory, a timeout on every job.
+- A systemd inhibitor lock (lid switch, power key, idle, sleep) is held by a background process of this session; no system file was changed. It ends when the session ends.

@@ -36,7 +36,7 @@ def run_routers(prep, cands, tts, eps_grid, eta, order, fb=None, price=None):
         st = T["scores"][name]
         gv = V["g"].get(name)
         gt = T["g"].get(name)
-        feedback = name.startswith("CA")
+        feedback = name.startswith("CA") and name != "CA-CONF"
         extra = None if name in UHF_FREE or name == "Oracle" else full
         score_pair(name, sv, st, gv, gt, feedback, extra)
 

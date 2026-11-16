@@ -16,6 +16,9 @@ import argparse
 import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
+from airo_qs.config import load_config
+from airo_qs.data.dataset import fragment_models, load_dataset, save_dataset
+from airoq.bits.signals import region_signals
 
 def augment_base(task) -> list:
     # cfg, base_idx, system, proto, vqe_layers = task; seed = cfg["seed"]; rows = []
@@ -47,3 +50,4 @@ if __name__ == "__main__":
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_augment.py -q</tests>
 <constraints>Only the imports above. Do not edit tests or any other file. Write the file with the relative path src/airoq/experiments/augment.py inside the current directory. Create NO other file anywhere, no scratch or test scripts; the only command you may run is the acceptance command. Do not copy the spec comments into the code. Style: spaces around operators and after commas, one blank line after a function ends, no blank line after `def`. Under 45 lines.</constraints>
 <stop_conditions>If blocked or the spec is ambiguous, stop and explain; do not improvise an interface.</stop_conditions>
+<retry_note>Attempt 1 failed with `ModuleNotFoundError: No module named 'airo_qs.data.fragment_models'`. fragment_models is a function inside the module airo_qs.data.dataset. Use the import lines of the interface block exactly as written, all seven of them, and no others. Create exactly one file.</retry_note>

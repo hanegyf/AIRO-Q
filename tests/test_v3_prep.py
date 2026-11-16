@@ -48,6 +48,7 @@ def test_prepare3_adds_signals_and_scores_to_the_v2_preparation():
         assert np.allclose(P["g"]["CA5H+"], P["sig"]["rp"] * P["cost"]) and np.allclose(P["g"]["CAS"], P["sig"]["rs"] * P["cost"])
         assert np.allclose(P["g"]["CA-CONF"], P["g"]["CA5H"]) and "CA5R+" in P["g"]
     mh = fit_plus(tr, "hgb", 3)
+    assert not np.allclose(prep["test"]["sig"]["rp"], predict_plus(mh, te)["plus"] / te.quantum_cost.to_numpy(float))
     q_lo = fit_bounds(predict_plus(mh, va)["base"], va.E_c.to_numpy(float), cfg["v3"]["conformal_alpha"])["q_lo"]
     assert np.allclose(prep["test"]["sig"]["k"], (predict_plus(mh, te)["base"] - q_lo) / te.quantum_cost.to_numpy(float))
 

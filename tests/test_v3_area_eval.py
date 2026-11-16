@@ -55,3 +55,11 @@ def test_evaluate_uses_the_strongest_ml_router_within_the_parameter_cap():
     again = evaluate(CELLS, "concat", "F1", CANDS, n_boot=300, boot_seed=1)
     assert again["verdict"]["stat"] == out["verdict"]["stat"] and again["verdict"]["lo"] == out["verdict"]["lo"]
 
+
+def test_mean_mode_ignores_void_cells_in_estimate_and_bootstrap():
+    hidden = {"a": CELLS["a"], "b": [dict(r, err_min=1.0) for r in CELLS["b"]]}
+    both = evaluate(hidden, "mean", "F1", CANDS, n_boot=200, boot_seed=1)
+    alone = evaluate({"a": CELLS["a"]}, "mean", "F1", CANDS, n_boot=200, boot_seed=1)
+    assert np.allclose(both["d"], alone["d"]) and both["void"] == [False, False]
+    assert np.isclose(both["verdict"]["lo"], alone["verdict"]["lo"]) and np.isclose(both["verdict"]["hi"], alone["verdict"]["hi"])
+

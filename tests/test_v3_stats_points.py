@@ -48,7 +48,8 @@ def test_point_metrics_and_void_points():
 
 def test_cell_table_averages_seeds():
     rs = [fake(0), fake(1), fake(2)]
-    t = cell_table(rs)
+    t = cell_table(rs, min_bases=5)
+    assert cell_table(rs)["void"].all() and cell_table(rs, 12)["void"].tolist() == [False, False, True, False]
     assert t["routers"] == ["Oracle", "A", "B"] and t["per_seed"].shape == (3, 3, 4)
     assert np.allclose(t["metric"], t["per_seed"].mean(axis=0)) and t["void"].tolist() == [False, False, True, False]
 
@@ -62,4 +63,10 @@ def test_bootstrap_is_paired_and_seed_averaged():
     one = np.mean([point_metrics(r, W[7])[0][1] - point_metrics(r, W[7])[0][2] for r in rs], axis=0)
     assert np.allclose(d[7], one)
     assert np.allclose(boot_points(rs, "A", "A", W), 0.0)
+
+
+def test_void_comes_from_the_lowest_reachable_error_when_it_is_stored():
+    res = dict(fake(0), err_min=0.015)
+    assert point_metrics(res)[1].tolist() == [True, False, True, False]
+    assert point_metrics(dict(res, err_min=0.0))[1].tolist() == [False, False, False, False]
 

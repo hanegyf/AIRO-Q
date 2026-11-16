@@ -58,6 +58,9 @@ def test_shift_size_and_single_system_cells():
     (c,) = cells_s6(dev, test, v3)
     assert c["train"]["T"].max() <= 600 and c["train"].vac_frac.max() <= 0.02 and c["val"]["T"].max() <= 600
     assert c["test"]["T"].min() >= 1200 and c["test"].vac_frac.min() >= 0.04 and c["eps_rel"] == REL_EPS
+    assert c["test"]["T"].max() <= 1500 and c["test"].vac_frac.max() <= 0.06
+    wide = test.assign(vac_frac=np.where(np.arange(len(test)) % 2 == 0, 0.07, 0.05), T=1300.0)
+    assert len(cells_s6(dev, wide, v3)[0]["test"]) == (len(test) + 1) // 2 * 0 + int((np.arange(len(test)) % 2 == 1).sum())
     big = test.assign(n_sites=np.where(np.arange(len(test)) % 2 == 0, 7, test.n_sites))
     (c,) = cells_s5(dev, big, v3)
     assert c["test"].n_sites.min() >= 7 and set(c["train"].split) == {"train"} and c["area"] == "S5"

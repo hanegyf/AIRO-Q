@@ -1,6 +1,7 @@
 import json
 
 import numpy as np
+import pytest
 
 from airoq.experiments.run_v3 import AREAS, build_cells, load_cands, load_result, run_all
 from airoq.spv3.formula import truth_table
@@ -45,4 +46,13 @@ def test_run_all_writes_one_file_per_cell_and_seed(tmp_path):
     stamp = (tmp_path / "S1__core__3.npz").stat().st_mtime_ns
     again = run_all(["S1"], [3], dev, test, None, cfg, FIT, cands, tts, tmp_path, n_jobs=1, keep=["CA5H+"], meta=meta)
     assert len(again) == 1 and (tmp_path / "S1__core__3.npz").stat().st_mtime_ns == stamp
+    with pytest.raises(RuntimeError):
+        run_all(["S1"], [3], dev, test, None, cfg, FIT, cands, tts, tmp_path, n_jobs=1, keep=["CA5H+"], meta={"commit": "other", "data_sha": "123"})
+
+
+def test_a_formula_that_differs_from_its_span_program_is_refused(tmp_path, monkeypatch):
+    import airoq.experiments.run_v3 as m
+    monkeypatch.setattr(m, "mismatches", lambda tree, names: 1)
+    with pytest.raises(ValueError):
+        m.load_cands("configs/v3_candidates.yaml", only=["F0"])
 

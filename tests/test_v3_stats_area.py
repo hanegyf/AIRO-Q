@@ -22,10 +22,10 @@ def test_combine_score_and_best():
     assert m.tolist() == [[3.0, 6.0], [5.0, 8.0]] and v.tolist() == [False, False]
     m, v = combine([t1, dict(t2, void=np.array([False, True]))], "mean")
     assert v.tolist() == [False, True]
-    metric = np.array([[0.5, 0.2, 9.0], [0.6, 0.1, 1.0], [0.7, 0.3, 5.0]])
+    metric = np.array([[0.5, 0.2, 9.0], [0.6, 0.05, 1.0], [0.7, 0.3, 5.0]])
     void = np.array([False, False, True])
     s = score(metric, void)
-    assert np.allclose(s, [(0.5 / 0.6 + 0.2 / 0.2) / 2, (1.0 + 0.5) / 2, (0.7 / 0.6 + 1.5) / 2])
+    assert np.allclose(s, [0.35, 0.325, 0.5])
     assert best(["a", "b", "c"], metric, void, ["a", "c"]) == "a" and best(["a", "b", "c"], metric, void, ["a", "b", "c"]) == "b"
 
 
@@ -54,6 +54,6 @@ def test_holm_and_final():
     assert np.allclose([adj["d"], adj["a"], adj["c"], adj["b"]], [0.02, 0.03, 0.06, 0.06])
     assert holm({}) == {} and holm({"x": 0.9, "y": 0.8}) == {"x": 1.0, "y": 1.0}
     base = {"void": False, "claim": True, "loss": False}
-    assert final(base, 0.03) == "WIN" and final(base, 0.06) == "TIE" and final(dict(base, claim=False, loss=True), 1.0) == "LOSS"
+    assert final(base, 0.03) == "WIN" and final(base, 0.06) == "TIE" and final(base, 0.05) == "TIE" and final(dict(base, claim=False, loss=True), 1.0) == "LOSS"
     assert final(dict(base, void=True), 0.0) == "VOID" and final(dict(base, claim=False), 1.0) == "TIE"
 

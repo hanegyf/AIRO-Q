@@ -1,6 +1,7 @@
 import json
 
 import numpy as np
+import pytest
 
 from airoq.experiments.report_v3 import COMBINE, final_report, load_dir, select, to_markdown
 
@@ -52,6 +53,10 @@ def test_select_and_final_report(tmp_path):
     assert rep["areas"]["S1"]["sp"]["status"] == "LOSS" and rep["areas"]["S1"]["sp"]["p_holm"] is None
     assert rep["areas"]["S2"]["hybrid"]["status"] == "LOSS" and rep["areas"]["S1"]["hybrid"]["status"] in ("TIE", "LOSS", "WIN")
     json.dumps(rep)
+    mixed = {a: {c: [dict(r) for r in rs] for c, rs in cells.items()} for a, cells in data.items()}
+    mixed["S1"]["core"][0]["commit"] = "zzz"
+    with pytest.raises(RuntimeError):
+        final_report(mixed, champs, CANDS, n_boot=50, boot_seed=1)
     md = to_markdown(rep)
     assert "| S2 | sp | F1 | CA5H |" in md and "WIN" in md and "LOSS" in md and md.count("\n| S") >= 8
 

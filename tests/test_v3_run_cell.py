@@ -72,6 +72,7 @@ def test_run_cell_matches_a_direct_run_of_the_routers():
     assert np.isclose(res["bcost_tot"].sum(), T["cost"].sum(), rtol=1e-6) and np.allclose(res["bcost"].sum(axis=2), res["cost"].sum(axis=2), rtol=1e-5)
     assert (res["area"], res["name"], res["seed"], res["offset"]) == ("S1", "core", 3, 0.0) and list(res["targets"]) == cfg["v3"]["abs_targets"]
     assert len(res["base_ids"]) == G and list(res["eps"]) == eps
+    assert res["err_min"] == float(np.minimum(T["e_c"], 0.0).sum() / T["n_sites"].sum())
     kept = run_cell(c, cfg, cands, tts, 3, keep=["CA5H+", "F0"])
     assert list(kept["routers"]) == ["CA5H+", "F0"] and np.allclose(kept["err"][1], res["err"][names.index("F0")])
 

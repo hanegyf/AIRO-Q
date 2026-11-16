@@ -53,3 +53,16 @@ def test_fit_plus_and_predict_plus():
     assert out["plus"].shape == (len(val),) and out["plus"].min() >= 1e-6
     assert not np.allclose(out["plus"], out["base"])
 
+
+def test_extra_columns_become_plus_features_and_two_bases_are_enough():
+    train, val = parts()
+    ex_tr = {"p_b": np.linspace(0, 1, len(train)), "p_a": train.E_c.to_numpy()}
+    models = fit_plus(train, "hgb", 3, extra=ex_tr)
+    assert models["plus_feats"] == direct_features() + NEWF + ["rmax", "smat", "p_a", "p_b"]
+    ex_va = {"p_b": np.zeros(len(val)), "p_a": val.E_c.to_numpy()}
+    out = predict_plus(models, val, ex_va)
+    assert np.corrcoef(out["plus"], val.E_c)[0, 1] > 0.99
+    assert np.allclose(out["base"], predict_plus(fit_plus(train, "hgb", 3), val)["base"])
+    two = train[train.base_id.isin(train.base_id.unique()[:2])]
+    assert np.isfinite(oof_predict(two, direct_features(), "hgb", 3)).all()
+

@@ -46,3 +46,8 @@ def cells_s14(dev, test, v3, hw_fit) -> list:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v3_cells_hw.py -q</tests>
 <constraints>Only the imports above. Do not edit tests or any other file. Write the file with a relative path inside the current directory. Create NO other file anywhere (no scratch, demo or test scripts); the only command you may run is the acceptance command. Do not copy the spec comments into the code. Style: spaces around operators and after commas, one blank line after a function ends, no blank line after `def`, file ends with a newline. Under 50 lines.</constraints>
 <stop_conditions>If blocked or the spec is ambiguous, stop and explain; do not improvise an interface.</stop_conditions>
+<retry_note>Attempt 1 failed three tests (one test assertion was too strict and has been corrected). Fix these points:
+1. cells_s13 must change the cost of the TEST frame only: pass the train and validation frames from split2(dev) to cell() unchanged.
+2. test_s9_cells raised `KeyError: 0`: never index a pandas Series or DataFrame with [0]; with_gain returns a tuple (frame, residual array), take its parts with tuple unpacking, and convert columns with .to_numpy(float) before arithmetic.
+3. In cells_s14 the lambdas must capture their loop variable through a default argument exactly as written in the interface (m=m, lim=...).
+Implement the interface comments literally. Create exactly one file inside the current directory; no scratch or test files.</retry_note>

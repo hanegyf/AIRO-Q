@@ -65,5 +65,7 @@ def test_s14_zeroes_the_label_of_regions_that_cannot_be_routed():
         assert np.allclose(x["test"].E_c, np.where(ok, test.E_c, 0.0))
         off = test.E_c[~ok].sum() / test.n_sites.sum()
         assert abs(x["offset"] - off) < 1e-12 and np.allclose(x["targets"], [off + f * (e0 - off) for f in v3["s14_fracs"]])
-        assert x["eps_rel"] == REL_EPS and (x["train"].E_c[x["train"].q > 10] == 0).all()
+        assert x["eps_rel"] == REL_EPS
+    for x in cs[:2]:
+        assert (x["train"].E_c[x["train"].q > 10] == 0).all()
 

@@ -70,3 +70,9 @@ if __name__ == "__main__":
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v3_scorecard.py -q</tests>
 <constraints>Allowed imports: argparse, json, numpy, yaml and the imports above. Do not edit tests or any other file. Write the file with the relative path src/airoq/experiments/scorecard_v3.py inside the current directory. Create NO other file anywhere (no scratch, demo or test scripts); the only command you may run is the acceptance command. Do not copy the spec comments into the code. Style: spaces around operators and after commas, one blank line after a function ends, no blank line after `def`, file ends with a newline.</constraints>
 <stop_conditions>If blocked or the spec is ambiguous, stop and explain; do not improvise an interface.</stop_conditions>
+<retry_note>Attempt 1 passed two tests and failed test_risk_area_per_penalty and test_business_and_curves_and_markdown. Keep what passed. Check these points literally against the interface:
+- risk_area: unit = exec_price * np.mean([np.mean(res["bcost_tot"]) for results in cells.values() for res in results]); lam = penalty / unit; "mean_diff" = float(np.mean([rc - rm for each cell])); "champion_risk" and "ml_risk" are lists with one value per target; status "better" when hi < 0.
+- business: cf and mf are means over the non-void points of entry["champion_metric"] and entry["ml_metric"]; row keys exactly as in the interface; one row per value of v3["exec_price"] in that order.
+- mean_curve returns (err, cost) for the named router as numpy arrays.
+- to_markdown: the first paragraph contains the words "projection" and "exact diagonalisation"; each row of table 1 starts with f"| {area} | {role} | {champion} |"; four tables.
+Write the file with the relative path src/airoq/experiments/scorecard_v3.py; create no other file.</retry_note>

@@ -29,9 +29,10 @@ def cells_s9(dev, test, v3, hw_fit, kappa):
 
 def cells_s13(dev, test, v3, hw_fit):
     tr, va = split2(dev)
+    raw = test["shots_per_eval"].to_numpy(float) * attach_hw_columns(test, hw_fit, 3)["depth"].to_numpy(float)
     te = test.copy()
-    te["quantum_cost"] = test["shots_per_eval"].to_numpy(float) * attach_hw_columns(test, hw_fit, 3)["depth"].to_numpy(float)
-    return [cell("S13", "depthcost", tr, va, te, v3["abs_targets"])]
+    te["quantum_cost"] = raw * (test["quantum_cost"].to_numpy(float).sum() / raw.sum())
+    return [cell("S13", "depthnorm", tr, va, te, v3["abs_targets"])]
 
 def cells_s14(dev, test, v3, hw_fit):
     tr, va = split2(dev)

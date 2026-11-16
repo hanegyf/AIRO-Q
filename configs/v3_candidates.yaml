@@ -181,7 +181,7 @@ candidates:
         q: *id001
         'off': .inf
     order: []
-    note: THR_2^4 vote
+    note: THR_2^4 vote; unweighted vote (weights change the witness size, not the function)
   F6k3:
     class: sp
     names: *id004
@@ -193,7 +193,7 @@ candidates:
     - [and, Q, M, I]
     bits: *id005
     order: []
-    note: THR_3^4 vote
+    note: THR_3^4 vote; unweighted vote (weights change the witness size, not the function)
   F7:
     class: sp
     names: [A, Q, M, U]
@@ -241,7 +241,7 @@ candidates:
         q: *id001
         'off': .inf
     order: []
-    note: neighbour = same material
+    note: 'neighbour context: N = [max of r over the regions of the same material >= its own tuned threshold]; the maximum includes the region itself'
   F9:
     class: sp
     names: [A, B, I, S]
@@ -268,7 +268,7 @@ candidates:
         q: *id006
         'off': -.inf
     order: []
-    note: material screen
+    note: 'material screen: S = [predicted error per atom of the material >= threshold], then f'
   F11:
     class: sp
     names: [A, K]
@@ -499,7 +499,7 @@ candidates:
         q: *id010
         'off': .inf
     order: []
-    note: THR_2^4 vote
+    note: THR_2^4 vote; unweighted vote (weights change the witness size, not the function)
   H6k3:
     class: hybrid
     names: [A, Q, M, I]
@@ -527,7 +527,7 @@ candidates:
         q: *id011
         'off': .inf
     order: []
-    note: THR_3^4 vote
+    note: THR_3^4 vote; unweighted vote (weights change the witness size, not the function)
   H7:
     class: hybrid
     names: [A, Q, M, U]
@@ -575,7 +575,7 @@ candidates:
         q: [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
         'off': .inf
     order: []
-    note: neighbour = same material
+    note: 'neighbour context: N = [max of r over the regions of the same material >= its own tuned threshold]; the maximum includes the region itself'
   H9:
     class: hybrid
     names: [A, B, I, S]
@@ -602,7 +602,7 @@ candidates:
         q: [0.01, 0.02, 0.05, 0.1, 0.2, 0.3]
         'off': -.inf
     order: []
-    note: material screen
+    note: 'material screen: S = [predicted error per atom of the material >= threshold], then f'
   H11:
     class: hybrid
     names: [A, K]
@@ -656,14 +656,14 @@ candidates:
         kind: ratio
         ratios: [1.0, 0.8, 0.65, 0.5, 0.35]
       A:
-        signal: rp
+        signal: r
         kind: side
         q: [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9]
         'off': .inf
     order:
     - bits: [A]
       price: uhf
-    note: acquisition cascade, area X only
+    note: acquisition cascade, area X only; second stage is the own-region UHF model r
   F13:
     class: sp
     names: [S, Sb, I, M]
@@ -709,7 +709,7 @@ candidates:
         kind: ratio
         ratios: [1.0, 0.8, 0.65, 0.5, 0.35]
       A:
-        signal: rp
+        signal: r
         kind: side
         q: [0.05, 0.2, 0.35, 0.5, 0.65, 0.8]
         'off': .inf
@@ -721,6 +721,6 @@ candidates:
     order:
     - bits: [A, I]
       price: uhf
-    note: lazy read, area X only
-dropped: {F2: V at L = 1 never fires (to be confirmed on J1 data); F2 then equals F0, F2b: V at L = 2 costs more than routing the region (to be confirmed on J1 data), F10: pending, F12: pending, F15: see
-    H15}
+    note: lazy read, area X only; A on the own-region UHF model r
+dropped: {F2: V at L = 1 never fires on any development row (D20); F2 equals F0, F2b: V at L = 2 costs more than routing the region (D20), F10: not built, F12: 'not built (CA-PSF, its ML counterpart, not
+    built either)', F15: 'evaluated as H15: ML ranking gated by T; the V clause is dead'}

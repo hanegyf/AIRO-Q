@@ -13,7 +13,6 @@ from airoq.experiments.run_v3 import load_result
 COMBINE = {"S3": "mean", "S4": "mean"}
 LOW = ("frac0.01", "frac0.03", "frac0.1")
 
-
 def load_dir(path):
     data = {}
     for f in sorted(Path(path).glob("*.npz")):
@@ -26,10 +25,8 @@ def load_dir(path):
         data["S2-low"] = {c: data["S2"][c] for c in LOW if c in data["S2"]}
     return data
 
-
 def mode_of(area):
     return COMBINE.get(area, "concat")
-
 
 def select(data, cands):
     out = {}
@@ -37,7 +34,6 @@ def select(data, cands):
         names, metric, void = tables(data[area], mode_of(area))
         out[area] = {role: pick_champion(names, metric, void, cands, role) for role in ("sp", "hybrid")}
     return out
-
 
 def plain(x):
     if isinstance(x, dict):
@@ -49,7 +45,6 @@ def plain(x):
     if isinstance(x, np.generic):
         return x.item()
     return x
-
 
 def final_report(data, champs, cands, n_boot, boot_seed, n_jobs=1):
     keys = [(a, r) for a in sorted(data) for r in ("sp", "hybrid") if champs[a][r] is not None]
@@ -67,7 +62,6 @@ def final_report(data, champs, cands, n_boot, boot_seed, n_jobs=1):
     first = next(iter(next(iter(data.values())).values()))[0]
     return plain({"commit": first["commit"], "data_sha": first["data_sha"], "n_boot": n_boot, "areas": areas})
 
-
 def to_markdown(rep):
     fmt = lambda xs: " ".join(f"{x:.4f}" for x in xs)
     lines = [f"commit {rep['commit']}, data {rep['data_sha']}, {rep['n_boot']} bootstrap replicates", "",
@@ -81,7 +75,6 @@ def to_markdown(rep):
             lines.append(f"| {area} | {role} | {e['champion']} | {e['ml_star']} | {e['cu_star']} | {e['status']} | {v['wins']}/{v['points']} | {diff} | {p} | "
                          f"{fmt(e['champion_metric'])} | {fmt(e['ml_metric'])} | {fmt(e['cu_metric'])} | {fmt(e['oracle_metric'])} |")
     return "\n".join(lines) + "\n"
-
 
 def main():
     ap = argparse.ArgumentParser()
@@ -107,7 +100,6 @@ def main():
     if args.out_md:
         Path(args.out_md).write_text(md)
     print(md)
-
 
 if __name__ == "__main__":
     main()

@@ -18,7 +18,6 @@ from airoq.spv3.formula import truth_table
 
 AREAS = ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S11", "S12", "S13", "S14", "S15", "X")
 
-
 def build_cells(area, dev, test, test_large, cfg, hw_fit, seed) -> list:
     v3 = cfg["v3"]
     table = {
@@ -37,14 +36,12 @@ def build_cells(area, dev, test, test_large, cfg, hw_fit, seed) -> list:
         raise KeyError(area)
     return table[area]()
 
-
 def load_cands(path, only=None) -> tuple:
     with open(path) as f:
         cands = yaml.safe_load(f)["candidates"]
     if only is not None:
         cands = {k: cands[k] for k in only}
     return cands, {k: truth_table(c["tree"], c["names"]) for k, c in cands.items()}
-
 
 def run_one(cell, cfg, cands, tts, seed, out_dir, keep, meta):
     path = Path(out_dir) / f"{cell['area']}__{cell['name']}__{seed}.npz"
@@ -55,18 +52,15 @@ def run_one(cell, cfg, cands, tts, seed, out_dir, keep, meta):
     np.savez_compressed(path, **{k: np.asarray(v) for k, v in res.items()})
     return path
 
-
 def load_result(path) -> dict:
     with np.load(path, allow_pickle=False) as z:
         d = {k: z[k] for k in z.files}
     return {k: v.item() if v.ndim == 0 else v.tolist() if v.dtype.kind == "U" else v for k, v in d.items()}
 
-
 def run_all(areas, seeds, dev, test, test_large, cfg, hw_fit, cands, tts, out_dir, n_jobs=1, keep=None, meta=None) -> list:
     Path(out_dir).mkdir(parents=True, exist_ok=True)
     tasks = [(cell, seed) for seed in seeds for area in areas for cell in build_cells(area, dev, test, test_large, cfg, hw_fit, seed)]
     return joblib.Parallel(n_jobs=n_jobs)(joblib.delayed(run_one)(cell, cfg, cands, tts, seed, out_dir, keep, meta or {}) for cell, seed in tasks)
-
 
 def main():
     ap = argparse.ArgumentParser()
@@ -89,7 +83,6 @@ def main():
     meta = {"commit": commit, "data_sha": hashlib.sha256(Path(args.test or args.dev).read_bytes()).hexdigest()}
     paths = run_all(args.areas, args.seeds, dev, test, test_large, cfg, hw_fit, cands, tts, args.out, args.jobs, keep, meta)
     print(f"files {len(paths)}")
-
 
 if __name__ == "__main__":
     main()

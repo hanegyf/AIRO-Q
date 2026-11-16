@@ -7,35 +7,26 @@ from airoq.evalx3.plus import fit_plus, fit_reg, predict_plus, predict_reg
 SIGNALS = ("r", "rp", "q", "u", "i", "m", "g", "c", "tn", "k", "rmax", "smat", "rs", "r3", "r4", "r5", "r6", "rp3", "rp4", "rp5", "rp6")
 
 def signals(part, ph, pr, ps, q_lo):
-    # dict with the keys of SIGNALS in that order, float arrays (len(part),). c = quantum_cost, n = n_sites (as float arrays):
-    # r = ph["base"] / c;  rp = ph["plus"] / c;  q = pr["base"] / c;  u = abs(ph["base"] - pr["base"]) / c
-    # i = spin_contamination * n / c;  m = m_mp2 / c;  g = g_spread / c;  c (the key "c") = corr_index * n / c;  tn = t_ub / c
-    # k = (ph["base"] - q_lo) / c;  rmax = ph["rmax"];  smat = ph["smat"];  rs = ps / c
-    # r3, r4, r5 = np.where(n == size, r, -np.inf) for size 3, 4, 5;  r6 = np.where(n >= 6, r, -np.inf);  rp3 ... rp6 the same from rp
 
     c = part["quantum_cost"].to_numpy(dtype=float)
     n = part["n_sites"].to_numpy(dtype=float)
 
-    # Base signals
     r = ph["base"] / c
     rp = ph["plus"] / c
     q = pr["base"] / c
     u = np.abs(ph["base"] - pr["base"]) / c
 
-    # Additional signals
     i = part["spin_contamination"].to_numpy(dtype=float) * n / c
     m = part["m_mp2"].to_numpy(dtype=float) / c
     g = part["g_spread"].to_numpy(dtype=float) / c
     cc = part["corr_index"].to_numpy(dtype=float) * n / c
     tn = part["t_ub"].to_numpy(dtype=float) / c
 
-    # Special signals
     k = (ph["base"] - q_lo) / c
     rmax = ph["rmax"]
     smat = ph["smat"]
     rs = ps / c
 
-    # Size-based signals
     r3 = np.where(n == 3, r, -np.inf)
     r4 = np.where(n == 4, r, -np.inf)
     r5 = np.where(n == 5, r, -np.inf)

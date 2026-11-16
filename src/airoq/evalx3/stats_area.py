@@ -1,9 +1,7 @@
 import numpy as np
 
-
 def _base(name):
     return name[:-2] if name.endswith("-F") else name
-
 
 def n_params(name, cands) -> int:
     base = _base(name)
@@ -15,17 +13,14 @@ def n_params(name, cands) -> int:
         k = 1
     return k + (1 if name.endswith("-F") else 0)
 
-
 def is_ml(name, cands) -> bool:
     base = _base(name)
     if base in cands:
         return cands[base]["class"] == "ml"
     return base.startswith("CA")
 
-
 def members(names, cands, cls) -> list:
     return [n for n in names if _base(n) in cands and cands[_base(n)]["class"] == cls]
-
 
 def combine(tables, mode) -> tuple:
     if mode == "concat":
@@ -37,17 +32,14 @@ def combine(tables, mode) -> tuple:
     w = np.where(all_void[None, None, :], 1.0, w)
     return (ms * w).sum(axis=0) / w.sum(axis=0), all_void
 
-
 def score(metric, void) -> np.ndarray:
     nv = ~void
     med = np.median(metric[:, nv], axis=0)
     return np.mean(metric[:, nv] / med, axis=1)
 
-
 def best(names, metric, void, allowed) -> str:
     s = score(metric, void)
     return min(allowed, key=lambda n: s[names.index(n)])
-
 
 def verdict(d, m_b, boot, void) -> dict:
     nv = ~void
@@ -67,7 +59,6 @@ def verdict(d, m_b, boot, void) -> dict:
             "point_hi": point_hi, "sig_loss_points": sig_loss_points, "claim": claim, "loss": bool(lo > 0),
             "void": bool(points * 2 < len(void))}
 
-
 def holm(pvals) -> dict:
     m = len(pvals)
     out = {}
@@ -76,7 +67,6 @@ def holm(pvals) -> dict:
         run = max(run, (m - j) * p)
         out[name] = min(1.0, run)
     return out
-
 
 def final(v, p_adj) -> str:
     if v["void"]:

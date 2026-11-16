@@ -1,7 +1,6 @@
 import math
 import numpy as np
 
-
 def conformal_quantile(scores, alpha) -> float:
     s = np.sort(np.asarray(scores, float))
     n = len(s)
@@ -12,7 +11,6 @@ def conformal_quantile(scores, alpha) -> float:
         return -math.inf
     return float(s[k - 1])
 
-
 def fit_bounds(pred_val, y_val, alpha, scale_val=None) -> dict:
     pred_val = np.asarray(pred_val, float)
     y_val = np.asarray(y_val, float)
@@ -20,7 +18,6 @@ def fit_bounds(pred_val, y_val, alpha, scale_val=None) -> dict:
     q_lo = conformal_quantile((pred_val - y_val) / scale, alpha)
     q_hi = conformal_quantile((y_val - pred_val) / scale, alpha)
     return {"q_lo": q_lo, "q_hi": q_hi, "alpha": alpha}
-
 
 def apply_bounds(pred, bounds, scale=None) -> tuple:
     pred = np.asarray(pred, float)

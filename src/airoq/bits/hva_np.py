@@ -9,7 +9,6 @@ from scipy.optimize import minimize
 
 from airo_qs.simulation.exact import sector_hamiltonian, spin_operators
 
-
 def best_initial_determinant(h, U, Na, Nb):
     n = len(U)
     best = (np.inf, None)
@@ -100,7 +99,6 @@ class SectorHVA:
         psi = self.state(theta, psi0)
         return float(np.real(np.vdot(psi, self.H @ psi)))
 
-
 def run_vqe(h, U, sector, L: int, seed: int = 0, maxiter: int = 800, restarts: int = 3, init=None, per_bond: bool = False) -> dict:
     """Noiseless VQE: COBYLA over the ansatz angles, best of several starts.  Energies from exact simulation.
 
@@ -126,4 +124,3 @@ def run_vqe(h, U, sector, L: int, seed: int = 0, maxiter: int = 800, restarts: i
             best = res
     return {"E": float(min(best.fun, E_start)), "E_start": float(E_start), "nfev": int(nfev["n"]), "params": best.x.tolist(), "L": L,
             "n_params": int(sim.params_per_layer * L)}
-

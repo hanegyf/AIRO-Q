@@ -2,7 +2,6 @@ import numpy as np
 
 from airo_qs.evaluation.protocol import interp_cost_at_error
 
-
 def curves(res, w=None):
     f = lambda k: np.asarray(res[k], dtype=np.float64)
     w = np.ones(f("atoms").shape[0]) if w is None else np.asarray(w, dtype=np.float64)
@@ -10,7 +9,6 @@ def curves(res, w=None):
     cost = (f("cost") @ w) / (f("cost_tot") @ w)
     frac = (f("cnt") @ w) / (f("nreg") @ w)
     return err, cost, frac
-
 
 def point_metrics(res, w=None):
     err, cost, frac = curves(res, w)
@@ -29,17 +27,14 @@ def point_metrics(res, w=None):
     m[:, len(targets):] = np.where(np.isnan(raw[:, len(targets):]), e0, raw[:, len(targets):])
     return m, void
 
-
 def cell_table(results):
     pms = [point_metrics(res) for res in results]
     per_seed = np.stack([m for m, _ in pms])
     return {"routers": list(results[0]["routers"]), "per_seed": per_seed, "metric": per_seed.mean(axis=0), "void": np.logical_or.reduce([v for _, v in pms])}
 
-
 def boot_weights(G, n_boot, seed):
     rng = np.random.default_rng(seed)
     return np.stack([np.bincount(rng.integers(0, G, G), minlength=G) for _ in range(n_boot)]).astype(np.float64)
-
 
 def boot_points(results, a, b, W):
     ia, ib = list(results[0]["routers"]).index(a), list(results[0]["routers"]).index(b)

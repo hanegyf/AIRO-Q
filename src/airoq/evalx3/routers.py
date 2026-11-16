@@ -9,12 +9,10 @@ UHF_FREE = ("CU1", "CA1", "CA3", "CAS")
 G_KEY = {"r": "CA5H", "r3": "CA5H", "rp": "CA5H+", "rp3": "CA5H+", "rs": "CAS"}
 
 def feedback_g(cand, P):
-    # predicted energy used by the feedback rule. s = signal of the bit whose kind is "primary"
     p = next(cand["bits"][b]["signal"] for b in cand["names"] if cand["bits"][b]["kind"] == "primary")
     return P["g"][G_KEY[p]] if p in G_KEY else P["sig"][p] * P["cost"]
 
 def run_routers(prep, cands, tts, eps_grid, eta, order, fb=None, price=None):
-    # returns {router name: (Z, extra)}; Z bool (K, N_test); extra float (K, N_test) or None
     V, T = prep["val"], prep["test"]
     K = len(eps_grid)
     groups = material_groups(T["mat_id"])
@@ -33,7 +31,6 @@ def run_routers(prep, cands, tts, eps_grid, eta, order, fb=None, price=None):
             Zf = np.array([route_stream(lambda idx, lam, k=k: st[idx] >= thr_f[k] * lam, gt, fb, T["n_sites"], groups, order, eps_grid[k], eta, m0) for k in range(K)])
             out[name + "-F"] = (Zf, None)
 
-    # 1. score routers
     for name in SCORE_ROUTERS:
         sv = V["scores"][name]
         st = T["scores"][name]
@@ -43,13 +40,11 @@ def run_routers(prep, cands, tts, eps_grid, eta, order, fb=None, price=None):
         extra = None if name in UHF_FREE or name == "Oracle" else full
         score_pair(name, sv, st, gv, gt, feedback, extra)
 
-    # 2. stacked score "CA6+"
     Av = np.column_stack([V["sig"]["rp"], V["scores"]["CA5R+"], V["sig"]["m"]])
     At = np.column_stack([T["sig"]["rp"], T["scores"]["CA5R+"], T["sig"]["m"]])
     w = nnls(Av, V["e_c"] / V["cost"])[0]
     score_pair("CA6+", Av @ w, At @ w, V["g"]["CA5H+"], T["g"]["CA5H+"], True, full)
 
-    # 3. formula candidates
     for name, cand in cands.items():
         tt = tts[name]
         lazy = len(cand["order"]) > 0

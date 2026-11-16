@@ -3,10 +3,8 @@ import numpy as np
 from airo_qs.evaluation.protocol import select
 from airoq.spv3.lazy import read_cost
 
-
 def _sig(cand, sig, b):
     return np.asarray(sig[cand["bits"][b]["signal"]], float)
-
 
 def grid(cand, sig, n_a=61):
     names = cand["names"]
@@ -25,14 +23,12 @@ def grid(cand, sig, n_a=61):
         cols[b] = flat[0] * x if cand["bits"][b]["kind"] == "ratio" else x
     return np.stack([cols[b] for b in names], axis=1).astype(float)
 
-
 def pattern(cand, sig, C, lam=1.0):
     k = 0
     for j, b in enumerate(cand["names"]):
         s = 1.0 if cand["bits"][b]["kind"] == "side" else lam
         k = k + ((_sig(cand, sig, b)[None, :] >= C[:, j:j + 1] * s).astype(np.int64) << j)
     return k
-
 
 def tune(cand, tt, sig, err_w, cost_w, eps_grid, price=None, n_a=61, chunk=500):
     tt = np.asarray(tt, bool)
@@ -51,10 +47,8 @@ def tune(cand, tt, sig, err_w, cost_w, eps_grid, price=None, n_a=61, chunk=500):
     err, cost = np.concatenate(err), np.concatenate(cost)
     return np.array([C[select(err, cost, "eps", e)] for e in eps_grid], dtype=float)
 
-
 def decide(cand, tt, sig, thr, lam=1.0):
     return np.asarray(tt, bool)[pattern(cand, sig, np.asarray(thr, float)[None, :], lam)[0]]
-
 
 def charge(cand, tt, sig, thr, price, lam=1.0):
     return read_cost(cand, np.asarray(tt, bool), pattern(cand, sig, np.asarray(thr, float)[None, :], lam)[0], price)

@@ -6,7 +6,6 @@ from airo_qs.config import load_config
 from airo_qs.data.dataset import fragment_models, load_dataset, save_dataset
 from airoq.bits.signals import region_signals
 
-
 def augment_base(task) -> list:
     cfg, base_idx, system, proto, vqe_layers = task
     seed = cfg["seed"]
@@ -19,14 +18,12 @@ def augment_base(task) -> list:
         rows.append({"mat_id": mat_id, "frag_id": fi, **sig})
     return rows
 
-
 def augment_dataset(df, cfg, n_jobs=1, vqe_layers=(1,)) -> pd.DataFrame:
     bases = df.drop_duplicates("base_id")[["base_id", "system", "prototype"]]
     tasks = [(cfg, int(b), s, p, tuple(vqe_layers)) for b, s, p in bases.itertuples(index=False)]
     out = Parallel(n_jobs=n_jobs)(delayed(augment_base)(t) for t in tasks)
     sig = pd.DataFrame([r for rows in out for r in rows])
     return df.merge(sig, on=["mat_id", "frag_id"], how="left", validate="one_to_one")
-
 
 def main():
     ap = argparse.ArgumentParser()
@@ -42,7 +39,6 @@ def main():
     d = (out["E_uhf_rerun"] - out["E_uhf"]).abs()
     print(f"rows {len(out)} max_uhf_diff {d.max():.3e} rows_above_1e-8 {int((d > 1e-8).sum())} missing {int(out['t_ub'].isna().sum())}")
     save_dataset(out, args.out)
-
 
 if __name__ == "__main__":
     main()

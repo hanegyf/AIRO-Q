@@ -3,7 +3,6 @@ import numpy as np
 from airoq.evalx3.stats_points import cell_table, boot_weights, boot_points
 from airoq.evalx3.stats_area import n_params, is_ml, members, combine, score, best, verdict
 
-
 def subset(res, names):
     idx = [res["routers"].index(n) for n in names]
     out = dict(res)
@@ -12,12 +11,10 @@ def subset(res, names):
         out[key] = np.asarray(res[key])[idx]
     return out
 
-
 def tables(cells, mode):
     names = list(cells[next(iter(cells))][0]["routers"])
     metric, void = combine([cell_table(cells[c]) for c in sorted(cells)], mode)
     return names, metric, void
-
 
 def pick_champion(names, metric, void, cands, cls):
     pool = members(names, cands, cls)
@@ -27,7 +24,6 @@ def pick_champion(names, metric, void, cands, cls):
     low = min(s[names.index(n)] for n in pool)
     close = [n for n in pool if s[names.index(n)] <= low + 0.0005]
     return min(close, key=lambda n: n_params(n, cands))
-
 
 def evaluate(cells, mode, champion, cands, n_boot, boot_seed):
     names, metric, void = tables(cells, mode)

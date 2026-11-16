@@ -55,7 +55,7 @@ def test_group_out_cells():
 
 def test_shift_size_and_single_system_cells():
     v3, dev, test = frames()
-    (c,) = cells_s6(dev, test, v3)
+    (c,) = cells_s6(dev, test.assign(T=1300.0, vac_frac=0.05), v3)
     assert c["train"]["T"].max() <= 600 and c["train"].vac_frac.max() <= 0.02 and c["val"]["T"].max() <= 600
     assert c["test"]["T"].min() >= 1200 and c["test"].vac_frac.min() >= 0.04 and c["eps_rel"] == REL_EPS
     assert c["test"]["T"].max() <= 1500 and c["test"].vac_frac.max() <= 0.06

@@ -42,3 +42,10 @@ def multiplicity(h, U, Na, Nb, rng, n_guess=8, etol=1e-6) -> dict:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_bits_uhfmult.py -q</tests>
 <constraints>numpy only, plus the import above. Convert h and U with np.asarray(..., float) first. Do not edit tests or any other file. Work only inside the current directory with relative paths. Create NO other file anywhere, not even a temporary script; to check your work run only the acceptance command. Do not copy the spec comments into the code. Style: no section-header comments, no dashed comment lines, spaces around operators and after commas, one blank line after a function ends, no blank line after `def`. Under 70 lines.</constraints>
 <stop_conditions>If blocked or the spec is ambiguous, stop and explain; do not improvise an interface.</stop_conditions>
+<retry_note>Attempt 1 failed with `ValueError: Input must be 1- or 2-d.` raised inside np.diag: a non-1-D value reached np.diag. Requirements: in scf_from_guess start with `h = np.asarray(h, float); U = np.asarray(U, float); s = np.asarray(s, float)`; `shift` must be a 1-D array of length n; every np.diag call gets a 1-D array of length n. guess_patterns returns a Python list of n_guess separate 1-D arrays (not one 2-D array, not a generator). multiplicity, literally:
+    pats = guess_patterns(len(U), n_guess, rng)
+    runs = [scf_from_guess(h, U, Na, Nb, s) for s in pats]
+    e = np.sort(np.array([r[0] for r in runs]))
+    n_distinct = 1 + int((np.diff(e) > etol).sum())
+    return {"n_distinct": n_distinct, "spread": float(e[-1] - e[0]), "e_min": float(e[0]), "n_converged": int(sum(r[1] for r in runs))}
+Create exactly one file. No scratch or test files.</retry_note>

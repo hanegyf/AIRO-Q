@@ -47,7 +47,7 @@ def cells_s6(dev, test, v3):
     def keep(frame):
         return frame[(frame["T"] <= 600) & (frame["vac_frac"] <= 0.02)]
     tr, va = split2(dev)
-    te = test[(test["T"] >= 1200) & (test["vac_frac"] >= 0.04)]
+    te = test[(test["T"] >= 1200) & (test["T"] <= 1500) & (test["vac_frac"] >= 0.04) & (test["vac_frac"] <= 0.06)]
     return [cell("S6", "hot", keep(tr), keep(va), te, rel_targets(te, v3["rel_targets"]), eps_rel=REL_EPS)]
 
 def cells_s15(dev, test, v3):

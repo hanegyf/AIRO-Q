@@ -33,7 +33,10 @@ def combine(tables, mode) -> tuple:
     return (ms * w).sum(axis=0) / w.sum(axis=0), all_void
 
 def score(metric, void) -> np.ndarray:
-    return metric[:, ~void].mean(axis=1)
+    nv = ~np.asarray(void, dtype=bool)
+    if not nv.any():
+        nv = np.ones(len(nv), dtype=bool)
+    return np.asarray(metric, dtype=float)[:, nv].mean(axis=1)
 
 def best(names, metric, void, allowed) -> str:
     s = score(metric, void)

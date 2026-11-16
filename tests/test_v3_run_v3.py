@@ -1,0 +1,48 @@
+import json
+
+import numpy as np
+
+from airoq.experiments.run_v3 import AREAS, build_cells, load_cands, load_result, run_all
+from airoq.spv3.formula import truth_table
+from v3_fixture import tiny_aug
+
+FIT = json.load(open("configs/v3_hw_fit.json"))
+
+
+def frames():
+    cfg, df = tiny_aug()
+    df = df.assign(v_gain3=0.5 * df.E_c)
+    return cfg, df, df[df.split == "test"].reset_index(drop=True)
+
+
+def test_build_cells_covers_every_area():
+    cfg, dev, test = frames()
+    assert AREAS == ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S11", "S12", "S13", "S14", "S15", "X")
+    big = test.assign(n_sites=7)
+    n = {a: len(build_cells(a, dev, test, big, cfg, FIT, 3)) for a in AREAS}
+    assert (n["S1"], n["S2"], n["S5"], n["S6"], n["S7"], n["S8"], n["S9"], n["S11"], n["S12"], n["S13"], n["S14"], n["X"]) == (1, 5, 1, 1, 1, 4, 4, 3, 4, 1, 4, 3)
+    assert n["S3"] == test.system.nunique() and n["S4"] == test.prototype.nunique()
+    assert all(c["area"] == a for a in AREAS for c in build_cells(a, dev, test, big, cfg, FIT, 3))
+    assert build_cells("S5", dev, test, None, cfg, FIT, 3) == []
+
+
+def test_load_cands():
+    cands, tts = load_cands("configs/v3_candidates.yaml", only=["F0", "H15"])
+    assert list(cands) == ["F0", "H15"] and np.array_equal(tts["F0"], truth_table(cands["F0"]["tree"], cands["F0"]["names"]))
+    assert len(load_cands("configs/v3_candidates.yaml")[0]) == 30
+
+
+def test_run_all_writes_one_file_per_cell_and_seed(tmp_path):
+    cfg, dev, test = frames()
+    cands, tts = load_cands("configs/v3_candidates.yaml", only=["F0", "F13"])
+    meta = {"commit": "abc", "data_sha": "123"}
+    paths = run_all(["S1", "X"], [3], dev, test, None, cfg, FIT, cands, tts, tmp_path, n_jobs=2, keep=["CA5H+", "F0", "F13", "Oracle"], meta=meta)
+    assert sorted(p.name for p in paths) == ["S1__core__3.npz", "X__price0.005__3.npz", "X__price0.02__3.npz", "X__price0.05__3.npz"]
+    res = load_result(tmp_path / "S1__core__3.npz")
+    assert res["routers"] == ["CA5H+", "F0", "Oracle"] and (res["area"], res["name"], res["seed"], res["commit"], res["data_sha"]) == ("S1", "core", 3, "abc", "123")
+    assert res["err"].shape[0] == 3 and isinstance(res["offset"], float) and res["err"].dtype == np.float32
+    assert load_result(tmp_path / "X__price0.02__3.npz")["routers"] == ["CA5H+", "F0", "F13", "Oracle"]
+    stamp = (tmp_path / "S1__core__3.npz").stat().st_mtime_ns
+    again = run_all(["S1"], [3], dev, test, None, cfg, FIT, cands, tts, tmp_path, n_jobs=1, keep=["CA5H+"], meta=meta)
+    assert len(again) == 1 and (tmp_path / "S1__core__3.npz").stat().st_mtime_ns == stamp
+

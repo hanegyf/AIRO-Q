@@ -18,6 +18,19 @@ from airoq.spv3.formula import mismatches, truth_table
 
 AREAS = ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S11", "S12", "S13", "S14", "S15", "X")
 
+def files_sha(paths) -> str:
+    """Calculate SHA256 hash of the contents of multiple files."""
+    sha = hashlib.sha256()
+    for path in paths:
+        sha.update(Path(path).read_bytes())
+    return sha.hexdigest()
+
+def tree_is_clean() -> bool:
+    """Check if the git working tree is clean (no uncommitted changes)."""
+    result = subprocess.run(["git", "diff-index", "--quiet", "HEAD", "--"],
+                          capture_output=True)
+    return result.returncode == 0
+
 def build_cells(area, dev, test, test_large, cfg, hw_fit, seed) -> list:
     v3 = cfg["v3"]
     table = {
@@ -40,7 +53,7 @@ def load_cands(path, only=None) -> tuple:
     with open(path) as f:
         cands = yaml.safe_load(f)["candidates"]
     if only is not None:
-        cands = {k: cands[k] for k in only}
+        cands = {k: c for k, c in cands.items() if k in only or c["class"] == "ml"}
     if any(mismatches(c["tree"], c["names"]) != 0 for c in cands.values()):
         raise ValueError("a candidate formula differs from its span program")
     return cands, {k: truth_table(c["tree"], c["names"]) for k, c in cands.items()}
@@ -68,6 +81,9 @@ def run_all(areas, seeds, dev, test, test_large, cfg, hw_fit, cands, tts, out_di
     return joblib.Parallel(n_jobs=n_jobs)(joblib.delayed(run_one)(cell, cfg, cands, tts, seed, out_dir, keep, meta or {}) for cell, seed in tasks)
 
 def main():
+    if not tree_is_clean():
+        raise RuntimeError("working tree is not clean; commit or stash changes before running")
+
     ap = argparse.ArgumentParser()
     for name, kw in [("--config", {"default": "configs/v3.yaml"}), ("--cands", {"default": "configs/v3_candidates.yaml"}),
                      ("--hw-fit", {"default": "configs/v3_hw_fit.json"}), ("--dev", {"required": True}), ("--test", {}),
@@ -85,9 +101,15 @@ def main():
     cands, tts = load_cands(args.cands, args.only)
     keep = Path(args.keep).read_text().split() if args.keep else None
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    sha = hashlib.sha256(Path(args.test or args.dev).read_bytes())
+    # Calculate data_sha from the files that were used in the run
+    files_to_hash = [args.dev]
+    if args.test:
+        files_to_hash.append(args.test)
     if args.test_large:
-        sha.update(Path(args.test_large).read_bytes())
+        files_to_hash.append(args.test_large)
+    sha = hashlib.sha256()
+    for file_path in files_to_hash:
+        sha.update(Path(file_path).read_bytes())
     meta = {"commit": commit, "data_sha": sha.hexdigest()}
     paths = run_all(args.areas, args.seeds, dev, test, test_large, cfg, hw_fit, cands, tts, args.out, args.jobs, keep, meta)
     print(f"files {len(paths)}")

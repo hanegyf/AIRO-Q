@@ -64,3 +64,6 @@ def run_routers(prep, cands, tts, eps_grid, eta, order, fb=None, price=None) -> 
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v3_routers.py -q</tests>
 <constraints>Only the imports above. Do not edit tests or any other file. Write the file with a relative path inside the current directory. Create NO other file anywhere (no scratch, demo or test scripts); the only command you may run is the acceptance command. Do not copy the spec comments into the code. Style: spaces around operators and after commas, one blank line after a function ends, no blank line after `def`, file ends with a newline. Under 75 lines.</constraints>
 <stop_conditions>If blocked or the spec is ambiguous, stop and explain; do not improvise an interface.</stop_conditions>
+<retry_note>Attempt 1 failed with `KeyError: 'A'` at `V["sig"][p]`: p was a BIT NAME. V["sig"] is keyed by SIGNAL names. Define a helper
+    def _primary_signal(cand): return next(cand["bits"][b]["signal"] for b in cand["names"] if cand["bits"][b]["kind"] == "primary")
+and use `V["sig"][_primary_signal(cand)]` there, and `s = _primary_signal(cand)` inside feedback_g. Everything else stays as in the spec. Create exactly one file; no scratch or test files.</retry_note>

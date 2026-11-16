@@ -56,3 +56,7 @@ if __name__ == "__main__":
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v3_run_v3.py -q</tests>
 <constraints>Allowed imports: argparse, hashlib, json, subprocess, pathlib.Path, joblib, numpy, yaml and the imports above. Do not edit tests or any other file. Write the file with a relative path inside the current directory. Create NO other file anywhere (no scratch, demo or test scripts); the only command you may run is the acceptance command. Do not copy the spec comments into the code. Style: spaces around operators and after commas, one blank line after a function ends, no blank line after `def`, file ends with a newline. Under 85 lines.</constraints>
 <stop_conditions>If blocked or the spec is ambiguous, stop and explain; do not improvise an interface.</stop_conditions>
+<retry_note>Attempt 1 failed with `ModuleNotFoundError: No module named 'airoq.config'`. The two reference imports come from the package airo_qs (with an underscore and an s), exactly:
+    from airo_qs.config import load_config
+    from airo_qs.data.dataset import load_dataset
+All other imports come from airoq (no underscore) exactly as listed in <context>. Create exactly one file inside the current directory; no scratch or test files.</retry_note>

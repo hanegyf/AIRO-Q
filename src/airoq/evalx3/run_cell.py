@@ -70,4 +70,5 @@ def run_cell(cell, cfg, cands, tts, seed, n_jobs=1, keep=None) -> dict:
     res["nreg"] = np.bincount(base_idx, minlength=G)
     res["batoms"] = np.bincount(block_idx, weights=T["n_sites"], minlength=B)
     res["bcost_tot"] = np.bincount(block_idx, weights=T["cost"], minlength=B)
+    res["err_min"] = float(cell["offset"] + np.minimum(T["e_c"], 0.0).sum() / T["n_sites"].sum())
     return res

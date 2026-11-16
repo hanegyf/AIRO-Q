@@ -56,7 +56,7 @@ candidates:
       Tn:
         signal: tn
         kind: side
-        q: &id005 [0.01, 0.02, 0.05, 0.1, 0.2, 0.3]
+        q: &id006 [0.01, 0.02, 0.05, 0.1, 0.2, 0.3]
         'off': -.inf
     order: []
     note: certified skip; Tn = not T
@@ -130,27 +130,31 @@ candidates:
     note: ''
   F5:
     class: sp
-    names: [A3, A4, A5, A6]
+    names: [A0, A3, A4, A5, A6]
     tree: [or, A3, A4, A5, A6]
     bits:
-      A3: {signal: r3, kind: primary}
+      A0: {signal: r, kind: primary}
+      A3:
+        signal: r3
+        kind: ratio
+        ratios: &id003 [0.5, 0.75, 1.0, 1.5, 2.0]
       A4:
         signal: r4
         kind: ratio
-        ratios: [0.5, 0.75, 1.0, 1.5, 2.0]
+        ratios: *id003
       A5:
         signal: r5
         kind: ratio
-        ratios: [0.5, 0.75, 1.0, 1.5, 2.0]
+        ratios: *id003
       A6:
         signal: r6
         kind: ratio
-        ratios: [0.5, 0.75, 1.0, 1.5, 2.0]
+        ratios: *id003
     order: []
-    note: size selector; r_k = r on size k, -inf elsewhere
+    note: size selector; A0 only sets the common level, r_k = r on size k, -inf elsewhere
   F6k2:
     class: sp
-    names: &id003 [A, Q, M, I]
+    names: &id004 [A, Q, M, I]
     tree:
     - or
     - [and, A, Q]
@@ -159,7 +163,7 @@ candidates:
     - [and, Q, M]
     - [and, Q, I]
     - [and, M, I]
-    bits: &id004
+    bits: &id005
       A: {signal: r, kind: primary}
       Q:
         signal: q
@@ -180,14 +184,14 @@ candidates:
     note: THR_2^4 vote
   F6k3:
     class: sp
-    names: *id003
+    names: *id004
     tree:
     - or
     - [and, A, Q, M]
     - [and, A, Q, I]
     - [and, A, M, I]
     - [and, Q, M, I]
-    bits: *id004
+    bits: *id005
     order: []
     note: THR_3^4 vote
   F7:
@@ -261,7 +265,7 @@ candidates:
       S:
         signal: smat
         kind: side
-        q: *id005
+        q: *id006
         'off': -.inf
     order: []
     note: material screen
@@ -309,7 +313,7 @@ candidates:
       Tn:
         signal: tn
         kind: side
-        q: *id005
+        q: *id006
         'off': -.inf
     order: []
     note: physics only
@@ -331,12 +335,12 @@ candidates:
       Q:
         signal: q
         kind: side
-        q: &id006 [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
+        q: &id007 [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
         'off': .inf
       I:
         signal: i
         kind: side
-        q: *id006
+        q: *id007
         'off': .inf
     order: []
     note: v2 function
@@ -360,12 +364,12 @@ candidates:
       I:
         signal: i
         kind: side
-        q: &id007 [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
+        q: &id008 [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
         'off': .inf
       U:
         signal: u
         kind: side
-        q: *id007
+        q: *id008
         'off': .inf
       Tn:
         signal: tn
@@ -413,12 +417,12 @@ candidates:
       M:
         signal: m
         kind: side
-        q: &id008 [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
+        q: &id009 [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
         'off': .inf
       I:
         signal: i
         kind: side
-        q: *id008
+        q: *id009
         'off': .inf
     order: []
     note: 'variant: M as a side clause'
@@ -444,24 +448,28 @@ candidates:
     note: ''
   H5:
     class: hybrid
-    names: [A3, A4, A5, A6]
+    names: [A0, A3, A4, A5, A6]
     tree: [or, A3, A4, A5, A6]
     bits:
-      A3: {signal: rp3, kind: primary}
+      A0: {signal: rp, kind: primary}
+      A3:
+        signal: rp3
+        kind: ratio
+        ratios: *id003
       A4:
         signal: rp4
         kind: ratio
-        ratios: [0.5, 0.75, 1.0, 1.5, 2.0]
+        ratios: *id003
       A5:
         signal: rp5
         kind: ratio
-        ratios: [0.5, 0.75, 1.0, 1.5, 2.0]
+        ratios: *id003
       A6:
         signal: rp6
         kind: ratio
-        ratios: [0.5, 0.75, 1.0, 1.5, 2.0]
+        ratios: *id003
     order: []
-    note: size selector; r_k = r on size k, -inf elsewhere
+    note: size selector; A0 only sets the common level, r_k = r on size k, -inf elsewhere
   H6k2:
     class: hybrid
     names: [A, Q, M, I]
@@ -473,34 +481,6 @@ candidates:
     - [and, Q, M]
     - [and, Q, I]
     - [and, M, I]
-    bits:
-      A: {signal: rp, kind: primary}
-      Q:
-        signal: q
-        kind: side
-        q: &id009 [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
-        'off': .inf
-      M:
-        signal: m
-        kind: side
-        q: *id009
-        'off': .inf
-      I:
-        signal: i
-        kind: side
-        q: *id009
-        'off': .inf
-    order: []
-    note: THR_2^4 vote
-  H6k3:
-    class: hybrid
-    names: [A, Q, M, I]
-    tree:
-    - or
-    - [and, A, Q, M]
-    - [and, A, Q, I]
-    - [and, A, M, I]
-    - [and, Q, M, I]
     bits:
       A: {signal: rp, kind: primary}
       Q:
@@ -519,6 +499,34 @@ candidates:
         q: *id010
         'off': .inf
     order: []
+    note: THR_2^4 vote
+  H6k3:
+    class: hybrid
+    names: [A, Q, M, I]
+    tree:
+    - or
+    - [and, A, Q, M]
+    - [and, A, Q, I]
+    - [and, A, M, I]
+    - [and, Q, M, I]
+    bits:
+      A: {signal: rp, kind: primary}
+      Q:
+        signal: q
+        kind: side
+        q: &id011 [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
+        'off': .inf
+      M:
+        signal: m
+        kind: side
+        q: *id011
+        'off': .inf
+      I:
+        signal: i
+        kind: side
+        q: *id011
+        'off': .inf
+    order: []
     note: THR_3^4 vote
   H7:
     class: hybrid
@@ -534,17 +542,17 @@ candidates:
       Q:
         signal: q
         kind: side
-        q: &id011 [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
+        q: &id012 [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
         'off': .inf
       M:
         signal: m
         kind: side
-        q: *id011
+        q: *id012
         'off': .inf
       U:
         signal: u
         kind: side
-        q: *id011
+        q: *id012
         'off': .inf
     order: []
     note: ''
@@ -562,7 +570,7 @@ candidates:
         kind: ratio
         ratios: [1.0, 0.9, 0.8, 0.65, 0.5]
       N:
-        signal: rpmax
+        signal: rmax
         kind: side
         q: [0.5, 0.58, 0.66, 0.74, 0.82, 0.9]
         'off': .inf
@@ -617,7 +625,7 @@ candidates:
       Tn:
         signal: tn
         kind: side
-        q: *id005
+        q: *id006
         'off': -.inf
     order: []
     note: F15 with the dead V clause removed
@@ -630,7 +638,7 @@ candidates:
       S:
         signal: smat
         kind: side
-        q: *id005
+        q: *id006
         'off': -.inf
     order: []
     note: ML ranking with a material screen

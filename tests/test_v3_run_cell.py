@@ -84,8 +84,10 @@ def test_prices_and_feedback_noise_reach_the_routers():
     assert "F13" in names and "CA4" not in names and not any(n.endswith("-F") for n in names)
     r, o = names.index("CA5H+"), names.index("CAS")
     full = res["cost_tot"].sum() * 0.02
-    assert res["cost"][r].sum(axis=1).min() >= full * 0.999 and res["cost"][o].sum(axis=1).min() < full
     (plain,) = cells_s1(df, test, cfg["v3"])
+    free = run_cell(plain, cfg, {}, {}, 3, keep=["CA5H+", "CAS"])
+    assert np.allclose(res["cost"][r].sum(axis=1), free["cost"][0].sum(axis=1) + full, rtol=1e-5)
+    assert np.allclose(res["cost"][o].sum(axis=1), free["cost"][1].sum(axis=1), rtol=1e-5)
     a = run_cell(plain, cfg, {}, {}, 3, keep=["CA5H-F"])
     b = run_cell(cells_s12(df, test, cfg["v3"])[1], cfg, {}, {}, 3, keep=["CA5H-F"])
     assert not np.allclose(a["err"], b["err"])

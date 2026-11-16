@@ -51,3 +51,4 @@ def cells_s15(dev, test, v3) -> list:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v3_cells_core.py -q</tests>
 <constraints>Only the imports above. Do not edit tests or any other file. Write the file with a relative path inside the current directory. Create NO other file anywhere (no scratch, demo or test scripts); the only command you may run is the acceptance command. Do not copy the spec comments into the code. Style: spaces around operators and after commas, one blank line after a function ends, no blank line after `def`, file ends with a newline. Under 70 lines.</constraints>
 <stop_conditions>If blocked or the spec is ambiguous, stop and explain; do not improvise an interface.</stop_conditions>
+<retry_note>Attempt 1 failed one assertion that was too strict in the test (the small test dataset has no training rows for one system); the test has been corrected. Implement the spec as written. Create exactly one file.</retry_note>

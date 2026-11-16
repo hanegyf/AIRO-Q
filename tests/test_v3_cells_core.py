@@ -64,5 +64,5 @@ def test_shift_size_and_single_system_cells():
     cs = cells_s15(dev, test, v3)
     assert [x["name"] for x in cs] == [s for s in ("Ni-Co", "Ti-V") if (test.system == s).any()]
     for x in cs:
-        assert set(x["train"].system) == {x["name"]} and set(x["val"].system) == {x["name"]} and set(x["test"].system) == {x["name"]}
+        assert set(x["train"].system) <= {x["name"]} and set(x["val"].system) <= {x["name"]} and set(x["test"].system) == {x["name"]}
 

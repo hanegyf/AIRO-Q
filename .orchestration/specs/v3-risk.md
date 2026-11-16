@@ -28,3 +28,16 @@ def boot_risk(results, a, b, targets, lam, factor, n_boot, seed) -> np.ndarray:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v3_risk.py -q</tests>
 <constraints>numpy only. Convert arrays to float64 before products. Do not edit tests or any other file. Write the file with the relative path src/airoq/evalx3/risk.py inside the current directory. Create NO other file anywhere (no scratch, demo or test scripts); the only command you may run is the acceptance command. Do not copy the spec comments into the code. Style: spaces around operators and after commas, one blank line after a function ends, no blank line after `def`, file ends with a newline. Under 45 lines.</constraints>
 <stop_conditions>If blocked or the spec is ambiguous, stop and explain; do not improvise an interface.</stop_conditions>
+<retry_note>Attempt 1 failed two tests (risk_points values and the bootstrap mean). Implement literally:
+def risk_points(res, router, targets, factor, w=None):
+    r = list(res["routers"]).index(router); eps = np.asarray(res["eps"], float)
+    batoms = np.asarray(res["batoms"], float); tot = np.asarray(res["bcost_tot"], float)
+    w = np.ones(len(batoms)) if w is None else np.asarray(w, float)
+    cost, miss = [], []
+    for t in targets:
+        k = op_index(eps, t)
+        blk = res["offset"] + np.asarray(res["berr"][r, k], float) / batoms
+        cost.append((np.asarray(res["bcost"][r, k], float) @ w) / (tot @ w))
+        miss.append(((blk > factor * t).astype(float) @ w) / w.sum())
+    return np.array(cost), np.array(miss)
+In boot_risk draw ONE weight vector per replicate and reuse it for every seed and for both routers; the replicate value is the mean over seeds. Create exactly one file inside the current directory; no scratch or test files.</retry_note>

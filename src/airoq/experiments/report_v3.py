@@ -47,6 +47,9 @@ def plain(x):
     return x
 
 def final_report(data, champs, cands, n_boot, boot_seed, n_jobs=1):
+    metas = {(r["commit"], r["data_sha"]) for cells in data.values() for rs in cells.values() for r in rs}
+    if len(metas) != 1:
+        raise RuntimeError(f"result files come from {len(metas)} different commits or datasets")
     keys = [(a, r) for a in sorted(data) for r in ("sp", "hybrid") if champs[a][r] is not None]
     evals = Parallel(n_jobs=n_jobs)(delayed(evaluate)(data[a], mode_of(a), champs[a][r], cands, n_boot, boot_seed) for a, r in keys)
     es = dict(zip(keys, evals))

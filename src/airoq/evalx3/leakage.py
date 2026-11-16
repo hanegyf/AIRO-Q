@@ -1,10 +1,19 @@
 import numpy as np
+import hashlib
 from sklearn.neighbors import NearestNeighbors
 
-def signature(df) -> list:
-    # one tuple per row: (system, prototype, round(float(x_B), 6), int(n_atoms_material))
-    return [(row.system, row.prototype, round(float(row.x_B), 6), int(row.n_atoms_material))
-            for _, row in df.iterrows()]
+def material_hashes(df, feats) -> set:
+    # one hash per material: for each mat_id, X = np.round(group[feats].to_numpy(float), 8); sort the rows of X lexicographically (X[np.lexsort(X.T[::-1])]);
+    # hashlib.sha256(X.tobytes()).hexdigest(); return the set of the hashes
+    hashes = set()
+    for mat_id, group in df.groupby('mat_id'):
+        X = np.round(group[feats].to_numpy(float), 8)
+        # Sort rows lexicographically
+        X = X[np.lexsort(X.T[::-1])]
+        # Create hash
+        h = hashlib.sha256(X.tobytes()).hexdigest()
+        hashes.add(h)
+    return hashes
 
 def audit(dev, test, feats, tol=1e-6) -> dict:
     X = dev[feats].to_numpy(float)
@@ -24,14 +33,12 @@ def audit(dev, test, feats, tol=1e-6) -> dict:
     mask = dist < tol
 
     # Calculate shared structures
-    test_signatures = set(signature(test))
-    dev_signatures = set(signature(dev))
-    shared = len(test_signatures & dev_signatures)
+    shared_structures = len(material_hashes(test, feats) & material_hashes(dev, feats))
 
     return {"n_test": len(test),
             "duplicates": int(mask.sum()),
             "duplicate_share": float(mask.mean()),
             "nearest_min": float(dist.min()),
-            "shared_structures": int(shared),
-            "passed": bool(mask.sum() == 0 and shared == 0),
+            "shared_structures": int(shared_structures),
+            "passed": bool(mask.sum() == 0 and shared_structures == 0),
             "mask": mask}

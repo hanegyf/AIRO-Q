@@ -41,3 +41,12 @@ def test_coverage_holds_on_exchangeable_data():
     assert np.mean(above) >= 1 - alpha - 0.01
     assert np.mean(below) <= 1 - alpha + 0.03
 
+
+def test_alpha_one_lists_and_ties():
+    assert conformal_quantile([1.0, 2.0, 3.0], 1.0) == -math.inf
+    assert conformal_quantile([2.0, 2.0, 2.0, 2.0], 0.5) == 2.0
+    b = fit_bounds([1.0, 2.0, 3.0, 4.0], [1.5, 1.0, 3.0, 6.0], 0.2)
+    assert b == {"q_lo": 1.0, "q_hi": 2.0, "alpha": 0.2}
+    lo, hi = apply_bounds([10.0, 20.0], b)
+    assert np.allclose(lo, [9.0, 19.0]) and np.allclose(hi, [12.0, 22.0])
+

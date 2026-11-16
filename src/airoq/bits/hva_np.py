@@ -10,8 +10,6 @@ from scipy.optimize import minimize
 from airo_qs.simulation.exact import sector_hamiltonian, spin_operators
 
 
-
-
 def best_initial_determinant(h, U, Na, Nb):
     n = len(U)
     best = (np.inf, None)

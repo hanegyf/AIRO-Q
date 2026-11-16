@@ -55,3 +55,14 @@ def test_small_fragment_is_rejected():
     with pytest.raises(ValueError):
         anderson_lower_bound(np.zeros((2, 2)), np.ones(2), 2)
 
+
+def test_bound_holds_for_dense_h_any_sign_of_u_and_any_filling():
+    rng = np.random.default_rng(41)
+    for k in range(60):
+        n = 3 + k % 3
+        h = rng.normal(size=(n, n))
+        h = (h + h.T) / 2
+        U = np.zeros(n) if k % 3 == 0 else rng.uniform(-3.0, 3.0, n)
+        N_el = int(rng.integers(0, 2 * n + 1))
+        assert anderson_lower_bound(h, U, N_el) <= exact_all_sectors(h, U, N_el) + 1e-9
+

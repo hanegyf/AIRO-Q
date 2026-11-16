@@ -1,7 +1,7 @@
 import numpy as np
 
 from airo_qs.simulation.exact import exact_ground, sector_ground_energy
-from airo_qs.simulation.mean_field import uhf_ground
+from airo_qs.simulation.mean_field import occupied_orbitals, uhf_ground
 from airo_qs.simulation.model import FragmentModel
 from airoq.bits.vqe1 import variational_gain
 from bits_util import rand_model
@@ -31,4 +31,19 @@ def test_two_layers_gain_is_positive_for_a_correlated_ring():
     got = variational_gain(m, u["sector"], u["E"], SCFG, np.random.default_rng(1), L=2, maxiter=200, restarts=3)
     assert got["v_gain"] > 1e-3
     assert got["nfev"] <= 600
+
+
+def test_given_start_orbitals_are_used_and_rng_is_untouched():
+    rng = np.random.default_rng(23)
+    for k in range(6):
+        m = rand_model(rng, 3 + k % 3)
+        u = uhf_ground(m, SCFG, np.random.default_rng(k))
+        Na, Nb = u["sector"]
+        start = (occupied_orbitals(u["Pa"], Na), occupied_orbitals(u["Pb"], Nb))
+        r = np.random.default_rng(9)
+        before = r.bit_generator.state
+        got = variational_gain(m, u["sector"], u["E"], SCFG, r, maxiter=30, start=start)
+        assert r.bit_generator.state == before
+        assert got["E_vqe"] <= u["E"] + 1e-7
+        assert got["v_gain"] <= u["E"] - exact_ground(m, 4)["E"] + 1e-9
 

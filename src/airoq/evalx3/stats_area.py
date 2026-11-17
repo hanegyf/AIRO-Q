@@ -7,7 +7,7 @@ def n_params(name, cands) -> int:
     base = _base(name)
     if base in cands:
         k = len(cands[base]["names"])
-    elif base == "CA6+":
+    elif base in ("CA6", "CA6+"):
         k = 4
     else:
         k = 1

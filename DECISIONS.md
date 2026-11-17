@@ -185,3 +185,13 @@ Further deviations recorded before the freeze:
 - Business figures carry no miss term; misses are in the R table.
 - Appendix C statistics that are not produced: energy-weighted recall, precision, FNR and AUROC (the label is not the objective, postmortem 3.3); decision flip rate; feedback settling time; decision time and throughput (v2 measurements are quoted, not re-measured); retraining frequency. They are listed as not measured in the report.
 - S11 and S12 with static champions and a static ML* reproduce the S1 points; they are kept as pre-registered and counted (this only enlarges the Holm family).
+
+## D23 Third review (opus-reviewer, 2026-11-16): REQUEST_CHANGES, third fix set, all accepted
+The reviewer confirmed the five D22 findings fixed, no held-out leakage, and that the planned held-out procedure handles feedback champions, S5 and S2-low correctly and cannot reuse development files. New findings and fixes:
+- One Holm family: the scorecard now applies the joint correction (main areas and R rows) and sets the final status of the main areas as well (g6). The status in the scorecard JSON is the one that counts; report_v3 on its own corrects over the main areas only.
+- The R verdict uses the void points of its source area (g6); the R comparator pool includes the cost-unaware routers (g6).
+- The v2 stack CA6 (r, CA2 score, spin contamination) and its feedback version were missing from the v3 suite. Added (g1), counted with four parameters (g2), and required by the suite check together with every feedback version (g3).
+- The final report refuses a result set in which an area of the champion list has no files, an area has no champions, or a cell has other than 5 seeds (g3).
+- The clean-tree check also covers untracked files under src, configs and scripts (g4). The audit exits with status 1 on a failure and always writes the de-duplicated file (g5).
+- Recorded, not changed: the recommendation rule gives the ML router on a tie; the 0.5% equivalence margin of the approved text is not used separately (a tie is any result that is neither a win nor a loss).
+Authorship of the third fix set: Qwen g3, g4, g5; Sonnet g1, g2, g6 (each after two Qwen failures). Development run 3 follows because the router set changed.

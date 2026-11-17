@@ -46,7 +46,7 @@ def area_extras(entry, cells) -> dict:
             "seed_sd_champion": float(np.mean(sds["champion"])), "seed_sd_ml": float(np.mean(sds["ml"]))}
 
 
-def risk_area(cells, champion, ml_pool, v3, exec_price, n_boot, seed) -> list:
+def risk_area(cells, champion, ml_pool, v3, exec_price, n_boot, seed, void=None) -> list:
     names = sorted(cells)
     targets = {c: list(cells[c][0]["targets"]) for c in names}
     unit = exec_price * np.mean([np.mean(res["bcost_tot"]) for results in cells.values() for res in results])
@@ -62,7 +62,7 @@ def risk_area(cells, champion, ml_pool, v3, exec_price, n_boot, seed) -> list:
         rc, rm = risk(champion), risk(ml)
         d = (rc - rm).mean(axis=0)
         boot = np.mean(np.stack([boot_risk(cells[c], champion, ml, targets[c], lam, factor, n_boot, seed) for c in names]), axis=0)
-        v = verdict(d, rm.mean(axis=0), boot, np.zeros(len(d), dtype=bool))
+        v = verdict(d, rm.mean(axis=0), boot, np.zeros(len(d), dtype=bool) if void is None else np.asarray(void, dtype=bool))
         v["point_lo"], v["point_hi"] = list(v["point_lo"]), list(v["point_hi"])
         out.append({"penalty": penalty, "lam": lam, "ml_star": ml, "champion_risk": rc.mean(axis=0).tolist(), "ml_risk": rm.mean(axis=0).tolist(), "verdict": v})
     return out
@@ -161,19 +161,24 @@ def main():
     for area, roles in rep["areas"].items():
         for role, entry in roles.items():
             cells = data[area]
-            card["areas"].setdefault(area, {})[role] = {"entry": entry, "extras": area_extras(entry, cells), "recommend": recommend(entry)}
-            card["business"].setdefault(area, {})[role] = business(entry, cells, v3)
             if entry["verdict"]["claim"]:
                 claims[("main", area, role)] = entry["verdict"]["p"]
             if area in RISK_AREAS:
                 names = list(cells[next(iter(sorted(cells)))][0]["routers"])
-                pool = [n for n in names if is_ml(n, cands) and n_params(n, cands) <= entry["k"]]
-                rows = risk_area(cells, entry["champion"], pool, v3, v3["exec_price"][1], n_boot, v3["boot_seed"])
+                pool = [n for n in names if (is_ml(n, cands) or n.startswith("CU")) and n_params(n, cands) <= entry["k"]]
+                rows = risk_area(cells, entry["champion"], pool, v3, v3["exec_price"][1], n_boot, v3["boot_seed"], entry["void"])
                 card["risk"].setdefault(area, {})[role] = rows
                 for r in rows:
                     if r["verdict"]["claim"]:
                         claims[("risk", area, role, r["penalty"])] = r["verdict"]["p"]
     adj = holm(claims)
+    for area, roles in rep["areas"].items():
+        for role, entry in roles.items():
+            key = ("main", area, role)
+            entry["p_holm"] = adj.get(key)
+            entry["status"] = final(entry["verdict"], adj.get(key, 1.0))
+            card["areas"].setdefault(area, {})[role] = {"entry": entry, "extras": area_extras(entry, data[area]), "recommend": recommend(entry)}
+            card["business"].setdefault(area, {})[role] = business(entry, data[area], v3)
     for area, roles in card["risk"].items():
         for role, rows in roles.items():
             for r in rows:

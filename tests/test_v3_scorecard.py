@@ -54,6 +54,8 @@ def test_risk_area_per_penalty_uses_all_cells_and_the_best_ml_for_risk():
     assert np.isclose(v["lo"], np.percentile((boot / rm.mean(axis=0)).mean(axis=1), 2.5)) and isinstance(v["point_lo"], list)
     assert out[0]["verdict"]["wins"] == 2 and out[0]["verdict"]["claim"] is True
     assert risk_area(TWO, "CA5H", ["F1", "CU3"], V3, 1e-4, 50, 1)[0]["ml_star"] == "F1"
+    half = risk_area(TWO, "F1", ["CA5H"], V3, 1e-4, 50, 1, void=[True, False])[0]["verdict"]
+    assert half["points"] == 1 and risk_area(TWO, "F1", ["CA5H"], V3, 1e-4, 50, 1, void=[True, True])[0]["verdict"]["void"] is True
 
 
 def test_query_table_and_recommend():

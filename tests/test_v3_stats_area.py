@@ -7,7 +7,7 @@ CANDS = {"F1": {"class": "sp", "names": ["A", "B", "I", "U", "Tn"]}, "H15": {"cl
 
 
 def test_parameter_counts_and_classes():
-    assert [n_params(n, CANDS) for n in ("CA5H", "CA5H-F", "CA6+", "CA6+-F", "F1", "F1-F", "H15", "CA-MAT-F", "CA4", "Oracle")] == [1, 2, 4, 5, 5, 6, 2, 3, 1, 1]
+    assert [n_params(n, CANDS) for n in ("CA5H", "CA5H-F", "CA6+", "CA6+-F", "F1", "F1-F", "H15", "CA-MAT-F", "CA4", "Oracle", "CA6", "CA6-F")] == [1, 2, 4, 5, 5, 6, 2, 3, 1, 1, 4, 5]
     assert [is_ml(n, CANDS) for n in ("CA5H", "CA5H+-F", "CA-MAT", "CA-MAT-F", "CAS", "CU3", "F1", "H15-F", "Oracle")] == [True, True, True, True, True, False, False, False, False]
     names = ["CA5H", "F1", "F1-F", "H15", "CA-MAT", "CU1"]
     assert members(names, CANDS, "sp") == ["F1", "F1-F"] and members(names, CANDS, "hybrid") == ["H15"]

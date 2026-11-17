@@ -32,7 +32,7 @@ def test_static_and_feedback_routers_without_prices():
     for name in SCORE_ROUTERS + ("CA6+", "F0", "F1", "F14", "H15", "CA-MAT"):
         Z, extra = out[name]
         assert Z.shape == (3, N) and Z.dtype == bool and extra is None
-    for name in ("CA5H-F", "CA5H+-F", "CA6+-F", "F0-F", "H15-F", "CA-MAT-F", "F14-F"):
+    for name in ("CA5H-F", "CA5H+-F", "CA6+-F", "CA6", "CA6-F", "F0-F", "H15-F", "CA-MAT-F", "F14-F"):
         assert out[name][0].shape == (3, N)
     assert "CU1-F" not in out and "Oracle-F" not in out and "CA-CONF-F" not in out and "CAS-F" in out and "F13" not in out and "CA-ACQ" not in out
     thr = tune_score_router(V["scores"]["CA5H+"], V["err_w"], V["cost"], EPS)

@@ -27,9 +27,9 @@ def files_sha(paths) -> str:
 
 def tree_is_clean() -> bool:
     """Check if the git working tree is clean (no uncommitted changes)."""
-    result = subprocess.run(["git", "diff-index", "--quiet", "HEAD", "--"],
-                          capture_output=True)
-    return result.returncode == 0
+    def out(*args):
+        return subprocess.run(["git", "status", "--porcelain", *args], capture_output=True, text=True).stdout.strip()
+    return out("--untracked-files=no") == "" and out("--", "src", "configs", "scripts") == ""
 
 def build_cells(area, dev, test, test_large, cfg, hw_fit, seed) -> list:
     v3 = cfg["v3"]

@@ -44,6 +44,10 @@ def run_routers(prep, cands, tts, eps_grid, eta, order, fb=None, price=None):
     At = np.column_stack([T["sig"]["rp"], T["scores"]["CA5R+"], T["sig"]["m"]])
     w = nnls(Av, V["e_c"] / V["cost"])[0]
     score_pair("CA6+", Av @ w, At @ w, V["g"]["CA5H+"], T["g"]["CA5H+"], True, full)
+    A6v = np.column_stack([V["scores"]["CA5H"], V["scores"]["CA2"], V["sig"]["i"]])
+    A6t = np.column_stack([T["scores"]["CA5H"], T["scores"]["CA2"], T["sig"]["i"]])
+    w6 = nnls(A6v, V["e_c"] / V["cost"])[0]
+    score_pair("CA6", A6v @ w6, A6t @ w6, V["g"]["CA5H"], T["g"]["CA5H"], True, full)
 
     for name, cand in cands.items():
         tt = tts[name]

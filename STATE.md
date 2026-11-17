@@ -6,18 +6,15 @@ Updated 2026-11-15. v2 is closed (negative result, docs/FINAL_REPORT.md, DECISIO
 - Wave 0: planning files approved by the user 2026-11-15 (sweep for business parameters); D16, D17.
 - Wave 1: src/airoq/bits/ anderson.py (T), mp2.py (M), uhfmult.py (G), vqe1.py (V), signals.py: Qwen. conformal.py (K): Qwen, alpha fix by Sonnet after two Qwen failures. experiments/augment.py: Sonnet after two Qwen failures. hva_np.py: copy of reference code. Review: APPROVE (D18).
 
-## Status (2026-11-16 evening): two reviews done, second fix set in progress, NO freeze yet
-- Development run 2 (after the D21 fixes): results/v3/dev (250 files), results/v3/dev_report.md, results/v3/champions_dev.json. No win in any area (D22).
-- Reviews: wave 1 APPROVE (D18); waves 2-3 REQUEST_CHANGES (D21), fixed; re-review REQUEST_CHANGES (D22), fixes in progress.
-- Merged from the second fix set: f13 run_v3 (Qwen). In progress: f15 report suite check (Sonnet), f14 audit driver (Qwen attempt 2), scorecard_v3.py per .orchestration/specs/v3-scorecard2.md (Sonnet).
-- Sonnet commits arrive on worktree branches and are cherry-picked onto main. Stray worker edits in the main tree are discarded with `git checkout -- <file>`.
-- Dispatch helper for Qwen edit tasks: scratchpad batch.sh (attempt number, then "task file test" triples). Do not use zsh word splitting for this.
+## Status (2026-11-16 night): FROZEN (commit 5c37d38, DECISIONS.md "FREEZE v3"); held-out builds running
+- Development run 3: results/v3/dev, results/v3/dev_report.md. No win in any area (D24). Fourth review APPROVE (D24).
+- Champions: results/v3/champions.json. Nothing under src, configs, scripts or tests may change any more.
+- Held-out: HO-core (seed 20261201) and HO-L (seed 20261202) build, augmentation and audit (results/v3/audit_heldout.json) run in one background job.
 
 ## Next
-1. Land f14, f15, scorecard; run the fast tests; third review (must be APPROVE before the freeze).
-2. Freeze entry in DECISIONS.md: commit hash, champions (copy results/v3/champions_dev.json to results/v3/champions.json), suite, grids, seeds, development expectation (D22 table).
-3. Held-out builds: `scripts/build_dataset.py --config configs/v3_ho_core.yaml --jobs 20`, augment with `--layers 1 3`; the same for configs/v3_ho_L.yaml with `--layers 1`. Then audit_v3, then one run: `run_v3 --dev data/processed/dataset_default_aug.csv.gz --test <ho core aug> --test-large <ho L aug> --out results/v3/heldout --only <all champion names without -F> --jobs 18`, then report_v3 --mode final with results/v3/champions.json, then scorecard_v3.
-4. docs/FINAL_REPORT_V3.md, docs/BUSINESS_SCORECARD_V3.md, final review, scripts/report.py.
+1. Read the audit: shared structures > 0 stops everything. Near-duplicates only: also evaluate the files in data/processed/dedup into results/v3/heldout_dedup.
+2. One run: `run_v3 --dev data/processed/dataset_default_aug.csv.gz --test data/processed/dataset_v3_ho_core_aug.csv.gz --test-large data/processed/dataset_v3_ho_L_aug.csv.gz --out results/v3/heldout --only F11 H11 H4 F3a F6k2 H15 F4 F13 H13 --jobs 20`, then `report_v3 --dir results/v3/heldout --mode final --champions results/v3/champions.json`, then `scorecard_v3`.
+3. docs/FINAL_REPORT_V3.md, docs/BUSINESS_SCORECARD_V3.md, final review (second APPROVE in a row), scripts/report.py.
 
 ## Risks
 - T coverage may be near zero; V's charge is close to a full solve; S10 may reduce to S1 (5% drop rule); S9 depends on the VQE job time.

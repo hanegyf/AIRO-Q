@@ -14,3 +14,4 @@ Nothing else changes.
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v3_report.py -q</tests>
 <constraints>Do not edit tests or any other file. Create NO other file anywhere (no scratch or test scripts); the only command you may run is the acceptance command. Add no comments. Keep the existing style, one blank line between functions, file ends with a newline.</constraints>
 <stop_conditions>If blocked or the spec is ambiguous, stop and explain; do not improvise an interface.</stop_conditions>
+<retry_note>Attempt 1 failed: the test could not import SUITE, so the edit was not made in the file inside the working directory. Edit src/airoq/experiments/report_v3.py with a relative path inside the current directory and add the constant SUITE, the function missing_suite and the require_suite parameter exactly as specified. Create no other file.</retry_note>

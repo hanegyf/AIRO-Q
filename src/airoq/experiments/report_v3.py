@@ -12,7 +12,7 @@ from airoq.experiments.run_v3 import load_result
 
 COMBINE = {"S3": "mean", "S4": "mean"}
 LOW = ("frac0.01", "frac0.03", "frac0.1")
-SUITE = ("CU1", "CU2", "CU3", "CA1", "CA2", "CA3", "CA3A", "CA5H", "CA5R", "CA5H+", "CA5R+", "CAS", "CA-CONF", "CA6+", "CA-MAT", "Oracle")
+SUITE = ("CU1", "CU2", "CU3", "CA1", "CA2", "CA3", "CA3A", "CA5H", "CA5R", "CA5H+", "CA5R+", "CAS", "CA-CONF", "CA6+", "CA6", "CA-MAT", "Oracle")
 
 def load_dir(path):
     data = {}
@@ -52,10 +52,28 @@ def missing_suite(data):
     for area in sorted(data):
         if area == "S2-low":
             continue
-        required = SUITE + (("CA-ACQ",) if area == "X" else ("CA4", "CA5H+-F", "CA6+-F", "CA-MAT-F"))
+        required = SUITE + (("CA-ACQ",) if area == "X" else ("CA4",) + tuple(n + "-F" for n in SUITE if n.startswith("CA") and n != "CA-CONF"))
         for cell in sorted(data[area]):
             for r in data[area][cell]:
                 out.extend((area, cell, int(r["seed"]), n) for n in required if n not in r["routers"])
+    return out
+
+def incomplete(data, champs, n_seeds=5) -> list:
+    # list of strings: f"area {a} has no result files" for every a in champs that is not in data;
+    # f"area {a} has no champions" for every a in data that is not in champs;
+    # f"{a}/{c} has {len(rs)} seeds" for every area a, cell c of data whose list of results rs does not have n_seeds entries. Skip the area "S2-low" in the last rule.
+    out = []
+    for a in champs:
+        if a not in data:
+            out.append(f"area {a} has no result files")
+    for a in data:
+        if a == "S2-low":
+            continue
+        if a not in champs:
+            out.append(f"area {a} has no champions")
+        for c, rs in data[a].items():
+            if len(rs) != n_seeds:
+                out.append(f"{a}/{c} has {len(rs)} seeds")
     return out
 
 def final_report(data, champs, cands, n_boot, boot_seed, n_jobs=1, require_suite=False):
@@ -63,6 +81,9 @@ def final_report(data, champs, cands, n_boot, boot_seed, n_jobs=1, require_suite
         miss = missing_suite(data)
         if miss:
             raise RuntimeError(f"result set is missing a suite member: area {miss[0][0]}, cell {miss[0][1]}, seed {miss[0][2]}, router {miss[0][3]}")
+        incomp = incomplete(data, champs)
+        if incomp:
+            raise RuntimeError(incomp[0])
     metas = {(r["commit"], r["data_sha"]) for cells in data.values() for rs in cells.values() for r in rs}
     if len(metas) != 1:
         raise RuntimeError(f"result files come from {len(metas)} different commits or datasets")

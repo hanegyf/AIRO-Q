@@ -215,3 +215,9 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
   4c3f4940b0e3d4d3  configs/v3_candidates.yaml
   73a51dc1e763d3eb  configs/v3_ho_core.yaml
   96a04f00632ca8be  configs/v3_ho_L.yaml
+
+## D25 Held-out evaluation and final review (2026-11-17)
+- Held-out builds HO-core (seed 20261201, 32,155 regions) and HO-L (seed 20261202, 6,197 regions) after the freeze; audit PASS (no shared structure, no region within 1e-6). One run at commit 2b43623, source identical to the freeze 5c37d38.
+- Outcome: documented negative result. No WIN in any area. The Holm family has two members (R, S3 and S6 hybrid at penalty 1e5, Holm p 0.553 and 0.784), both TIE. SP champions LOSS in every non-void area; hybrids TIE in S5, S6, S15, LOSS elsewhere; S9 VOID; S10 DROPPED; Q gives a query-model-only read advantage at 1% and 2% that applies equally to the ML score. The result matches the development expectation of the freeze.
+- Final review (opus-reviewer): REQUEST_CHANGES on the documents only (the Holm family statement, the S8 claim about CU1, the R recommendations and interpretation, the Q headline, and minor points); procedure approved. Fixed in 30f2634 and 6d63106; re-review APPROVE. With the D24 APPROVE this is two consecutive waves that end in APPROVE, so the stop condition is met.
+- Deliverables: docs/FINAL_REPORT_V3.md, docs/BUSINESS_SCORECARD_V3.md, results/v3/final_report.*, results/v3/scorecard.*, results/v3/pareto.svg, results/v3/audit_heldout.json. Not pushed (the remote needs the user's SSH passphrase).

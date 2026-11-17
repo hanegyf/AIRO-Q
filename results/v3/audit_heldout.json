@@ -1,0 +1,29 @@
+[
+ {
+  "name": "train_vs_val",
+  "n_test": 3211,
+  "duplicates": 0,
+  "duplicate_share": 0.0,
+  "nearest_min": 0.7606355595833604,
+  "shared_structures": 0,
+  "passed": true
+ },
+ {
+  "name": "dataset_v3_ho_core_aug.csv.gz",
+  "n_test": 32155,
+  "duplicates": 0,
+  "duplicate_share": 0.0,
+  "nearest_min": 0.5122313759369945,
+  "shared_structures": 0,
+  "passed": true
+ },
+ {
+  "name": "dataset_v3_ho_L_aug.csv.gz",
+  "n_test": 6197,
+  "duplicates": 0,
+  "duplicate_share": 0.0,
+  "nearest_min": 0.7479629686049959,
+  "shared_structures": 0,
+  "passed": true
+ }
+]

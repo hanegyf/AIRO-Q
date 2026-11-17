@@ -6,20 +6,18 @@ Updated 2026-11-15. v2 is closed (negative result, docs/FINAL_REPORT.md, DECISIO
 - Wave 0: planning files approved by the user 2026-11-15 (sweep for business parameters); D16, D17.
 - Wave 1: src/airoq/bits/ anderson.py (T), mp2.py (M), uhfmult.py (G), vqe1.py (V), signals.py: Qwen. conformal.py (K): Qwen, alpha fix by Sonnet after two Qwen failures. experiments/augment.py: Sonnet after two Qwen failures. hva_np.py: copy of reference code. Review: APPROVE (D18).
 
-## Status (2026-11-16, late morning): waves 2 and 3 code merged, development run in progress
-- User permissions for the unattended run: DECISIONS.md D19 (all waves, held-out builds after the freeze, local commits only because the push needs a passphrase).
-- Data: dataset_default_aug.csv.gz (J1 + J2 columns), dataset_v3_devL_aug.csv.gz (Dev-L, 7 to 8 atoms). Held-out configs written, NOT built: configs/v3_ho_core.yaml, configs/v3_ho_L.yaml.
-- Code merged. Qwen: spv3/formula.py, spv3/lazy.py, evalx3/plus.py, evalx3/prep.py, evalx3/routers.py, evalx3/cells_mod.py, evalx3/cells_hw.py, evalx3/leakage.py. Sonnet (each after two Qwen failures): spv3/tune.py, evalx3/cells_core.py, evalx3/stats_points.py, evalx3/stats_area.py, evalx3/area_eval.py, evalx3/run_cell.py, experiments/run_v3.py. Orchestrator: configs, copies of reference hw_model.py and noise_model.py.
-- Running: development run `python -m airoq.experiments.run_v3 --dev data/processed/dataset_default_aug.csv.gz --test-large data/processed/dataset_v3_devL_aug.csv.gz --out results/v3/dev --jobs 18` (about 250 cell-seed files in results/v3/dev; rerunning the command skips finished files). Qwen task v3-report (experiments/report_v3.py): gate with `scripts/gate.sh v3-report 1 src/airoq/experiments/report_v3.py tests/test_v3_report.py`.
+## Status (2026-11-16 evening): two reviews done, second fix set in progress, NO freeze yet
+- Development run 2 (after the D21 fixes): results/v3/dev (250 files), results/v3/dev_report.md, results/v3/champions_dev.json. No win in any area (D22).
+- Reviews: wave 1 APPROVE (D18); waves 2-3 REQUEST_CHANGES (D21), fixed; re-review REQUEST_CHANGES (D22), fixes in progress.
+- Merged from the second fix set: f13 run_v3 (Qwen). In progress: f15 report suite check (Sonnet), f14 audit driver (Qwen attempt 2), scorecard_v3.py per .orchestration/specs/v3-scorecard2.md (Sonnet).
+- Sonnet commits arrive on worktree branches and are cherry-picked onto main. Stray worker edits in the main tree are discarded with `git checkout -- <file>`.
+- Dispatch helper for Qwen edit tasks: scratchpad batch.sh (attempt number, then "task file test" triples). Do not use zsh word splitting for this.
 
 ## Next
-1. Report: `python -m airoq.experiments.report_v3 --dir results/v3/dev --mode select --champions results/v3/champions.json`, then `--mode final` on the development files for the development expectation.
-2. Wave review by opus-reviewer of the wave 2 and 3 files.
-3. Freeze entry in DECISIONS.md (champions, suite, commit, development expectation), then build HO-core (seed 20261201, with layers 1 and 3) and HO-L (seed 20261202), run the leakage audit, evaluate once with `--only` champions and `--keep`, write the reports.
-4. Not built: S10 (coupled regions), areas R and Q, F10, F12, CA-PSF, the appendix C statistics beyond cost at matched error. Decide per item: build before the freeze or record as DROPPED with the reason.
-
-## One-seed development smoke result (S1, seed 20261007, not a claim)
-Oracle .634 .517 .342 .208; CA5H+ .637 .520 .346 .211; best hybrid about .638 .520 .346 .211; CA5H .640 .524 .349 .215; F1 .641 .526 .349 .216; physics-only F14 .656 .542 .362 .224; CU3 .656 .550 .381 .242.
+1. Land f14, f15, scorecard; run the fast tests; third review (must be APPROVE before the freeze).
+2. Freeze entry in DECISIONS.md: commit hash, champions (copy results/v3/champions_dev.json to results/v3/champions.json), suite, grids, seeds, development expectation (D22 table).
+3. Held-out builds: `scripts/build_dataset.py --config configs/v3_ho_core.yaml --jobs 20`, augment with `--layers 1 3`; the same for configs/v3_ho_L.yaml with `--layers 1`. Then audit_v3, then one run: `run_v3 --dev data/processed/dataset_default_aug.csv.gz --test <ho core aug> --test-large <ho L aug> --out results/v3/heldout --only <all champion names without -F> --jobs 18`, then report_v3 --mode final with results/v3/champions.json, then scorecard_v3.
+4. docs/FINAL_REPORT_V3.md, docs/BUSINESS_SCORECARD_V3.md, final review, scripts/report.py.
 
 ## Risks
 - T coverage may be near zero; V's charge is close to a full solve; S10 may reduce to S1 (5% drop rule); S9 depends on the VQE job time.

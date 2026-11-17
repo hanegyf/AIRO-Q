@@ -169,3 +169,19 @@ Deviations from the approved text, recorded before the freeze (none was made aft
 - Tie-break of the champion rule: fewer parameters, then catalogue order.
 - The bootstrap divides by the fixed ML* point metric, not the resampled one.
 - Not built, reported as DROPPED: S10 (coupled regions; needs a non-additive objective that the per-region harness cannot express, not built within the wave budget), F10, F12 and its ML counterpart CA-PSF. F2 and the V clause of F15: D20.
+
+## D22 Development run 2 and the re-review (2026-11-16)
+Development run 2 (commit f21cd76, 250 files, results/v3/dev_report.md, champions results/v3/champions_dev.json), produced after the D21 fixes: no area is a win. Span-program champions lose by 0.4% to 3.0% (7.8% in S8). Hybrid champions lose by 0.16% to 0.5% in S1, S2, S2-low, S11, S12, S13 and X, lose by 7.1% in S8, and tie in S4, S5, S7 and S14. S3, S6 and S15 are void on development data (fewer than 30 test base structures per cell); S9 is void (7 of 12 targets below the lowest reachable error). The hybrid's 10-of-10 points in S2 of run 1 disappeared once the ML-plus regressors received every signal the bits read.
+
+Re-review (opus-reviewer): all blocking findings of D21 confirmed fixed; REQUEST_CHANGES for a second set, all accepted:
+- The planned held-out command (`--only` champions and `--keep`) would have removed ML-class routers from the ML* pool. Fix: run_v3 always keeps the ML-class candidates (f13); the final report refuses a result set in which a suite member is missing (f15). The held-out run uses `--only` with the champions and no `--keep`.
+- Provenance: the hash now covers the development file as well, and run_v3 refuses to start from a working tree with uncommitted changes to tracked files (f13).
+- The leakage audit had no driver. Fix: experiments/audit_v3.py runs it for train against validation and for development against each held-out set and writes a test file without near-duplicates when any are found (f14). If duplicates are found, the areas are evaluated on that file too and that verdict is the one reported (stricter than the approved text, which asks for this only when a verdict changes).
+- Scorecard (area R): the interval covered only the last cell, and R used the cost ML* instead of the ML router with the lowest risk-weighted cost. Fix in the scorecard spec (v3-scorecard2): mean over all cells; ML*_R chosen per penalty by the risk metric among ML routers with at most the champion's parameter count; the same win rule (verdict function) and one Holm family over the main areas and the R rows; 10,000 replicates.
+
+Further deviations recorded before the freeze:
+- R is evaluated per source area (S1, S3, S6) and per penalty, not as one 10-point area. Its bootstrap resamples stream blocks of 50 materials (the unit of a miss), not base structures. The penalty is converted with the middle price (1e-4 dollars per execution); the other prices are a sensitivity table.
+- Q is a table of read counts with a per-fraction label "lower" or "higher" against one classical read per region for a single-score ML router. It is labelled "query model only", carries no WIN verdict, and the same amplitude-amplified search applies to an ML threshold.
+- Business figures carry no miss term; misses are in the R table.
+- Appendix C statistics that are not produced: energy-weighted recall, precision, FNR and AUROC (the label is not the objective, postmortem 3.3); decision flip rate; feedback settling time; decision time and throughput (v2 measurements are quoted, not re-measured); retraining frequency. They are listed as not measured in the report.
+- S11 and S12 with static champions and a static ML* reproduce the S1 points; they are kept as pre-registered and counted (this only enlarges the Holm family).

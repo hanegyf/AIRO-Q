@@ -6,15 +6,14 @@ Updated 2026-11-15. v2 is closed (negative result, docs/FINAL_REPORT.md, DECISIO
 - Wave 0: planning files approved by the user 2026-11-15 (sweep for business parameters); D16, D17.
 - Wave 1: src/airoq/bits/ anderson.py (T), mp2.py (M), uhfmult.py (G), vqe1.py (V), signals.py: Qwen. conformal.py (K): Qwen, alpha fix by Sonnet after two Qwen failures. experiments/augment.py: Sonnet after two Qwen failures. hva_np.py: copy of reference code. Review: APPROVE (D18).
 
-## Status (2026-11-16 night): FROZEN (commit 5c37d38, DECISIONS.md "FREEZE v3"); held-out builds running
-- Development run 3: results/v3/dev, results/v3/dev_report.md. No win in any area (D24). Fourth review APPROVE (D24).
-- Champions: results/v3/champions.json. Nothing under src, configs, scripts or tests may change any more.
-- Held-out: HO-core (seed 20261201) and HO-L (seed 20261202) build, augmentation and audit (results/v3/audit_heldout.json) run in one background job.
+## Status (2026-11-17): held-out evaluation DONE, final review running
+- Held-out run (commit 2b43623, code identical to freeze 5c37d38): results/v3/heldout, results/v3/final_report.*, results/v3/scorecard.*, results/v3/pareto.svg. Audit PASS (results/v3/audit_heldout.json).
+- Outcome: documented negative result. No WIN in any area; Holm family empty. SP champions LOSS everywhere non-void; hybrids LOSS or TIE (TIE in S5, S6, S15); S9 VOID; S10 DROPPED.
+- docs/FINAL_REPORT_V3.md and docs/BUSINESS_SCORECARD_V3.md written (commit 6f6ecb0).
 
 ## Next
-1. Read the audit: shared structures > 0 stops everything. Near-duplicates only: also evaluate the files in data/processed/dedup into results/v3/heldout_dedup.
-2. One run: `run_v3 --dev data/processed/dataset_default_aug.csv.gz --test data/processed/dataset_v3_ho_core_aug.csv.gz --test-large data/processed/dataset_v3_ho_L_aug.csv.gz --out results/v3/heldout --only F11 H11 H4 F3a F6k2 H15 F4 F13 H13 --jobs 20`, then `report_v3 --dir results/v3/heldout --mode final --champions results/v3/champions.json`, then `scorecard_v3`.
-3. docs/FINAL_REPORT_V3.md, docs/BUSINESS_SCORECARD_V3.md, final review (second APPROVE in a row), scripts/report.py.
+1. Final opus-reviewer review of the held-out procedure and both documents. The stop rule needs APPROVE twice in a row; D24 was APPROVE. Fix documents only; nothing under src, configs, scripts or tests changes.
+2. D25 entry, scripts/report.py, final status.
 
 ## Risks
 - T coverage may be near zero; V's charge is close to a full solve; S10 may reduce to S1 (5% drop rule); S9 depends on the VQE job time.

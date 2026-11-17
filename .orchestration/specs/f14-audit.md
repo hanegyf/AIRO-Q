@@ -28,3 +28,4 @@ if __name__ == "__main__":
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v3_audit.py -q</tests>
 <constraints>Do not edit tests or any other file. Create NO other file anywhere (no scratch or test scripts); the only command you may run is the acceptance command. Add no comments. Keep the existing style, one blank line between functions, file ends with a newline.</constraints>
 <stop_conditions>If blocked or the spec is ambiguous, stop and explain; do not improvise an interface.</stop_conditions>
+<retry_note>Attempt 1 failed because the file was written outside the working directory, so the test could not import it. Write the file with the relative path src/airoq/experiments/audit_v3.py inside the current directory (check with `ls src/airoq/experiments`). Create no other file.</retry_note>

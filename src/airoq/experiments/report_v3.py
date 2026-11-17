@@ -12,6 +12,7 @@ from airoq.experiments.run_v3 import load_result
 
 COMBINE = {"S3": "mean", "S4": "mean"}
 LOW = ("frac0.01", "frac0.03", "frac0.1")
+SUITE = ("CU1", "CU2", "CU3", "CA1", "CA2", "CA3", "CA3A", "CA5H", "CA5R", "CA5H+", "CA5R+", "CAS", "CA-CONF", "CA6+", "CA-MAT", "Oracle")
 
 def load_dir(path):
     data = {}
@@ -46,7 +47,22 @@ def plain(x):
         return x.item()
     return x
 
-def final_report(data, champs, cands, n_boot, boot_seed, n_jobs=1):
+def missing_suite(data):
+    out = []
+    for area in sorted(data):
+        if area == "S2-low":
+            continue
+        required = SUITE + (("CA-ACQ",) if area == "X" else ("CA4", "CA5H+-F", "CA6+-F", "CA-MAT-F"))
+        for cell in sorted(data[area]):
+            for r in data[area][cell]:
+                out.extend((area, cell, int(r["seed"]), n) for n in required if n not in r["routers"])
+    return out
+
+def final_report(data, champs, cands, n_boot, boot_seed, n_jobs=1, require_suite=False):
+    if require_suite:
+        miss = missing_suite(data)
+        if miss:
+            raise RuntimeError(f"result set is missing a suite member: area {miss[0][0]}, cell {miss[0][1]}, seed {miss[0][2]}, router {miss[0][3]}")
     metas = {(r["commit"], r["data_sha"]) for cells in data.values() for rs in cells.values() for r in rs}
     if len(metas) != 1:
         raise RuntimeError(f"result files come from {len(metas)} different commits or datasets")
@@ -96,7 +112,7 @@ def main():
     if args.mode == "select":
         json.dump(select(data, cands), open(args.champions, "w"), indent=1)
         return
-    rep = final_report(data, json.load(open(args.champions)), cands, cfg["experiments"]["n_boot"], cfg["v3"]["boot_seed"], args.jobs)
+    rep = final_report(data, json.load(open(args.champions)), cands, cfg["experiments"]["n_boot"], cfg["v3"]["boot_seed"], args.jobs, require_suite=True)
     md = to_markdown(rep)
     if args.out_json:
         json.dump(rep, open(args.out_json, "w"), indent=1)

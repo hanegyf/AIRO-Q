@@ -1,0 +1,20 @@
+[
+ {
+  "name": "train_vs_val",
+  "n_test": 3211,
+  "duplicates": 0,
+  "duplicate_share": 0.0,
+  "nearest_min": 0.7606355595833604,
+  "shared_structures": 0,
+  "passed": true
+ },
+ {
+  "name": "dataset_v3_devL_aug.csv.gz",
+  "n_test": 3048,
+  "duplicates": 0,
+  "duplicate_share": 0.0,
+  "nearest_min": 1.2216891764262048,
+  "shared_structures": 0,
+  "passed": true
+ }
+]

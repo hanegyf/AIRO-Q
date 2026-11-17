@@ -1,0 +1,66 @@
+{
+ "S11": {
+  "sp": "F11",
+  "hybrid": "H4"
+ },
+ "S12": {
+  "sp": "F11",
+  "hybrid": "H4"
+ },
+ "S13": {
+  "sp": "F11",
+  "hybrid": "H11"
+ },
+ "S14": {
+  "sp": "F11",
+  "hybrid": "H11"
+ },
+ "S15": {
+  "sp": "F11",
+  "hybrid": "H11"
+ },
+ "S1": {
+  "sp": "F11",
+  "hybrid": "H11"
+ },
+ "S2": {
+  "sp": "F3a",
+  "hybrid": "H4"
+ },
+ "S3": {
+  "sp": "F11-F",
+  "hybrid": "H4-F"
+ },
+ "S4": {
+  "sp": "F3a",
+  "hybrid": "H4"
+ },
+ "S5": {
+  "sp": "F6k2",
+  "hybrid": "H15"
+ },
+ "S6": {
+  "sp": "F4",
+  "hybrid": "H4"
+ },
+ "S7": {
+  "sp": "F11",
+  "hybrid": "H11"
+ },
+ "S8": {
+  "sp": "F3a",
+  "hybrid": "H11"
+ },
+ "S9": {
+  "sp": "F3a",
+  "hybrid": "H11"
+ },
+ "X": {
+  "sp": "F13",
+  "hybrid": "H13"
+ },
+ "S2-low": {
+  "sp": "F3a",
+  "hybrid": "H4"
+ }
+}

@@ -192,6 +192,26 @@ The reviewer confirmed the five D22 findings fixed, no held-out leakage, and tha
 - The R verdict uses the void points of its source area (g6); the R comparator pool includes the cost-unaware routers (g6).
 - The v2 stack CA6 (r, CA2 score, spin contamination) and its feedback version were missing from the v3 suite. Added (g1), counted with four parameters (g2), and required by the suite check together with every feedback version (g3).
 - The final report refuses a result set in which an area of the champion list has no files, an area has no champions, or a cell has other than 5 seeds (g3).
-- The clean-tree check also covers untracked files under src, configs and scripts (g4). The audit exits with status 1 on a failure and always writes the de-duplicated file (g5).
+- The clean-tree check also covers untracked files under src, configs and scripts (g4). The audit exits with status 1 on a failure and writes the de-duplicated file whenever near-duplicate regions exist (g5).
 - Recorded, not changed: the recommendation rule gives the ML router on a tie; the 0.5% equivalence margin of the approved text is not used separately (a tie is any result that is neither a win nor a loss).
 Authorship of the third fix set: Qwen g3, g4, g5; Sonnet g1, g2, g6 (each after two Qwen failures). Development run 3 follows because the router set changed.
+
+## D24 Development run 3 and the fourth review (2026-11-16): APPROVE
+- Development run 3 (code commit ecd5ecd, suite with CA6): results/v3/dev (250 files), results/v3/dev_report.md, results/v3/champions_dev.json. No WIN in any area. SP champions: LOSS by 0.4% to 3.0% (7.8% in S8). Hybrid champions: LOSS by 0.16% to 0.50% in S1, S2, S2-low, S11, S12, S13, X and by 7.1% in S8; TIE in S4, S5, S7, S14. S3, S6, S15 are void on development data (fewer than 30 test base structures), S9 is void (targets below the reachable error).
+- Fourth review (opus-reviewer): APPROVE, no blocking finding; all eight D23 findings confirmed fixed. Notes taken into the freeze entry: the de-duplication procedure; a test joins the Holm family only if its area statistic is also negative (conditions (a) and (c) of the win rule and statistic < 0); the D23 wording on the de-duplicated file is corrected above. Not fixed (recorded): scorecard main has no test; seed values are not asserted by a test.
+
+## FREEZE v3 (2026-11-16)
+Recorded before any v3 held-out row exists (data/processed holds no file of seed 20261201 or 20261202).
+- Code: the tree of this commit; source code identical to commit ecd5ecd (development run 3). Nothing under src, configs, scripts or tests changes after this entry.
+- Champions: results/v3/champions.json (copy of champions_dev.json). S1 F11/H11; S2 and S2-low F3a/H4; S3 F11-F/H4-F; S4 F3a/H4; S5 F6k2/H15; S6 F4/H4; S7 F11/H11; S8 F3a/H11; S9 F3a/H11; S11 and S12 F11/H4; S13, S14, S15 F11/H11; X F13/H13. R uses the champions of its source areas S1, S3, S6; Q uses those of S7.
+- Suite: every ML member in configs/v3_candidates.yaml and evalx3/routers.py (CU1 to CU3, CA1, CA2, CA3, CA3A, CA4, CA5H, CA5R, CA6, CA5H+, CA5R+, CAS, CA-CONF, CA6+, CA-MAT, CA-ACQ, feedback versions). Dropped before the freeze: S10, F10, F12, CA-PSF, CA-NB, F2, F2b, the V clause (D20).
+- Grids, targets, tolerances: configs/v3.yaml and spec/ACCEPTANCE_V3.md sections 2, 5, 6. ML seeds 20261007 to 20261011, bootstrap seed 778, 10,000 replicates.
+- Held-out data: HO-core seed 20261201 (configs/v3_ho_core.yaml, 1,000 base structures), HO-L seed 20261202 (configs/v3_ho_L.yaml, 300 base structures). Each is evaluated once, into results/v3/heldout.
+- Leakage audit: shared structures > 0 stops the run. Near-duplicate regions with no shared structure: the audit writes de-duplicated files, the evaluation is repeated on them in a separate output directory, and if a verdict differs the de-duplicated verdict is reported (ACCEPTANCE_V3 section 8).
+- Development expectation: no WIN in any area. LOSS for every SP champion; LOSS or TIE for every hybrid champion (D24 table). S3, S6, S15 have no development estimate. Expected overall outcome: a documented negative result.
+- File hashes (sha256, first 16 hex):
+  22e1a54cb3e80aed  results/v3/champions.json
+  be487f2b3470c2da  configs/v3.yaml
+  4c3f4940b0e3d4d3  configs/v3_candidates.yaml
+  73a51dc1e763d3eb  configs/v3_ho_core.yaml
+  96a04f00632ca8be  configs/v3_ho_L.yaml

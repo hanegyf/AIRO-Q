@@ -32,7 +32,7 @@ def main():
     parser.add_argument("--dev", required=True)
     parser.add_argument("--tests", nargs="+", required=True)
     parser.add_argument("--out-json", required=True)
-    parser.add_argument("--dedup-dir", required=False)
+    parser.add_argument("--dedup-dir", required=True)
 
     args = parser.parse_args()
 
@@ -40,9 +40,10 @@ def main():
     tests = {Path(p).name: load_dataset(p) for p in args.tests}
     rows = run_audit(dev, tests, direct_features())
 
+    Path(args.dedup_dir).mkdir(parents=True, exist_ok=True)
     for row in rows:
         name = row["name"]
-        if row["duplicates"] > 0 and args.dedup_dir is not None:
+        if row["duplicates"] > 0:
             save_dataset(tests[name][~row["mask"]], Path(args.dedup_dir) / name)
 
     json.dump(summary(rows), open(args.out_json, "w"), indent=1)
@@ -50,6 +51,9 @@ def main():
         print(
             f"{row['name']}, {row['n_test']}, {row['duplicates']}, {row['shared_structures']}, {row['passed']}"
         )
+
+    if not all(row["passed"] for row in rows):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

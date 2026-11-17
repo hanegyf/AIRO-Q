@@ -1,6 +1,6 @@
 # AIRO-Q v3 final report
 
-**Result: documented negative result.** No span-program router, and no hybrid that uses one, beats the strongest equally informed cost-aware ML router in any area. No area meets the pre-registered win rule, so the Holm family is empty and no attribution line is needed. Hybrids come within 0.02% to 0.6% of ML\* in most areas; pure span-program routers lose by 0.4% to 3.1%, and by 9.5% when UHF features are corrupted (S8).
+**Result: documented negative result.** No span-program router, and no hybrid that uses one, beats the strongest equally informed cost-aware ML router in any area. No area meets the pre-registered win rule. Two rows of area R enter the Holm family, and both are TIE after correction (Holm p 0.553 and 0.784), so no attribution line is needed. The one exception is the query model (area Q): the champion needs fewer quantum reads than the classical ML\* at 1% and 2% routed, but the same quantum search gives the ML score the same advantage. Hybrids come within 0.02% to 0.6% of ML\* in most areas; pure span-program routers lose by 0.45% to 3.1%, and by 9.5% when UHF features are corrupted (S8).
 
 - Pre-registration: spec/GOAL_V3.md and spec/ACCEPTANCE_V3.md (approved 2026-11-15). Freeze: DECISIONS.md "FREEZE v3", commit 5c37d38, recorded before any held-out row existed.
 - Held-out run: code commit 2b43623 (source identical to the freeze; the only later commits add result files), data sha256 37e2d6b66fd2fed5…, 10,000 bootstrap replicates, bootstrap seed 778, ML seeds 20261007 to 20261011. HO-core seed 20261201 (1,000 base structures, 32,155 regions) and HO-L seed 20261202 (300 base structures, 6,197 regions), each evaluated once into results/v3/heldout.
@@ -50,10 +50,10 @@ Metric: cost fraction at matched error (S7: also error at a fixed routed fractio
 | S16 leakage audit | | | | | PASS | | section 5 |
 | S10 coupled regions | | | | | DROPPED | | D20: dropped before the freeze |
 
-- Holm: no area meets conditions (a) d < 0 at a strict majority of non-void points and (c) no significant point loss, together with a negative area statistic. The family is therefore empty, and no Holm-adjusted p-value is reported. The unadjusted p-values are in results/v3/final_report.json.
+- Holm: no main area meets conditions (a) d < 0 at a strict majority of non-void points and (c) no significant point loss, together with a negative area statistic. The Holm family over all areas and R rows therefore has two members, both from area R at penalty 1e5: S3 hybrid (statistic -0.23%, unadjusted p 0.277, Holm p 0.553) and S6 hybrid (-0.20%, p 0.784, Holm p 0.784). Neither passes 0.05, so both are TIE (section 3). Unadjusted p-values for every row are in results/v3/final_report.json and results/v3/scorecard.json.
 - In every row ML\* is a direct regressor that has the new signals (CA5H+, CA5R+, CA6+), or, in S8 and X, the structure-only model CAS.
-- Development expectation (FREEZE v3, D24): no WIN; LOSS for every SP champion; LOSS or TIE for every hybrid. Held-out agrees with this in every area that was non-void on development data. S4 hybrid, S7 hybrid and S14 hybrid were TIE on development and are LOSS on held-out; S6 SP and S15 SP went from void to LOSS, and S6 hybrid and S15 hybrid from void to TIE.
-- Cost-unaware routers: CU\* is more expensive than ML\* at all but four points (the three budget-mode points of S7 and the first S15 point). In S8 both champions are also more expensive than CU1 at every point. Per-point numbers for every router and the oracle are in results/v3/final_report.md.
+- Development expectation (FREEZE v3, D24): no WIN; LOSS for every SP champion; LOSS or TIE for every hybrid. Held-out agrees with this in every area that was non-void on development data. S4 hybrid, S7 hybrid and S14 hybrid were TIE on development and are LOSS on held-out; S3, S6 and S15 had no development estimate. On held-out, S3 is LOSS for both champions; S6 and S15 are LOSS for the SP champion and TIE for the hybrid.
+- Cost-unaware routers: CU\* is more expensive than ML\* at all but four points (the three budget-mode points of S7 and the first S15 point). In S8 both champions are also more expensive than CU1 when UHF features are missing (2 of 8 points), and cheaper than CU1 in the three noise conditions. Per-point numbers for every router and the oracle are in results/v3/final_report.md.
 
 ### Per-point numbers for S1 (cost fraction at error 0.005, 0.010, 0.020, 0.030 eV per atom)
 
@@ -90,7 +90,11 @@ Risk-weighted cost = cost fraction + penalty × miss rate; a miss is a block of 
 | S6 | SP | LOSS +1.1% | LOSS +1.1% | TIE +0.9% | LOSS +6.0% |
 | S6 | hybrid | TIE +1.2% | TIE +1.1% | LOSS +0.3% | TIE -0.2% |
 
-The three rows with a negative statistic (S3 and S6 hybrid at penalty 1e5, -0.2%) have intervals that include zero and win 2 of 3 points; none meets condition (b). Intervals are in results/v3/scorecard.md table 2.
+The two rows with a negative statistic (S3 and S6 hybrid at penalty 1e5, -0.23% and -0.20%) win 2 of 3 points and have no significant point loss, so they enter the Holm family. Their intervals include zero, and their Holm p-values are 0.553 and 0.784, so both are TIE. Intervals are in results/v3/scorecard.md table 2.
+
+Interpretation. R is not a matched-error comparison. At a low penalty, a router that often misses its target spends less and looks cheap. The R comparator at penalties 0 to 1e4 is mostly CA1 or CA1-F, which misses in 44% to 59% of 50-material blocks, while the champions miss in 10% to 29% (mean over targets, derived from the penalty 0 and 1e3 rows). That is why the SP gap in S3 is 24.5% at penalty 0 but 2.1% at matched error. The penalty unit of the sweep converts to only 0.21 cost-fraction units per miss at 1e5 dollars, so even the highest penalty does not make misses expensive enough to reverse a ranking.
+
+Best ML member per R row: S1 CA1-F (penalties 0 to 1e4), CA-MAT (1e5); S3 CA1 (0 to 1e4), CA5H+-F (1e5); S6 CA1 (0, 1e3), CA5H+ (1e4), CA-MAT (1e5).
 
 ## 4. Area Q (query model only)
 
@@ -106,7 +110,7 @@ The quantum champion needs fewer reads than the classical ML\* at 1% and 2%, and
 
 ## 5. S16 leakage audit (results/v3/audit_heldout.json)
 
-PASS. Neither held-out set shares a base_id or structure hash with the development data. No test region lies within 1e-6 of a training region in standardised feature space; the smallest distances are 0.51 (HO-core), 0.75 (HO-L) and 0.76 (train against validation). No regions had to be removed, so no verdict changes, and the de-duplicated rerun of the freeze procedure was not needed.
+PASS. Scope: each held-out set is compared with the development train and validation rows (and train with validation); the held-out sets are not compared with each other or with development test rows, because neither is used for fitting. Neither held-out set shares a base_id or structure hash with the development data. No test region lies within 1e-6 of a training region in standardised feature space; the smallest distances are 0.51 (HO-core), 0.75 (HO-L) and 0.76 (train against validation). No regions had to be removed, so no verdict changes, and the de-duplicated rerun of the freeze procedure was not needed.
 
 ## 6. Deviations, omissions and caveats
 

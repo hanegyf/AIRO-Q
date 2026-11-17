@@ -24,7 +24,7 @@ Recommendation rule (D23): the champion is recommended only if it WINs; on a TIE
 | S14 hardware limits | CA5H+ | significantly cheaper (hybrid by only 0.05%) |
 | S15 single system | CA5R+ | tie with hybrid H11; the ML router needs no extra bits |
 | X priced bits | CAS | reading the extra bits costs more than they save |
-| R risk, every penalty | ML router of the source area | no WIN at any penalty |
+| R risk | CA1 or CA1-F at penalties 0 to 1e4; CA-MAT, CA5H+ or CA5H+-F at 1e5 (per source area, docs/FINAL_REPORT_V3.md section 3) | no WIN at any penalty; the cheap low-penalty choice accepts frequent target misses |
 | Q query model | none | quantum search speeds up the ML score equally |
 
 ## 2. Projected spend per million regions at 1e-4 dollars per execution
@@ -53,7 +53,7 @@ Where two ML\* values are given, the first is matched to the SP champion and the
 
 ## 3. Risk (area R)
 
-Risk-weighted cost = cost fraction + penalty × miss rate, at penalties of 0, 1e3, 1e4 and 1e5 dollars per miss. No champion wins at any penalty. Hybrids tie at the highest penalty in S1, S3 and S6, and pure SP champions lose by up to 24% in the cold-start case S3. A higher penalty narrows the gap in S1 and S3 but widens it for the SP champion in S6, and no row reverses it (docs/FINAL_REPORT_V3.md section 3).
+Risk-weighted cost = cost fraction + penalty × miss rate, at penalties of 0, 1e3, 1e4 and 1e5 dollars per miss. No champion wins at any penalty. Two hybrid rows at penalty 1e5 (S3, S6) are 0.2% cheaper than ML\*, but not significantly (Holm p 0.553 and 0.784, TIE); S1 hybrid also ties there. At low penalties the best member is the simple CA1, which misses its target in about half of all blocks, so risk-weighted cost at those penalties mostly rewards accepting misses; it is not a matched-error comparison. A business with a real penalty per miss should set it on the scale where misses cost as much as routing; the highest penalty of this sweep converts to 0.21 cost-fraction units per miss, which is still small next to the cost differences between routers.
 
 ## 4. Pareto chart
 

@@ -13,8 +13,9 @@ from airoq.spv4.amplitude import amplitude_scores    # amplitude_scores(P, X) ->
 import numpy as np
 
 def ecdf_apply(ref, x) -> np.ndarray:
-    # ref = np.asarray(ref, float); ref = np.sort(ref[np.isfinite(ref)]) ... but keep -inf and +inf handling as follows:
-    # r = np.sort(np.asarray(ref, float)); x = np.asarray(x, float)
+    # ref = np.asarray(ref, float); r = np.sort(ref[np.isfinite(ref)])      (non-finite reference values are excluded)
+    # x = np.asarray(x, float)
+    # if r.size == 0: return np.where(x == np.inf, 1.0, 0.0)
     # out = np.searchsorted(r, np.nan_to_num(x, nan=-np.inf), side="right") / len(r)
     # return np.where(x == np.inf, 1.0, np.where(np.isnan(x) | (x == -np.inf), 0.0, out))
 
@@ -26,8 +27,11 @@ def o1_scores(cand, sig_ref, sig) -> np.ndarray:
     # P = build(cand["tree"], cand["names"]).to_span_program(len(cand["names"]))
     # return amplitude_scores(P, soft_matrix(cand, sig_ref, sig))
 ```
-Use the ecdf_apply body exactly as given (the first comment line is superseded by the following three lines).
+Use the ecdf_apply body exactly as given.
 </interface>
+<attempt_1_failure>
+Attempt 1 failed in test_ecdf_apply: `ecdf_apply(np.array([1.0, -np.inf, np.inf]), np.array([1.0]))` must be [1.0]; the reference set must drop non-finite values before sorting (the spec of attempt 1 was wrong here; the body above is the corrected one).
+</attempt_1_failure>
 <tests>tests/test_v4_soft.py (exists, do not edit). Acceptance command:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v4_soft.py -q</tests>
 <constraints>numpy only plus the imports named above. Do not edit tests or any other file. Work only inside the current directory with relative paths. Create NO other file anywhere, not even a temporary script; to check your work run only the acceptance command. Do not copy the spec comments into the code. Style: no section-header comments, no dashed comment lines, spaces around operators and after commas, one blank line after a function ends, no blank line after `def`. Under 40 lines.</constraints>

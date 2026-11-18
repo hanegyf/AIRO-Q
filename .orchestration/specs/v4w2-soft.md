@@ -31,5 +31,5 @@ Use the ecdf_apply body exactly as given (the first comment line is superseded b
 <tests>tests/test_v4_soft.py (exists, do not edit). Acceptance command:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v4_soft.py -q</tests>
 <constraints>numpy only plus the imports named above. Do not edit tests or any other file. Work only inside the current directory with relative paths. Create NO other file anywhere, not even a temporary script; to check your work run only the acceptance command. Do not copy the spec comments into the code. Style: no section-header comments, no dashed comment lines, spaces around operators and after commas, one blank line after a function ends, no blank line after `def`. Under 40 lines.</constraints>
-<warning>Creating or leaving any file other than src/airoq/v4/soft.py (for example a test_*.py copy or a scratch script) fails the task automatically, even when the tests pass.</warning>
+<warning>Use the Write and Edit tools ONLY on src/airoq/v4/soft.py; never write test_import.py, test_*.py or any helper. Creating or leaving any file other than src/airoq/v4/soft.py (for example a test_*.py copy or a scratch script) fails the task automatically, even when the tests pass.</warning>
 <stop_conditions>If blocked or the spec is ambiguous, stop and explain; do not improvise an interface.</stop_conditions>

@@ -33,6 +33,14 @@ def sdp_lower_bound(h, U, N_el, solver="CLARABEL") -> dict:
     # return {"e_lb": float(prob.value), "status": prob.status, "time": time.perf_counter() - t0}
 ```
 </interface>
+<attempt_1_failure>
+Attempt 1 failed with "NameError: name 'pair_list' is not defined" (sdp_rdm.py line 9): the import was missing. The file must start with exactly these imports:
+import time
+from functools import lru_cache
+import cvxpy as cp
+import numpy as np
+from airoq.bits4.sdp_maps import g_map, pair_list, q_map, trace_map
+</attempt_1_failure>
 <tests>tests/test_v4_sdp_rdm.py (exists, do not edit). Acceptance command:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v4_sdp_rdm.py -q</tests>
 <constraints>No new dependencies (numpy, scipy, pandas, joblib, cvxpy and the project modules named above are installed). Do not edit tests or any other file. Work only inside the current directory with relative paths. Create NO other file anywhere, not even a temporary script; to check your work run only the acceptance command. Do not copy the spec comments into the code. Style: no section-header comments, no dashed comment lines, spaces around operators and after commas, one blank line after a function ends, no blank line after `def`. Under 80 lines.</constraints>

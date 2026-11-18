@@ -21,4 +21,5 @@ def feedback_evidence(mat_ids, resid, rank, k=3) -> np.ndarray:
 <tests>tests/test_v4_feedback_ev.py (exists, do not edit). Acceptance command:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v4_feedback_ev.py -q</tests>
 <constraints>numpy and scipy only (plus the imports named above). Do not edit tests or any other file. Work only inside the current directory with relative paths. Create NO other file anywhere, not even a temporary script; to check your work run only the acceptance command. Do not copy the spec comments into the code. Style: no section-header comments, no dashed comment lines, spaces around operators and after commas, one blank line after a function ends, no blank line after `def`. Under 80 lines.</constraints>
+<warning>Creating or leaving any file other than src/airoq/bits4/feedback_ev.py (attempt 1 left test_my_impl.py and failed for that reason alone) fails the task automatically, even when the tests pass.</warning>
 <stop_conditions>If blocked or the spec is ambiguous, stop and explain; do not improvise an interface.</stop_conditions>

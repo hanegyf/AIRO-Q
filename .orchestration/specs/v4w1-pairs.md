@@ -52,7 +52,13 @@ def fragment_pairs(cfg, base_idx, system, proto, max_sites=10):
     #         yield mat_id, fi, fj, members_model(members, syms, bonds, cfg["model"])
 ```
 </interface>
+<attempt_1_failure>
+Attempt 1 failed: "ValueError: not enough values to unpack (expected 4, got 3)" in fragment_pairs, because material_fragments yielded 3 values. material_fragments must end each variant iteration with exactly
+    yield f"b{base_idx:04d}v{v}", frags, bonds, syms
+(four values: the mat_id string, the list of fragments, the bond list returned by bond_graph, the list of chemical symbols), right after the partition call, with no inner loop over fragments.
+</attempt_1_failure>
 <tests>tests/test_v4_pairs.py (exists, do not edit). Acceptance command:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v4_pairs.py -q</tests>
 <constraints>numpy and scipy only (plus the imports named above). Do not edit tests or any other file. Work only inside the current directory with relative paths. Create NO other file anywhere, not even a temporary script; to check your work run only the acceptance command. Do not copy the spec comments into the code. Style: no section-header comments, no dashed comment lines, spaces around operators and after commas, one blank line after a function ends, no blank line after `def`. Under 80 lines.</constraints>
+<warning>Creating or leaving any file other than src/airoq/t5/pairs.py fails the task automatically, even when the tests pass.</warning>
 <stop_conditions>If blocked or the spec is ambiguous, stop and explain; do not improvise an interface.</stop_conditions>

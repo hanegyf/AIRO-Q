@@ -1,0 +1,45 @@
+# AIRO-Q v4 span-program candidates (v3 format: tree over named bits, every bit is signal >= threshold).
+# T3 needs exhaustively checkable programs: bits only on primitive or fixed-ratio physics signals (m, i, g, c, tn; no ML score), at most 6 bits.
+# Signals: m = MP2 / cost, i = spin contamination * n / cost, g = UHF spread / cost, c = correlation index * n / cost, tn = Anderson bound / cost.
+candidates:
+  V1:
+    class: sp
+    names: [M]
+    tree: M
+    bits:
+      M: {signal: m, kind: primary}
+    order: []
+    note: verifiable, ranking by M per cost
+  V2:
+    class: sp
+    names: [M, B, I]
+    tree: [or, M, [and, B, I]]
+    bits:
+      M: {signal: m, kind: primary}
+      B: {signal: m, kind: ratio, ratios: [1.0, 0.9, 0.8, 0.65, 0.5]}
+      I: {signal: i, kind: side, q: [0.5, 0.58, 0.66, 0.74, 0.82, 0.9], 'off': .inf}
+    order: []
+    note: verifiable, F3a form on M
+  V3:
+    class: sp
+    names: [M, B, I, G]
+    tree: [or, M, [and, B, [or, I, G]]]
+    bits:
+      M: {signal: m, kind: primary}
+      B: {signal: m, kind: ratio, ratios: [1.0, 0.9, 0.8, 0.65, 0.5]}
+      I: {signal: i, kind: side, q: [0.5, 0.58, 0.66, 0.74, 0.82, 0.9], 'off': .inf}
+      G: {signal: g, kind: side, q: [0.5, 0.7, 0.9], 'off': .inf}
+    order: []
+    note: verifiable
+  V4:
+    class: sp
+    names: [M, B, I, G, C]
+    tree: [or, M, [and, B, [or, I, G, C]]]
+    bits:
+      M: {signal: m, kind: primary}
+      B: {signal: m, kind: ratio, ratios: [1.0, 0.9, 0.8, 0.65, 0.5]}
+      I: {signal: i, kind: side, q: [0.5, 0.58, 0.66, 0.74, 0.82, 0.9], 'off': .inf}
+      G: {signal: g, kind: side, q: [0.5, 0.7, 0.9], 'off': .inf}
+      C: {signal: c, kind: side, q: [0.5, 0.7, 0.9], 'off': .inf}
+    order: []
+    note: verifiable

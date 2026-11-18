@@ -43,6 +43,23 @@ def main():
 ```
 End the file with `if __name__ == "__main__": main()`. Use load_config from airo_qs.config.
 </interface>
+<attempt_1_failure>
+Attempt 1 failed at import: "ModuleNotFoundError: No module named 'airoq.matched'". The module is airoq.evalx.matched. The file must start with exactly these imports:
+import argparse
+import json
+import numpy as np
+import pandas as pd
+import yaml
+from scipy.optimize import nnls
+from airo_qs.config import load_config
+from airoq.evalx.matched import cost_at_targets, curve, decisions_from_thresholds, tune_score_router
+from airoq.evalx3.prep import prepare3
+from airoq.evalx3.routers import run_routers
+from airoq.evalx3.run_cell import make_order
+from airoq.spv3.formula import truth_table
+from airoq.v4.ml4 import add_v4, fit_predict_plus4
+from airoq.v4.soft import o1_scores
+</attempt_1_failure>
 <tests>tests/test_v4_t1_dev.py (exists, do not edit; it imports tests/v4_small.py). Acceptance command:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v4_t1_dev.py -q</tests>
 <constraints>numpy, pandas, yaml, json, argparse plus the imports named above. Do not edit tests or any other file. Work only inside the current directory with relative paths. Create NO other file anywhere, not even a temporary script; to check your work run only the acceptance command. Do not copy the spec comments into the code. Style: no section-header comments, no dashed comment lines, spaces around operators and after commas, one blank line after a function ends, no blank line after `def`. Under 70 lines.</constraints>

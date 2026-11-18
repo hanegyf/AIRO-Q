@@ -35,6 +35,12 @@ def predict_kappa(model, Xp) -> np.ndarray:
     # return np.clip(model.predict(Xp), 0.0, None)
 ```
 </interface>
+<attempt_1_failure>
+The previous attempt failed with "NameError: name 'HistGradientBoostingRegressor' is not defined" (nb4.py line 16). The file must start with exactly these imports:
+import numpy as np
+from sklearn.ensemble import HistGradientBoostingRegressor
+from airoq.suite.direct import direct_features
+</attempt_1_failure>
 <tests>tests/test_v4_nb4.py (exists, do not edit). Acceptance command:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v4_nb4.py -q</tests>
 <constraints>numpy plus the imports named above. Do not edit tests or any other file. Work only inside the current directory with relative paths. Create NO other file anywhere, not even a temporary script; to check your work run only the acceptance command. Do not copy the spec comments into the code. Style: no section-header comments, no dashed comment lines, spaces around operators and after commas, one blank line after a function ends, no blank line after `def`. Under 45 lines.</constraints>

@@ -5,8 +5,10 @@ Updated 2026-11-18. v1 to v3 are closed negative results (docs/FINAL_REPORT_V3.m
 ## Done
 - v4 wave 0 (planning only): spec/V4_CANDIDATES.md, spec/GOAL_V4.md, spec/ACCEPTANCE_V4.md, spec/FEASIBILITY_V4.md, D26. Author: none (orchestrator).
 
-## Status
-- Waiting for the user's approval of spec/ACCEPTANCE_V4.md and of jobs J1 to J3 (FEASIBILITY_V4 section 2). No worker or job is running. No v4 data exists.
+## Status (W1 and early W2 running unattended, D27, D28)
+- Approved 2026-11-18 (D27). Dev-C4 built, pairs solved, O4 gate PASS (D29).
+- Merged: bits4 laplacian, spectral (Qwen), krylov, feedback_ev, sdp_maps (Sonnet), v4 delta_i, cost4 (Qwen), t5 pairs, pair_build (Qwen), experiments gates4a (Qwen), spv4 amplitude, learned (Qwen), v4 ml4 (Sonnet), v4 mltree (Qwen).
+- In flight: bits4 sdp_rdm (attempt 2), gates4b (attempt 2), v4 soft (attempt 2), v4 mlk, t5 objective, spv4 region_graph. Then: augment4 -> J1 (Dev-core v4 signals + SDP sample) -> ΔI and certificate gates; t1_dev -> O1/O2 gates.
 - A systemd inhibitor lock (lid switch, power key, sleep, idle; block mode) is held by a background process of this session. No system file was changed.
 
 ## Next (W1, after approval)

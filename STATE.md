@@ -1,22 +1,21 @@
 # State
 
-Updated 2026-11-15. v2 is closed (negative result, docs/FINAL_REPORT.md, DECISIONS.md D1 to D15). v3 wave 0 (planning) is written and waits for the user's approval. No worker or job is running. For v3 read spec/GOAL_V3.md for spec/GOAL.md and spec/ACCEPTANCE_V3.md for spec/ACCEPTANCE.md.
+Updated 2026-11-18. v1 to v3 are closed negative results (docs/FINAL_REPORT_V3.md, D25). v4 runs under the launch prompt: read spec/GOAL_V4.md for spec/GOAL.md and spec/ACCEPTANCE_V4.md for spec/ACCEPTANCE.md.
 
 ## Done
-- Wave 0: planning files approved by the user 2026-11-15 (sweep for business parameters); D16, D17.
-- Wave 1: src/airoq/bits/ anderson.py (T), mp2.py (M), uhfmult.py (G), vqe1.py (V), signals.py: Qwen. conformal.py (K): Qwen, alpha fix by Sonnet after two Qwen failures. experiments/augment.py: Sonnet after two Qwen failures. hva_np.py: copy of reference code. Review: APPROVE (D18).
+- v4 wave 0 (planning only): spec/V4_CANDIDATES.md, spec/GOAL_V4.md, spec/ACCEPTANCE_V4.md, spec/FEASIBILITY_V4.md, D26. Author: none (orchestrator).
 
-## Status (2026-11-17): v3 CLOSED, documented negative result (D25)
-- Held-out run at 2b43623 (code identical to freeze 5c37d38). No WIN in any area; final review APPROVE after document fixes (30f2634, 6d63106).
-- Deliverables: docs/FINAL_REPORT_V3.md, docs/BUSINESS_SCORECARD_V3.md, results/v3/.
+## Status
+- Waiting for the user's approval of spec/ACCEPTANCE_V4.md and of jobs J1 to J3 (FEASIBILITY_V4 section 2). No worker or job is running. No v4 data exists.
+- A systemd inhibitor lock (lid switch, power key, sleep, idle; block mode) is held by a background process of this session. No system file was changed.
 
-## Next
-- Nothing owed. Local commits are not pushed (SSH passphrase needed): the user can run `git push origin main`.
+## Next (W1, after approval)
+- Signal modules bits4/laplacian.py, spectral.py, krylov.py, sdp_rdm.py, feedback_ev.py, and t5/pairs.py, pair_solve.py (Qwen).
+- J1 augmentation, J2 SDP sample, J3 Dev-C4 pilot and build.
+- Gate scripts: ΔI (O3, O5, O6, O11), coverage (O6, O7), probe-cost ratio (O5, O6), coupling share (O4), tier ratio (O9). Verdicts go into DECISIONS.md.
 
 ## Risks
-- T coverage may be near zero; V's charge is close to a full solve; S10 may reduce to S1 (5% drop rule); S9 depends on the VQE job time.
-- v2 evidence (D7) says ML with the same bits and feedback matches the span program in-distribution, so wins are only plausible in S2-low, S3 to S6, S15, X, R and Q.
+- Small ΔI (CA5H+ already reads M and the UHF quantities); O7 speed; O4 coupling share; T4 collapsing to T1 (cheap classical tiers); ML-tree-b matching the query counts in T2.
 
 ## Qwen lessons (unchanged)
-- About half of single-file tasks pass; tasks above about 80 lines or needing a second file read fail; forbid scratch files and stray copies in the spec; merge only on status pass; scripts/gate.sh for new files, scripts/gate_edit.sh for edits.
-- Untracked on disk from v2: results/dev_eval, results/dev_eval2, results/heldout_eval, .claude/worktrees (not touched).
+- About half of single-file tasks pass first time. Tasks above about 80 lines, or needing a second file read, fail. Forbid scratch files. Merge only on status pass, with scripts/gate.sh for new files and scripts/gate_edit.sh for edits.

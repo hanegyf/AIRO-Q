@@ -221,3 +221,19 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - Outcome: documented negative result. No WIN in any area. The Holm family has two members (R, S3 and S6 hybrid at penalty 1e5, Holm p 0.553 and 0.784), both TIE. SP champions LOSS in every non-void area; hybrids TIE in S5, S6, S15, LOSS elsewhere; S9 VOID; S10 DROPPED; Q gives a query-model-only read advantage at 1% and 2% that applies equally to the ML score. The result matches the development expectation of the freeze.
 - Final review (opus-reviewer): REQUEST_CHANGES on the documents only (the Holm family statement, the S8 claim about CU1, the R recommendations and interpretation, the Q headline, and minor points); procedure approved. Fixed in 30f2634 and 6d63106; re-review APPROVE. With the D24 APPROVE this is two consecutive waves that end in APPROVE, so the stop condition is met.
 - Deliverables: docs/FINAL_REPORT_V3.md, docs/BUSINESS_SCORECARD_V3.md, results/v3/final_report.*, results/v3/scorecard.*, results/v3/pareto.svg, results/v3/audit_heldout.json. Not pushed (the remote needs the user's SSH passphrase).
+
+## D26 v4 wave 0 plan (2026-11-18, DRAFT until the user approves spec/ACCEPTANCE_V4.md)
+- Documents: spec/V4_CANDIDATES.md (appendices A and B, verbatim), spec/GOAL_V4.md, spec/ACCEPTANCE_V4.md, spec/FEASIBILITY_V4.md.
+- Seeds. Never used in v4: 20261113, 20261201, 20261202, 20261203. Development: Dev-core 20261007 (existing, augmentation only), Dev-C4 20261221. Held-out, none built: HO4-core 20261301, HO4-C 20261302. ML seeds 20261007 to 20261011. Bootstrap seed 778, 10,000 replicates. No v4 held-out row exists.
+- Errata to appendix A recorded before any data (GOAL_V4 section 7):
+  - E1: E_K ≥ E₀ (Rayleigh–Ritz), so O6 is a must-route certificate.
+  - E2: O3 citations corrected. Negative witness = effective capacitance is Jarret, Jeffery, Kimmel and Piedrafita 2018.
+  - E3: sqrt(M) applies to ML too, so k·M does not decide T2.
+  - E4: O7 safe-skip uses the dual objective minus a margin of 1e-4·n.
+  - E5: the O5 probe is idealised by ED values.
+  - E6: classical tiers cost ≤ 1.2e-9 of a full solve, and the phase-estimation probe a median 5.7e-4 (dataset-column estimate).
+  - E7: the O1, O2 and O8 gates need a minimal router.
+- Comparator additions for fairness: CA5H+4 and CA6+4 (all v4 signals), ML-k, ML-tree-b (Adv± countable), CA-ACQ4 and CA-ALL4 (same tiers and prices), CA-NB4 (neighbour aggregates, κ model, pair-aware greedy), CA-ON4 (online), CA-DEF4 (deferral). Rejected: counting ML-k at k·M in T2 (unfair, E3); letting ML scores be bits in T3 (not exhaustively checkable).
+- T5 definition: κ_ij = max(E_c(ij) − E_c(i) − E_c(j), 0) over bonded fragment pairs, with fragment sizes 3 to 5 so that every pair has ≤ 10 sites. The joint solve costs c_i + c_j. Rejected: the v3 disjoint-matching objective, because the launch prompt defines a boundary term for every adjacent pair.
+- Rejected: reusing the v3 held-out files as development data (forbidden by scope). Rejected: a GPU library (new dependency; HGB on CPU suffices at this size).
+- cvxpy 1.9.3 with Clarabel and SCS is installed in .venv; torch and networkx are not.

@@ -237,3 +237,8 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - T5 definition: κ_ij = max(E_c(ij) − E_c(i) − E_c(j), 0) over bonded fragment pairs, with fragment sizes 3 to 5 so that every pair has ≤ 10 sites. The joint solve costs c_i + c_j. Rejected: the v3 disjoint-matching objective, because the launch prompt defines a boundary term for every adjacent pair.
 - Rejected: reusing the v3 held-out files as development data (forbidden by scope). Rejected: a GPU library (new dependency; HGB on CPU suffices at this size).
 - cvxpy 1.9.3 with Clarabel and SCS is installed in .venv; torch and networkx are not.
+
+## D27 Approval and unattended run (2026-11-18)
+- The user approved spec/ACCEPTANCE_V4.md as drafted and asked for all jobs to be queued to finish within about 7 hours while they sleep. Read as: the run continues unattended through the waves, and jobs J1 to J6 of FEASIBILITY_V4 are approved. J5 and J6 (held-out builds) run only after the FREEZE v4 entry is committed, and each held-out set is evaluated once. Every other rule is unchanged: Qwen first, Sonnet only after two Qwen failures, merge only on pass, local commits only.
+- Configs written before any v4 data: configs/v4_c4dev.yaml (seed 20261221, 200 bases, fragment sizes 3 to 5), configs/v4_ho_c4.yaml (seed 20261302, 300 bases), configs/v4_ho_core.yaml (seed 20261301, 1,000 bases).
+- The PQG formulas for O7 (Q, G, partial trace, energy) were checked against exact RDMs from a Jordan–Wigner Fock-space ground state before specification: maximum difference 7e-16.

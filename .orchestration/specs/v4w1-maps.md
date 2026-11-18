@@ -1,0 +1,36 @@
+<objective>Create src/airoq/bits4/sdp_maps.py: sparse linear maps that turn a pair-basis 2-RDM D and a 1-RDM g into the Q and G matrices of the PQG conditions, and the partial-trace map.</objective>
+<context>
+K spin orbitals. pair_list(K) = [(p, q) for p in range(K) for q in range(p + 1, K)], M = len(pair_list(K)), pid = {pair: index}.
+D is M x M (D[I, J] = <a+_p a+_q a_s a_r> for I = (p, q), J = (r, s)); xD = D.reshape(-1) (row-major, index I * M + J). g is K x K; xg = g.reshape(-1) (index p * K + r).
+General entry D_{ab,cd} for any a, b, c, d: zero if a == b or c == d; otherwise sign * D[pid[(min(a, b), max(a, b))], pid[(min(c, d), max(c, d))]] with sign = (1 if a < b else -1) * (1 if c < d else -1).
+Formulas (verified against exact RDMs; d(i, j) = 1 if i == j else 0):
+- Q (M x M, row I = (p, q), column J = (r, s), flat index I * M + J):
+  Q_{pq,rs} = d(p,r) d(q,s) - d(p,s) d(q,r) - d(p,r) g[q,s] + d(q,r) g[p,s] + d(p,s) g[q,r] - d(q,s) g[p,r] + D[I, J]
+- G (K^2 x K^2, row (p, q) -> p * K + q, column (r, s) -> r * K + s, flat index row * K * K + col):
+  G_{pq,rs} = d(p,r) g[q,s] - D_{qr,sp}     (general entry with sign as above)
+- partial trace: (N - 1) g[p, r] = sum over q of D_{pq,rq}   (general entry with sign)
+</context>
+<files>src/airoq/bits4/sdp_maps.py (create). Nothing else.</files>
+<interface>
+```python
+import numpy as np
+import scipy.sparse as sp
+
+def pair_list(K) -> list:          # list of tuples, order above
+
+def d_entry(a, b, c, d, pid, M):   # -> None if a == b or c == d, else (sign, flat index into xD)
+
+def q_map(K):                      # -> (Aq, Bq, cq): Aq csr (M*M, M*M), Bq csr (M*M, K*K), cq ndarray (M*M,); vec(Q) = Aq @ xD + Bq @ xg + cq
+
+def g_map(K):                      # -> (Ag, Bg): Ag csr (K**4, M*M), Bg csr (K**4, K*K); vec(G) = Ag @ xD + Bg @ xg
+
+def trace_map(K):                  # -> At csr (K*K, M*M) with At @ xD = (N - 1) * xg; row p * K + r
+```
+Build each map by looping over the index tuples and collecting (row, col, value) lists, then sp.csr_matrix((vals, (rows, cols)), shape=...). Duplicate (row, col) entries are summed by csr_matrix, which is what the formulas need.
+In q_map: the g terms go into Bq at columns q*K+s (value -1 if p == r), p*K+s (+1 if q == r), q*K+r (+1 if p == s), p*K+r (-1 if q == s); the D term is Aq[I*M+J, I*M+J] = 1; cq = d(p,r) d(q,s) - d(p,s) d(q,r).
+In g_map: Bg[row*K*K+col, q*K+s] = 1 if p == r; for e = d_entry(q, r, s, p, pid, M) not None: Ag[row*K*K+col, e[1]] = -e[0].
+</interface>
+<tests>tests/test_v4_sdp_maps.py (exists, do not edit; it imports the helpers tests/v4_fock.py and tests/bits_util.py). Acceptance command:
+/home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v4_sdp_maps.py -q</tests>
+<constraints>numpy and scipy only (plus the imports named above). Do not edit tests or any other file. Work only inside the current directory with relative paths. Create NO other file anywhere, not even a temporary script; to check your work run only the acceptance command. Do not copy the spec comments into the code. Style: no section-header comments, no dashed comment lines, spaces around operators and after commas, one blank line after a function ends, no blank line after `def`. Under 80 lines.</constraints>
+<stop_conditions>If blocked or the spec is ambiguous, stop and explain; do not improvise an interface.</stop_conditions>

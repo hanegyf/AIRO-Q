@@ -50,4 +50,5 @@ End the file with `if __name__ == "__main__": main()`.
 <tests>tests/test_v4_augment4.py (exists, do not edit). Acceptance command:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v4_augment4.py -q</tests>
 <constraints>No new dependencies (numpy, scipy, pandas, joblib, cvxpy and the project modules named above are installed). Do not edit tests or any other file. Work only inside the current directory with relative paths. Create NO other file anywhere, not even a temporary script; to check your work run only the acceptance command. Do not copy the spec comments into the code. Style: no section-header comments, no dashed comment lines, spaces around operators and after commas, one blank line after a function ends, no blank line after `def`. Under 80 lines.</constraints>
+<warning>Creating or leaving any file other than src/airoq/experiments/augment4.py (for example a test_*.py copy or a scratch script) fails the task automatically, even when the tests pass.</warning>
 <stop_conditions>If blocked or the spec is ambiguous, stop and explain; do not improvise an interface.</stop_conditions>

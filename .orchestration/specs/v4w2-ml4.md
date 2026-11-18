@@ -34,6 +34,9 @@ def fit_predict_plus4(train, val, test, seed, n_jobs=1) -> dict:
     # return {"val": predict_plus(mh, val, extra(val))["plus"], "test": predict_plus(mh, test, extra(test))["plus"], "plus_feats": list(mh["plus_feats"])}
 ```
 </interface>
+<attempt_1_failure>
+Attempt 1 failed only in test_add_v4: `assert V4_FEATS == ["kf_c", "rmax_c", "kf_j", "rmax_j", "p0", "gap_clip", "k_gain", "k_sigma2"]`. V4_FEATS must be exactly this list of 8 names in this order, nothing added or removed. Everything else passed.
+</attempt_1_failure>
 <tests>tests/test_v4_ml4.py (exists, do not edit; it imports tests/v4_small.py). Acceptance command:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v4_ml4.py -q</tests>
 <constraints>numpy only plus the imports named above. Do not edit tests or any other file. Work only inside the current directory with relative paths. Create NO other file anywhere, not even a temporary script; to check your work run only the acceptance command. Do not copy the spec comments into the code. Style: no section-header comments, no dashed comment lines, spaces around operators and after commas, one blank line after a function ends, no blank line after `def`. Under 40 lines.</constraints>

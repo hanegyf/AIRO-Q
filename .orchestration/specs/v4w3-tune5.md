@@ -34,5 +34,5 @@ def apply_two5(route_fn, s, nb, params) -> np.ndarray:
 <tests>tests/test_v4_tune5.py (exists, do not edit). Acceptance command:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v4_tune5.py -q</tests>
 <constraints>numpy only plus the imports named above. Do not edit tests or any other file. Work only inside the current directory with relative paths. Create NO other file anywhere, not even a temporary script; to check your work run only the acceptance command. Do not copy the spec comments into the code. Style: no section-header comments, no dashed comment lines, spaces around operators and after commas, one blank line after a function ends, no blank line after `def`. Under 60 lines.</constraints>
-<warning>Use the Write and Edit tools ONLY on src/airoq/t5/tune5.py; never write test_import.py, test_*.py or any helper. Creating or leaving any other file fails the task automatically, even when the tests pass.</warning>
+<warning>Attempt 1 failed only because it left test_my_implementation.py. Use the Write and Edit tools ONLY on src/airoq/t5/tune5.py; never write test_import.py, test_*.py or any helper. Creating or leaving any other file fails the task automatically, even when the tests pass.</warning>
 <stop_conditions>If blocked or the spec is ambiguous, stop and explain; do not improvise an interface.</stop_conditions>

@@ -14,7 +14,7 @@ import pandas as pd
 
 OUT = "data/v4/sdp_sample_dev.csv"
 COLS = ["mat_id", "frag_id", "n_sites", "e_sdp", "sdp_time", "sdp_status"]
-NEED_GB = {3: 0.5, 4: 1.0, 5: 2.5, 6: 8.5}  # measured peaks 1.9 GB (n = 5), 7.5 GB (n = 6), rounded up (D33)
+NEED_GB = {3: 0.3, 4: 0.5, 5: 0.8, 6: 1.2}  # spin-block solver: 6-site peak 0.8 GB (D37); full solver needed 7.5 GB
 _last = [None]
 
 
@@ -28,15 +28,15 @@ def mem_available_gb():
 def solve(task):
     from airo_qs.config import load_config
     from airo_qs.data.dataset import fragment_models
-    from airoq.bits4 import sdp_rdm
+    from airoq.bits4 import sdp_block
     mat_id, fi, b, s, p = task
     cfg = load_config("configs/default.yaml")
     m = next(m for mid, f, m in fragment_models(cfg, int(b), s, p) if mid == mat_id and f == fi)
     key = (m.n, int(m.N_el))
     if _last[0] != key:
-        sdp_rdm._problem.cache_clear()  # keep one compiled problem per worker
+        sdp_block._problem_block.cache_clear()  # keep one compiled problem per worker
         _last[0] = key
-    r = sdp_rdm.sdp_lower_bound(m.h, m.U, m.N_el)
+    r = sdp_block.sdp_lower_bound_block(m.h, m.U, m.N_el)  # same optimum as the full PQG bound (D33, D37)
     return {"mat_id": mat_id, "frag_id": fi, "n_sites": m.n, "e_sdp": r["e_lb"], "sdp_time": r["time"], "sdp_status": r["status"]}
 
 

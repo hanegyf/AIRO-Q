@@ -300,3 +300,8 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - Reference on the decided set D: ML* = CA5H+4, its threshold tuned on validation at error 0.010. Costs and errors on D: sum of c_i over routed regions of D, sum of E_c over unrouted regions of D.
 - Choice of (λ₁, λ₀) on validation rows: λ₁ over the quantiles {0.05, 0.10, ..., 0.50} of the finite w₊, λ₀ over the same quantiles of w₋. Among pairs with deferral rate in [0.10, 0.60] and SP error on D ≤ ML* error on D, take the largest ML* cost minus SP cost on D. If no pair qualifies, the candidate fails.
 - Gate on development test rows (ML seed 20261007), with the chosen pair: deferral rate in [0.10, 0.60], SP cost on D < ML* cost on D, and SP error on D ≤ ML* error on D. O8 passes if any candidate passes.
+
+## D37 Spin-block O7 solver (2026-11-18)
+- src/airoq/bits4/sdp_block.py (Sonnet, after two Qwen scope failures): the PQG bound with spin-block PSD cones. The test requires equality with the full bound to 1e-5 for n = 2, 3, 3, 4. Sonnet's measurement at n = 6, N = 5: block 37.8 s, peak 0.8 GB, e_lb −24.908744023; full 265.0 s, peak 7.5 GB, e_lb −24.908744029. The difference of 6e-9 is within solver tolerance.
+- scripts/v4_sdp_sample.py uses the block solver from now on. Rows already computed with the full solver are kept (same optimum).
+- New estimate for the full Dev-core pass (about 12 workers, memory no longer binding): about 4 to 5 h; HO4-core about 2x that. Not started; the user asked to limit the power draw.

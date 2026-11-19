@@ -5,17 +5,22 @@ Updated 2026-11-18. v1 to v3 are closed negative results (docs/FINAL_REPORT_V3.m
 ## Done
 - v4 wave 0 (planning only): spec/V4_CANDIDATES.md, spec/GOAL_V4.md, spec/ACCEPTANCE_V4.md, spec/FEASIBILITY_V4.md, D26. Author: none (orchestrator).
 
-## Status (2026-11-18 overnight: STOPPED after a memory event, D30)
-- Approved 2026-11-18 (D27). Dev-C4 built, 39,187 pairs solved, O4 gate PASS (share 0.734, D29, results/v4/gate_O4_dev.json).
-- Merged and tested (author): bits4 laplacian, spectral (Qwen); krylov, feedback_ev, sdp_maps, sdp_rdm (Sonnet); v4 delta_i, cost4, mlk, mltree (Qwen); v4 ml4, soft (Sonnet); t5 pairs, pair_build, objective, greedy5 (Qwen); t5 tune5 (Sonnet); spv4 amplitude, learned (Qwen); spv4 region_graph (Sonnet); experiments gates4a, t1_dev (Qwen); gates4b (Sonnet).
-- Stopped by the memory event and NOT restarted (waiting for the user): the inhibitor lock, Qwen v4w1-aug4 (augmentation driver), Qwen v4w3-nb4 attempt 2, the O7 SDP sample.
-- Blocked on augment4 -> J1: the ΔI gates (O3, O5, O6, O11), the O6 certificate gate, the probe-cost and tier gates (O5, O6, O9), and the T1 development run (O1, O2 gates, T3 verifiable candidates V1 to V4 in configs/v4_candidates.yaml). Blocked on nb4: the T5 runner (spec v4w3-t5dev ready).
+## Status (2026-11-18, W1 done, W2/W3 in progress; power-limited, user asked to keep the load low)
+- Viability verdicts (D29, D34, D35, D38, D39):
+  - PASS: O4 (coupling share 0.734), O6 (Krylov certificate: 21.3% of critical regions, 0 violations), O9 (tiers), O7 (provisional: 186-region partial sample, coverage 83%, 0 violations).
+  - DROP: O1 (+0.95% vs CA6+), O3, O5, O11 (ΔI < 0.10), O8 (D39).
+  - Pending: O2 (results/v4/o2_dev running, 1 process), O10.
+- Development numbers (no held-out data exists):
+  - T1: best SP F11 +1.26% vs CA5H+4 (the strongest ML).
+  - T3: verifiability price +4.24% (threshold 1.5%).
+  - T5: O4 routers +6.7% to +8.9% vs CA-NB4 (4 seeds; seed 5 running).
+- O7 sample: stopped at 186/999 rows (data/v4/sdp_sample_dev.csv); resume with `PYTHONPATH=src python scripts/v4_sdp_sample.py --max-workers 12 --max-big 12 --reserve-gb 20` (block solver, D37). The full Dev-core pass (about 4 to 5 h) needs the user's go-ahead.
+- Merged code authors: see D27 to D39 and the commit messages (Qwen or Sonnet; orchestrator = none).
 
-## Next (when the user says to resume)
-1. Restart the inhibitor lock if wanted. Redispatch Qwen v4w1-aug4 (attempt 1) and v4w3-nb4 (attempt 2); then v4w3-t5dev.
-2. J1: augment4 on Dev-core without SDP (minutes), then run_gates_a and gates4b -> ΔI, certificate, probe and tier verdicts into DECISIONS.md.
-3. O7: rerun the 1,000-region sample with at most 4 processes, or restrict O7 to n <= 4 (decision to log). Scratch script: the session scratchpad sdp_sample.py.
-4. T1 dev run (t1_dev.run_seed with v3 SP candidates + V1 to V4) -> O1, O2 gates and the T3 development price; T5 dev run.
+## Next
+1. When O2 finishes: O2 gate (λ = 0 within 0.5% of CA6+), and the λ sweep W against cost for T2.
+2. Specs: T2 point rule and query counts (ML-k path, ML-tree-b Adv±, SP W(P)); the O10 gate (permutation importance of ML*); the T4 priced harness (O6 must-route certificate plus O7 safe-skip plus phase-estimation probe, against CA-ACQ4 / CA-ALL4 with the same prices).
+3. W4: champion selection on development data and FREEZE v4 (DECISIONS.md), then W5 held-out builds (J5, J6), approved in D27 but heavy on power: confirm timing with the user.
 
 ## Risks
 - Small ΔI (CA5H+ already reads M and the UHF quantities); O7 speed; O4 coupling share; T4 collapsing to T1 (cheap classical tiers); ML-tree-b matching the query counts in T2.

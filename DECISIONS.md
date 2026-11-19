@@ -354,4 +354,4 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 
 ## D47 O7 gate on all Dev-core rows: PASS (04:45 Nov 19)
 - 15,816 of 15,816 Dev-core regions solved (15,799 optimal, 17 optimal_inaccurate). Coverage 78.6% of non-critical regions, 0 violations, 0 bounds above E_ed, also for the 17 inaccurate rows (results/v4/gate_O7_dev_full.json, data/v4/sdp_dev_full.csv). O7 survives for T1 and T4.
-- Rule fixed now, before any held-out row: a region whose SDP status is not "optimal" does not fire the certificate (ub7 is set to +inf there), on development and held-out data alike.
+- Rule fixed now, before any held-out row: a region whose SDP status is not "optimal" does not fire the certificate: its e_sdp is replaced by E_UHF − 70,000·n, so ub7 ≈ 1e6 (finite, because the HGB models reject infinities), on development and held-out data alike.

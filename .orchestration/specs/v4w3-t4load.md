@@ -33,4 +33,5 @@ Change nothing else.
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v4_t4_load.py -q</tests>
 <constraints>No new dependencies. Do not edit tests or any other file.</constraints>
 <paths>Edit ONLY the RELATIVE path src/airoq/experiments/t4_dev.py inside your current directory. Never use a path that starts with /home: an edit to the main tree is invisible to the tests and fails the task. Create NO other file.</paths>
+<attempt2>Attempt 1 was rejected because it created CHANGES.md. Create no file at all: no CHANGES.md, no notes, no scripts. Only the edit to src/airoq/experiments/t4_dev.py.</attempt2>
 <stop_conditions>If the lines shown do not exist as shown, stop and explain.</stop_conditions>

@@ -1,9 +1,9 @@
-# v4 checkpoint 2026-11-19 01:13:18 EST
+# v4 checkpoint 2026-11-19 01:43:19 EST
 
 battery 80% Not charging; reason: periodic
 
 - O7 sample rows: 999 of 999
-- O7 full Dev-core rows: 2448
+- O7 full Dev-core rows: 2823
 - O2 seeds saved: 1
 - T2 seeds saved: 5
 
@@ -34,18 +34,16 @@ battery 80% Not charging; reason: periodic
 634005 /usr/bin/zsh -c source /home/squid2010/.claude/shell-snapshots/snapshot-zsh-1795058455354-9dgida.sh 2>/dev/null || true && \builtin s
 634006 timeout 21600 nice -n 15 .venv/bin/python -m airoq.experiments.o2_dev --data data/v4/dataset_default_aug4.csv.gz --outdir results/v4/
 634008 .venv/bin/python -m airoq.experiments.o2_dev --data data/v4/dataset_default_aug4.csv.gz --outdir results/v4/o2_dev
-695389 /usr/bin/zsh -c source /home/squid2010/.claude/shell-snapshots/snapshot-zsh-1795058455354-9dgida.sh 2>/dev/null || true && \builtin s
-695390 bash scripts/qwen-worker.sh v4w3-agg4 .orchestration/specs/v4w3-agg4.md /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest
-707320 bash scripts/qwen-worker.sh v4w3-agg4 .orchestration/specs/v4w3-agg4.md /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest
-707621 /usr/bin/zsh -c source /home/squid2010/.claude/shell-snapshots/snapshot-zsh-1795058455354-9dgida.sh 2>/dev/null || true && \builtin s
-707622 bash scripts/qwen-worker.sh v4w3-retz .orchestration/specs/v4w3-retz.md /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest
-707729 bash scripts/qwen-worker.sh v4w3-retz .orchestration/specs/v4w3-retz.md /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest
 707901 /usr/bin/zsh -c source /home/squid2010/.claude/shell-snapshots/snapshot-zsh-1795058455354-9dgida.sh 2>/dev/null || true && \builtin s
 707902 bash scripts/qwen-worker.sh v4w3-t4ch .orchestration/specs/v4w3-t4ch.md /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest
-707321 timeout 3000 claude -p <objective>Create src/airoq/v4/agg4.py: turn router decision matrices on test rows into the per-base result di
-707730 timeout 3000 claude -p <objective>Edit src/airoq/experiments/t1_dev.py and src/airoq/experiments/t5_dev.py so that each runner can al
-707322 claude -p <objective>Create src/airoq/v4/agg4.py: turn router decision matrices on test rows into the per-base result dict that the v
-707731 claude -p <objective>Edit src/airoq/experiments/t1_dev.py and src/airoq/experiments/t5_dev.py so that each runner can also return its
+720130 bash scripts/qwen-worker.sh v4w3-t4ch .orchestration/specs/v4w3-t4ch.md /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest
+722071 /usr/bin/zsh -c source /home/squid2010/.claude/shell-snapshots/snapshot-zsh-1795058455354-9dgida.sh 2>/dev/null || true && \builtin s
+722072 bash scripts/qwen-worker.sh v4w3-verdict4 .orchestration/specs/v4w3-verdict4.md /home/squid2010/Projects/airo-q-v2/.venv/bin/python -
+722205 bash scripts/qwen-worker.sh v4w3-verdict4 .orchestration/specs/v4w3-verdict4.md /home/squid2010/Projects/airo-q-v2/.venv/bin/python -
+720131 timeout 3000 claude -p <objective>Create src/airoq/t4/charges.py: per-region read charges of the T4 tiers in circuit-execution units 
+722206 timeout 3000 claude -p <objective>Create src/airoq/v4/verdict4.py: the v4 verdict statistics (v3 rule with v4 parameter counting, the
+720132 claude -p <objective>Create src/airoq/t4/charges.py: per-region read charges of the T4 tiers in circuit-execution units (the unit of 
+722207 claude -p <objective>Create src/airoq/v4/verdict4.py: the v4 verdict statistics (v3 rule with v4 parameter counting, the T2 point rul
 ```
 
 ## Resume (each job skips finished units: O7 per region, O2 and T2 per seed)

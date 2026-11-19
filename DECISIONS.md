@@ -293,3 +293,10 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - Boolean span programs (context): best F11 at +1.26% vs CA5H+4; v3 pattern unchanged.
 - T3 development price at error 0.010: the best exhaustively checkable program is F14 (5 bits on m, i, g, c, tn; no ML score) at 0.5417, against ML* = CA5H+4 at 0.5197: π = +4.24% (per-seed +4.21% to +4.27%). The V1 to V4 programs do worse (V4 +5.9%). The pre-registered threshold is an upper bound ≤ 1.5%. Development expectation: T3 NOT SUPPORTED.
 - T1 candidates left: O2 (runner in progress), O7 (sample in progress), O8 (gate next).
+
+## D36 O8 gate procedure (recorded before any O8 number is computed)
+- Programs: the F-class candidates F0, F1, F3, F3a, F4, F6k2, F7, F14, with ECDF soft bits (reference = validation signals, as for O1). Per row: w₊ = w_plus_soft, w₋ = w_minus_soft (relaxed negative witness, μ = 1e8).
+- Decision: accept (route) if w₊ ≤ λ₁; otherwise reject (skip) if w₋ ≤ λ₀; otherwise defer.
+- Reference on the decided set D: ML* = CA5H+4, its threshold tuned on validation at error 0.010. Costs and errors on D: sum of c_i over routed regions of D, sum of E_c over unrouted regions of D.
+- Choice of (λ₁, λ₀) on validation rows: λ₁ over the quantiles {0.05, 0.10, ..., 0.50} of the finite w₊, λ₀ over the same quantiles of w₋. Among pairs with deferral rate in [0.10, 0.60] and SP error on D ≤ ML* error on D, take the largest ML* cost minus SP cost on D. If no pair qualifies, the candidate fails.
+- Gate on development test rows (ML seed 20261007), with the chosen pair: deferral rate in [0.10, 0.60], SP cost on D < ML* cost on D, and SP error on D ≤ ML* error on D. O8 passes if any candidate passes.

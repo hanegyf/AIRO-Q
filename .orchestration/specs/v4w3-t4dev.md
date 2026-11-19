@@ -39,4 +39,5 @@ Also a main() with argparse: --data (default data/v4/dataset_default_aug4.csv.gz
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v4_t4_dev.py -q</tests>
 <constraints>No new dependencies. Do not edit tests or any other file. Style: spaces around operators and after commas; no section-header comments.</constraints>
 <paths>Create the file at the RELATIVE path src/airoq/experiments/t4_dev.py inside your current directory. Never use a path that starts with /home: a file written to the main tree is invisible to the tests and fails the task. Create NO other file, not even a temporary script.</paths>
+<attempt2>Attempt 1 failed with KeyError: 'v4' at `cfg["v4"]["eta"]`. The config has no "v4" section: use `cfg["v3"]["eta"]` and `cfg["experiments"]["eps_grid"]`, exactly as t1_dev.py does. Everything else in attempt 1 ran; fix only that and write the file at the relative path.</attempt2>
 <stop_conditions>If t1_dev.py differs from the description, stop and explain; do not improvise.</stop_conditions>

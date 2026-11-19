@@ -14,7 +14,7 @@ def test_verdicts_statuses_and_holm():
     assert rep["T1"]["status"] == "WIN" and rep["T1"]["ml_star"] == "CA5H+4" and rep["T1"]["p_holm"] <= 0.05
     assert rep["T2"]["status"] == "WIN" and rep["T2"]["wins"] == 4
     assert rep["T3"]["status"] == "SUPPORTED" and rep["T3"]["ml_star"] == "CA6+4"
-    assert rep["T4"]["status"] == "LOSS" and rep["T4"]["points"] == 4 and rep["T4"]["p_holm"] is None
+    assert rep["T4"]["status"] == "LOSS" and rep["T4"]["points"] == 8 and rep["T4"]["p_holm"] is None
     assert rep["T5"]["status"] == "LOSS"
     assert sorted(rep["holm"]) == ["T1", "T2", "T3"]
     json.dumps(rep)

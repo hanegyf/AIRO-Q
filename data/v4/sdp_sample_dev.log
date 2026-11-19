@@ -1,0 +1,126 @@
+sample 999 done 0 to do 999
+memory budget 37.2 GB
+saved 10 running 5 queued 984 mem_avail 26.6 GB wall 20 s
+saved 20 running 5 queued 974 mem_avail 26.5 GB wall 30 s
+saved 30 running 5 queued 964 mem_avail 25.9 GB wall 50 s
+saved 40 running 5 queued 954 mem_avail 25.3 GB wall 72 s
+saved 50 running 5 queued 944 mem_avail 25.5 GB wall 90 s
+saved 60 running 5 queued 934 mem_avail 25.0 GB wall 108 s
+saved 70 running 5 queued 924 mem_avail 25.2 GB wall 123 s
+saved 80 running 5 queued 914 mem_avail 25.9 GB wall 143 s
+saved 90 running 5 queued 904 mem_avail 25.9 GB wall 161 s
+saved 100 running 5 queued 894 mem_avail 25.8 GB wall 177 s
+saved 110 running 5 queued 884 mem_avail 25.2 GB wall 188 s
+saved 120 running 5 queued 874 mem_avail 24.7 GB wall 204 s
+saved 130 running 4 queued 865 mem_avail 24.5 GB wall 462 s
+saved 140 running 4 queued 855 mem_avail 17.1 GB wall 961 s
+saved 150 running 4 queued 845 mem_avail 16.7 GB wall 1358 s
+saved 160 running 4 queued 835 mem_avail 16.8 GB wall 1779 s
+saved 170 running 4 queued 825 mem_avail 20.5 GB wall 2162 s
+sample 999 done 186 to do 813
+memory budget 33.9 GB
+saved 10 running 15 queued 788 mem_avail 42.0 GB wall 36 s
+saved 20 running 15 queued 778 mem_avail 42.1 GB wall 68 s
+saved 30 running 15 queued 768 mem_avail 41.5 GB wall 76 s
+saved 40 running 15 queued 758 mem_avail 40.6 GB wall 108 s
+saved 50 running 15 queued 748 mem_avail 40.4 GB wall 139 s
+sample 999 done 250 to do 749
+memory budget 36.4 GB
+saved 10 running 17 queued 722 mem_avail 39.9 GB wall 48 s
+saved 20 running 17 queued 712 mem_avail 40.1 GB wall 76 s
+saved 30 running 17 queued 702 mem_avail 40.1 GB wall 96 s
+saved 40 running 17 queued 692 mem_avail 40.0 GB wall 131 s
+saved 50 running 17 queued 682 mem_avail 40.0 GB wall 152 s
+saved 60 running 17 queued 672 mem_avail 40.2 GB wall 176 s
+saved 70 running 17 queued 662 mem_avail 39.9 GB wall 206 s
+saved 80 running 17 queued 652 mem_avail 39.9 GB wall 226 s
+saved 90 running 17 queued 642 mem_avail 39.9 GB wall 260 s
+saved 100 running 17 queued 632 mem_avail 40.7 GB wall 278 s
+saved 110 running 17 queued 622 mem_avail 39.9 GB wall 303 s
+saved 120 running 17 queued 612 mem_avail 40.3 GB wall 320 s
+saved 130 running 17 queued 602 mem_avail 42.7 GB wall 335 s
+saved 140 running 17 queued 592 mem_avail 44.6 GB wall 342 s
+saved 150 running 17 queued 582 mem_avail 45.0 GB wall 347 s
+saved 160 running 17 queued 572 mem_avail 45.5 GB wall 352 s
+saved 170 running 17 queued 562 mem_avail 46.3 GB wall 356 s
+saved 180 running 17 queued 552 mem_avail 47.1 GB wall 361 s
+saved 190 running 17 queued 542 mem_avail 47.1 GB wall 366 s
+saved 200 running 17 queued 532 mem_avail 47.1 GB wall 369 s
+saved 210 running 17 queued 522 mem_avail 47.1 GB wall 375 s
+saved 220 running 17 queued 512 mem_avail 47.1 GB wall 378 s
+saved 230 running 17 queued 502 mem_avail 47.3 GB wall 383 s
+saved 240 running 17 queued 492 mem_avail 47.1 GB wall 388 s
+saved 250 running 17 queued 482 mem_avail 47.1 GB wall 391 s
+saved 260 running 17 queued 472 mem_avail 47.0 GB wall 395 s
+saved 270 running 17 queued 462 mem_avail 47.0 GB wall 398 s
+saved 280 running 17 queued 452 mem_avail 47.0 GB wall 402 s
+saved 290 running 17 queued 442 mem_avail 46.9 GB wall 407 s
+saved 300 running 17 queued 432 mem_avail 46.7 GB wall 409 s
+saved 310 running 17 queued 422 mem_avail 46.4 GB wall 415 s
+saved 320 running 17 queued 412 mem_avail 46.1 GB wall 417 s
+saved 330 running 17 queued 402 mem_avail 45.7 GB wall 424 s
+saved 340 running 17 queued 392 mem_avail 45.7 GB wall 426 s
+saved 350 running 17 queued 382 mem_avail 45.8 GB wall 431 s
+saved 360 running 17 queued 372 mem_avail 45.9 GB wall 435 s
+saved 370 running 17 queued 362 mem_avail 45.8 GB wall 439 s
+saved 380 running 17 queued 352 mem_avail 45.8 GB wall 443 s
+saved 390 running 17 queued 342 mem_avail 45.8 GB wall 446 s
+saved 400 running 17 queued 332 mem_avail 45.9 GB wall 449 s
+saved 410 running 17 queued 322 mem_avail 46.0 GB wall 453 s
+saved 420 running 17 queued 312 mem_avail 46.0 GB wall 456 s
+saved 430 running 17 queued 302 mem_avail 46.0 GB wall 458 s
+saved 440 running 17 queued 292 mem_avail 46.2 GB wall 461 s
+saved 450 running 17 queued 282 mem_avail 46.7 GB wall 462 s
+saved 460 running 17 queued 272 mem_avail 46.9 GB wall 463 s
+saved 470 running 17 queued 262 mem_avail 47.0 GB wall 464 s
+saved 480 running 17 queued 252 mem_avail 47.1 GB wall 464 s
+saved 490 running 17 queued 242 mem_avail 47.2 GB wall 465 s
+saved 500 running 17 queued 232 mem_avail 47.2 GB wall 466 s
+saved 510 running 17 queued 222 mem_avail 47.4 GB wall 466 s
+saved 520 running 17 queued 212 mem_avail 47.6 GB wall 467 s
+saved 530 running 17 queued 202 mem_avail 47.6 GB wall 467 s
+saved 540 running 17 queued 192 mem_avail 47.6 GB wall 468 s
+saved 550 running 17 queued 182 mem_avail 47.6 GB wall 468 s
+saved 560 running 17 queued 172 mem_avail 47.6 GB wall 469 s
+saved 570 running 17 queued 162 mem_avail 47.6 GB wall 469 s
+saved 580 running 16 queued 153 mem_avail 47.6 GB wall 470 s
+saved 590 running 17 queued 142 mem_avail 47.6 GB wall 470 s
+saved 600 running 17 queued 132 mem_avail 47.6 GB wall 470 s
+saved 610 running 17 queued 122 mem_avail 47.7 GB wall 471 s
+saved 620 running 17 queued 112 mem_avail 47.7 GB wall 471 s
+saved 630 running 17 queued 102 mem_avail 47.7 GB wall 472 s
+saved 640 running 17 queued 92 mem_avail 47.7 GB wall 472 s
+saved 650 running 17 queued 82 mem_avail 47.7 GB wall 473 s
+saved 660 running 17 queued 72 mem_avail 47.7 GB wall 473 s
+saved 670 running 17 queued 62 mem_avail 47.7 GB wall 474 s
+saved 680 running 17 queued 52 mem_avail 47.7 GB wall 474 s
+saved 690 running 17 queued 42 mem_avail 47.7 GB wall 474 s
+saved 700 running 17 queued 32 mem_avail 47.7 GB wall 475 s
+saved 710 running 17 queued 22 mem_avail 47.7 GB wall 475 s
+saved 720 running 17 queued 12 mem_avail 47.7 GB wall 476 s
+saved 730 running 17 queued 2 mem_avail 47.7 GB wall 476 s
+saved 732 running 17 queued 0 mem_avail 47.7 GB wall 476 s
+saved 733 running 16 queued 0 mem_avail 47.7 GB wall 476 s
+saved 734 running 15 queued 0 mem_avail 47.7 GB wall 476 s
+saved 735 running 14 queued 0 mem_avail 47.7 GB wall 476 s
+saved 736 running 13 queued 0 mem_avail 47.7 GB wall 476 s
+saved 737 running 12 queued 0 mem_avail 47.7 GB wall 476 s
+saved 738 running 11 queued 0 mem_avail 47.7 GB wall 476 s
+saved 739 running 10 queued 0 mem_avail 47.7 GB wall 476 s
+saved 740 running 9 queued 0 mem_avail 47.7 GB wall 477 s
+saved 741 running 8 queued 0 mem_avail 47.7 GB wall 477 s
+saved 742 running 7 queued 0 mem_avail 47.7 GB wall 477 s
+saved 743 running 6 queued 0 mem_avail 47.7 GB wall 477 s
+saved 744 running 5 queued 0 mem_avail 47.7 GB wall 477 s
+saved 745 running 4 queued 0 mem_avail 47.7 GB wall 477 s
+saved 746 running 3 queued 0 mem_avail 47.7 GB wall 477 s
+saved 747 running 2 queued 0 mem_avail 47.7 GB wall 477 s
+saved 748 running 1 queued 0 mem_avail 47.7 GB wall 477 s
+saved 749 running 0 queued 0 mem_avail 47.7 GB wall 477 s
+DONE rows 999 of 999 wall 477 s
+                    count       mean         max
+n_sites sdp_status                              
+3       optimal       122   1.541801    3.459003
+4       optimal       298   0.706525    1.405702
+5       optimal       352  14.057971  100.339189
+6       optimal       227  84.546131  498.939050

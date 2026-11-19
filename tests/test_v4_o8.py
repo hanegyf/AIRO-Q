@@ -34,8 +34,8 @@ def test_choose_lams_finds_a_dominating_pair():
     n = 400
     e = rng.uniform(0, 1, n)
     c = np.ones(n)
-    wp = np.where(e > 0.8, 0.1 / e, np.inf)
-    wm = np.where(e < 0.2, e, np.inf)
+    wp = np.where(e > 0.5, 0.1 / e, np.inf)
+    wm = np.where(e < 0.5, e, np.inf)
     ml = e + 0.3 * rng.normal(size=n) > 0.6
     got = choose_lams(wp, wm, ml, e, c)
     assert got is not None

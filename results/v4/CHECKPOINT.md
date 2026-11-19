@@ -1,9 +1,9 @@
-# v4 checkpoint 2026-11-19 01:43:19 EST
+# v4 checkpoint 2026-11-19 02:13:20 EST
 
 battery 80% Not charging; reason: periodic
 
 - O7 sample rows: 999 of 999
-- O7 full Dev-core rows: 2823
+- O7 full Dev-core rows: 3244
 - O2 seeds saved: 1
 - T2 seeds saved: 5
 
@@ -34,16 +34,15 @@ battery 80% Not charging; reason: periodic
 634005 /usr/bin/zsh -c source /home/squid2010/.claude/shell-snapshots/snapshot-zsh-1795058455354-9dgida.sh 2>/dev/null || true && \builtin s
 634006 timeout 21600 nice -n 15 .venv/bin/python -m airoq.experiments.o2_dev --data data/v4/dataset_default_aug4.csv.gz --outdir results/v4/
 634008 .venv/bin/python -m airoq.experiments.o2_dev --data data/v4/dataset_default_aug4.csv.gz --outdir results/v4/o2_dev
-707901 /usr/bin/zsh -c source /home/squid2010/.claude/shell-snapshots/snapshot-zsh-1795058455354-9dgida.sh 2>/dev/null || true && \builtin s
-707902 bash scripts/qwen-worker.sh v4w3-t4ch .orchestration/specs/v4w3-t4ch.md /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest
-720130 bash scripts/qwen-worker.sh v4w3-t4ch .orchestration/specs/v4w3-t4ch.md /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest
-722071 /usr/bin/zsh -c source /home/squid2010/.claude/shell-snapshots/snapshot-zsh-1795058455354-9dgida.sh 2>/dev/null || true && \builtin s
-722072 bash scripts/qwen-worker.sh v4w3-verdict4 .orchestration/specs/v4w3-verdict4.md /home/squid2010/Projects/airo-q-v2/.venv/bin/python -
-722205 bash scripts/qwen-worker.sh v4w3-verdict4 .orchestration/specs/v4w3-verdict4.md /home/squid2010/Projects/airo-q-v2/.venv/bin/python -
-720131 timeout 3000 claude -p <objective>Create src/airoq/t4/charges.py: per-region read charges of the T4 tiers in circuit-execution units 
-722206 timeout 3000 claude -p <objective>Create src/airoq/v4/verdict4.py: the v4 verdict statistics (v3 rule with v4 parameter counting, the
-720132 claude -p <objective>Create src/airoq/t4/charges.py: per-region read charges of the T4 tiers in circuit-execution units (the unit of 
-722207 claude -p <objective>Create src/airoq/v4/verdict4.py: the v4 verdict statistics (v3 rule with v4 parameter counting, the T2 point rul
+729858 /usr/bin/zsh -c source /home/squid2010/.claude/shell-snapshots/snapshot-zsh-1795058455354-9dgida.sh 2>/dev/null || true && \builtin s
+729859 bash scripts/qwen-worker.sh v4w3-ml4f .orchestration/specs/v4w3-ml4f.md /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest
+729884 bash scripts/qwen-worker.sh v4w3-ml4f .orchestration/specs/v4w3-ml4f.md /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest
+730146 /usr/bin/zsh -c source /home/squid2010/.claude/shell-snapshots/snapshot-zsh-1795058455354-9dgida.sh 2>/dev/null || true && \builtin s
+730147 bash scripts/qwen-worker.sh v4w3-verdict4 .orchestration/specs/v4w3-verdict4.md /home/squid2010/Projects/airo-q-v2/.venv/bin/python -
+730169 bash scripts/qwen-worker.sh v4w3-verdict4 .orchestration/specs/v4w3-verdict4.md /home/squid2010/Projects/airo-q-v2/.venv/bin/python -
+729885 timeout 3000 claude -p <objective>Edit src/airoq/v4/ml4.py so that the CA5H+4 model can be fitted with a chosen subset of the v4 feat
+729886 claude -p <objective>Edit src/airoq/v4/ml4.py so that the CA5H+4 model can be fitted with a chosen subset of the v4 features (needed 
+730171 claude -p <objective>Create src/airoq/v4/verdict4.py: the v4 verdict statistics (v3 rule with v4 parameter counting, the T2 point rul
 ```
 
 ## Resume (each job skips finished units: O7 per region, O2 and T2 per seed)

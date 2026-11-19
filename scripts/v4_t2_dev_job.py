@@ -1,6 +1,7 @@
 # T2 development data (ACCEPTANCE_V4 sections 7, 8): ML-k forward-selection path (k = 1 to 12) and ML-tree-b (b = 1 to 6),
 # test costs at A4 and query counts. The span-program side comes from results/v4/o2_dev. One JSON file per ML seed (D32).
-# usage: PYTHONPATH=src python scripts/v4_t2_dev_job.py <seed>
+# usage: PYTHONPATH=src python scripts/v4_t2_dev_job.py <seed> [data.csv.gz] [outdir]
+# Also saves the test decisions of every member to <outdir>/seed_<seed>_z.npz (held-out bootstrap, D51).
 import json
 import os
 import sys
@@ -18,11 +19,13 @@ TARGETS = [0.005, 0.01, 0.02, 0.03]
 EXCLUDE_T2 = {"p0", "gap_sec"}  # ED-derived probe outputs of the dropped oracle O5: not free primitive inputs (D40)
 
 seed = int(sys.argv[1])
-path = "results/v4/t2_dev/seed_%d.json" % seed
-os.makedirs("results/v4/t2_dev", exist_ok=True)
-if os.path.exists(path):
+data = sys.argv[2] if len(sys.argv) > 2 else "data/v4/dataset_default_aug4.csv.gz"
+outdir = sys.argv[3] if len(sys.argv) > 3 else "results/v4/t2_dev"
+path = os.path.join(outdir, "seed_%d.json" % seed)
+os.makedirs(outdir, exist_ok=True)
+if os.path.exists(path) and os.path.exists(path[:-5] + "_z.npz"):
     sys.exit(0)
-dev = pd.read_csv("data/v4/dataset_default_aug4.csv.gz")
+dev = pd.read_csv(data)
 c_, n_ = dev["quantum_cost"].to_numpy(float), dev["n_sites"].to_numpy(float)
 # the span-program bit signals (fixed ratios, no learned parameter) are ML inputs too, one query each, as the SP counts them (D48)
 dev = dev.assign(sig_m=dev["m_mp2"] / c_, sig_i=dev["spin_contamination"] * n_ / c_, sig_g=dev["g_spread"] / c_, sig_c=dev["corr_index"] * n_ / c_, sig_tn=dev["t_ub"] / c_)
@@ -36,19 +39,20 @@ def test_costs(sv, st):
     thr = tune_score_router(sv, err_w, cost_w, EPS)
     Z = decisions_from_thresholds(st, thr)
     err, cf = curve(Z, te["E_c"].to_numpy(float), te["n_sites"].to_numpy(float), ct)
-    return thr, err, cf, [float(v) for v in cost_at_targets(err, cf, TARGETS)]
+    return thr, err, cf, [float(v) for v in cost_at_targets(err, cf, TARGETS)], np.asarray(Z, dtype=bool)
 
 
+ZS = {}
 out = {"seed": seed, "targets": TARGETS, "n_candidates": len(cand), "mlk": [], "mltree": []}
 for p in forward_select(tr, va, cand, 12, seed, 0.010):
     m = fit_reg(tr, p["feats"], "hgb", seed)
-    _, _, _, costs = test_costs(predict_reg(m, va, p["feats"]) / cv, predict_reg(m, te, p["feats"]) / ct)
+    _, _, _, costs, ZS["ML-k%d" % len(p["feats"])] = test_costs(predict_reg(m, va, p["feats"]) / cv, predict_reg(m, te, p["feats"]) / ct)
     out["mlk"].append({"k": len(p["feats"]), "feats": p["feats"], "val_cost": p["val_cost"], "costs": costs})
     print("k", len(p["feats"]), costs, flush=True)
 for b in range(1, 7):
     m = fit_tree(tr, cand, b, seed)
     bits = tree_bits(m, cand)
-    thr, err, cf, costs = test_costs(m.predict(va[cand].to_numpy(float)), m.predict(te[cand].to_numpy(float)))
+    thr, err, cf, costs, ZS["ML-tree-b%d" % b] = test_costs(m.predict(va[cand].to_numpy(float)), m.predict(te[cand].to_numpy(float)))
     # quantum count at each target: Adv± of the tree's Boolean function at the operating threshold nearest the target error
     adv = []
     for t in TARGETS:
@@ -57,6 +61,7 @@ for b in range(1, 7):
     inputs = sorted({f for f, _ in bits})
     out["mltree"].append({"b": len(bits), "bits": [[f, float(x)] for f, x in bits], "inputs": inputs, "costs": costs, "adv": adv})
     print("tree b", len(bits), costs, adv, flush=True)
+np.savez_compressed(path[:-5] + "_z.npz", base_id=te["base_id"].to_numpy(), **ZS)
 json.dump(out, open(path + ".tmp", "w"))
 os.replace(path + ".tmp", path)
 print("saved", path, flush=True)

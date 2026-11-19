@@ -22,7 +22,7 @@ def part_graph(part, pairs):
     return {"ii": ii, "jj": jj, "kappa": pair_kappa(part, pp), "nb": neighbours(len(part), ii, jj)}
 
 
-def run_seed5(regions, pairs, seed, rels=(0.10, 0.20, 0.40)):
+def run_seed5(regions, pairs, seed, rels=(0.10, 0.20, 0.40), return_z=False):
     tr, va, te = (regions[regions["split"] == s].reset_index(drop=True) for s in ("train", "val", "test"))
     G = {k: part_graph(d, pairs) for k, d in (("tr", tr), ("va", va), ("te", te))}
     e = lambda d: d["E_c"].to_numpy(float)
@@ -63,7 +63,11 @@ def run_seed5(regions, pairs, seed, rels=(0.10, 0.20, 0.40)):
     for name, Z in Zs.items():
         err, cf = curve(Z, te, gt)
         costs[name] = [1.0 if np.isnan(v) else float(v) for v in (interp_cost_at_error(err, cf, t) for t in targets)]
-    return {"seed": seed, "targets": targets, "costs": costs}
+    res = {"seed": seed, "targets": targets, "costs": costs}
+    if return_z:
+        res["Z"] = {name: np.asarray(Z, dtype=bool) for name, Z in Zs.items()}
+        res["test_pairs"] = {k: G["te"][k] for k in ("ii", "jj", "kappa")}
+    return res
 
 
 def main():

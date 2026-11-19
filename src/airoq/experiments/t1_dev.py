@@ -13,7 +13,7 @@ from airoq.spv3.formula import truth_table
 from airoq.v4.ml4 import add_v4, fit_predict_plus4
 from airoq.v4.soft import o1_scores
 
-def run_seed(dev, cfg, cands, seed, n_jobs=1) -> dict:
+def run_seed(dev, cfg, cands, seed, n_jobs=1, return_z=False) -> dict:
     dev = add_v4(dev)
     tr, va, te = (dev[dev["split"] == s].reset_index(drop=True) for s in ("train", "val", "test"))
     prep = prepare3(tr, va, te, cfg, seed, n_jobs)
@@ -41,7 +41,10 @@ def run_seed(dev, cfg, cands, seed, n_jobs=1) -> dict:
         add("O1:" + k, o1_scores(c, V["sig"], V["sig"]), o1_scores(c, V["sig"], T["sig"]))
 
     costs = {name: cost_at_targets(*curve(Z, T["e_c"], T["n_sites"], T["cost"]), targets).tolist() for name, (Z, extra) in out.items()}
-    return {"seed": seed, "targets": targets, "costs": costs}
+    res = {"seed": seed, "targets": targets, "costs": costs}
+    if return_z:
+        res["Z"] = {name: np.asarray(Z, dtype=bool) for name, (Z, extra) in out.items()}
+    return res
 
 def main():
     parser = argparse.ArgumentParser()

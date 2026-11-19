@@ -14,7 +14,7 @@ import pandas as pd
 
 OUT = "data/v4/sdp_sample_dev.csv"
 COLS = ["mat_id", "frag_id", "n_sites", "e_sdp", "sdp_time", "sdp_status"]
-NEED_GB = {3: 0.5, 4: 1.0, 5: 2.5, 6: 11.0}  # measured peaks (D33) rounded up
+NEED_GB = {3: 0.5, 4: 1.0, 5: 2.5, 6: 8.5}  # measured peaks 1.9 GB (n = 5), 7.5 GB (n = 6), rounded up (D33)
 _last = [None]
 
 

@@ -1,0 +1,23 @@
+{
+ "rows": 15816,
+ "e_sdp_rows": 15816,
+ "status_counts": {
+  "optimal": 15799,
+  "optimal_inaccurate": 17
+ },
+ "all_rows": {
+  "n_rows": 15816,
+  "fires": 8368,
+  "coverage": 0.7858752817430503,
+  "violations": 0
+ },
+ "optimal_only": {
+  "n_rows": 15799,
+  "fires": 8358,
+  "coverage": 0.7857478612390711,
+  "violations": 0
+ },
+ "bound_above_E0": 0,
+ "inaccurate_bound_above_E0": 0,
+ "gate_pass": true
+}

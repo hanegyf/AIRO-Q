@@ -351,3 +351,7 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 
 ## D46 O10 gate (04:20 Nov 19)
 - ML* (CA5H+ family) depends on at least k = 31 of its 35 direct inputs (nonzero permutation importance on validation, base HGB of CA5H+, seeds 20261007 and 20261008; results/v4/gate_O10_dev.json, scripts/v4_o10_gate.py). The gate k > W(f) passes for any T2 SP champion with W(P) < 31; every ≤ 6-bit program measured so far has W(P) ≤ 3. The check is repeated against the chosen T2 champion's W(P) at the freeze. T2 stays testable through O10 even if O2 drops.
+
+## D47 O7 gate on all Dev-core rows: PASS (04:45 Nov 19)
+- 15,816 of 15,816 Dev-core regions solved (15,799 optimal, 17 optimal_inaccurate). Coverage 78.6% of non-critical regions, 0 violations, 0 bounds above E_ed, also for the 17 inaccurate rows (results/v4/gate_O7_dev_full.json, data/v4/sdp_dev_full.csv). O7 survives for T1 and T4.
+- Rule fixed now, before any held-out row: a region whose SDP status is not "optimal" does not fire the certificate (ub7 is set to +inf there), on development and held-out data alike.

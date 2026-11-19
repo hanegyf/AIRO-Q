@@ -262,3 +262,8 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 ## D31 User decision on O7 (2026-11-18, resume)
 - The user said to resume, and to run O7 with at most 4 processes for now, with the full pass later. Restarted: the inhibitor lock, Qwen v4w1-aug4 (attempt 1), Qwen v4w3-nb4 (attempt 2), and the O7 1,000-region stratified validation sample (4 processes, nice 19, 3 h timeout).
 - The O7 gate verdict comes from the sample (the coverage and violations of ACCEPTANCE_V4 section 9 on 1,000 regions). The full Dev-core pass (about 11 h on 20 cores) is deferred and not run without the user's go-ahead. If O7 passes on the sample, a router on O7 needs the full pass first, so O7 candidates stay out of the champion selection until then.
+
+## D32 Resumable jobs (user directive, 2026-11-18)
+- The user asked for the O7 time limit to be raised as far as is safe, and for every job to save results as it goes so that a crash can resume where it left off.
+- O7 sample: restarted as scripts/v4_sdp_sample.py with 4 processes, a 24 h timeout, and one append to data/v4/sdp_sample_dev.csv per finished base. On restart, finished regions are skipped (the sample is fixed by seed 20261007). The 3 h run had been going for a few minutes and saved nothing; it was stopped.
+- Policy for every later job: per-unit outputs (per base for data passes, per ML seed for development and held-out runs, one JSON file each); a restart skips units whose output exists; job logs use line-buffered output. Held-out evaluation stays single-shot per the freeze: a resumed held-out run may only complete missing seeds of the same commit, never redo finished ones.

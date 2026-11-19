@@ -71,6 +71,18 @@ def run_seed4(dev, cfg, cands, seed, n_jobs=1, return_z=False) -> dict:
     return res
 
 
+def load_dev4(data_path, sdp_path):
+    dev = pd.read_csv(data_path)
+    dev = dev.drop(columns=[c for c in ("e_sdp", "sdp_status") if c in dev.columns])  # augment4 leaves empty placeholders
+    sdp = pd.read_csv(sdp_path)
+    dev = dev.merge(sdp[["mat_id", "frag_id", "e_sdp", "sdp_status"]], on=["mat_id", "frag_id"], how="left")
+    if dev["e_sdp"].isna().any():
+        raise RuntimeError("missing e_sdp values after merging the sdp file")
+    bad = dev["sdp_status"] != "optimal"
+    dev.loc[bad, "e_sdp"] = dev.loc[bad, "E_uhf"] - 70000 * dev.loc[bad, "n_sites"]  # D47: such rows never certify
+    return dev
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", default="data/v4/dataset_default_aug4.csv.gz")
@@ -82,13 +94,7 @@ def main():
     args = parser.parse_args()
 
     cfg = load_config("configs/v3.yaml")
-    dev = pd.read_csv(args.data)
-    sdp = pd.read_csv(args.sdp)
-    dev = dev.merge(sdp[["mat_id", "frag_id", "e_sdp", "sdp_status"]], on=["mat_id", "frag_id"], how="left")
-    if dev["e_sdp"].isna().any():
-        raise RuntimeError("missing e_sdp values after merging the sdp file")
-    bad = dev["sdp_status"] != "optimal"
-    dev.loc[bad, "e_sdp"] = dev.loc[bad, "E_uhf"] - 70000 * dev.loc[bad, "n_sites"]  # D47: such rows never certify
+    dev = load_dev4(args.data, args.sdp)
     all_c = yaml.safe_load(open(args.cands))["candidates"]
     cands = {k: all_c[k] for k in ("T4a", "T4b", "T4c")}
 

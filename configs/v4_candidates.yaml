@@ -71,3 +71,15 @@ candidates:
       U: {signal: ub7, kind: side, q: [0.05, 0.1, 0.2, 0.3, 0.5], 'off': -.inf}
     order: []
     note: T4, O9 tiered certificates (O6 must-route, O7 safe-skip, ML score in between)
+  F14:
+    class: sp
+    names: [M, I, G, C, Tn]
+    tree: [and, Tn, [or, M, [and, I, [or, G, C]]]]
+    bits:
+      M: {signal: m, kind: primary}
+      I: {signal: i, kind: side, q: [0.5, 0.58, 0.66, 0.74, 0.82, 0.9], 'off': .inf}
+      G: {signal: g, kind: side, q: [0.5, 0.7, 0.9], 'off': .inf}
+      C: {signal: c, kind: side, q: [0.5, 0.7, 0.9], 'off': .inf}
+      Tn: {signal: tn, kind: side, q: [0.01, 0.02, 0.05, 0.1, 0.2, 0.3], 'off': -.inf}
+    order: []
+    note: copied unchanged from configs/v3_candidates.yaml (D51), physics only, exhaustively checkable (T3 candidate)

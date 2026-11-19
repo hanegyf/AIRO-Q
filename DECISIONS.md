@@ -274,3 +274,15 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - New scheduler (scripts/v4_sdp_sample.py): one task per region; a fixed memory budget = MemAvailable at start − 20 GB reserve (Ollama page cache plus desktop), each task charged its measured peak (8.5 GB for n = 6, 2.5 GB for n = 5); at most 4 six-site solves at once; up to 20 workers; one compiled problem per worker; results appended per region. First run: 37.2 GB budget, 4 six-site solves plus small regions in parallel, 10 regions saved in 20 s.
 - GPU: not used. The RTX 5070 has 8.1 GB, of which Qwen (Ollama) holds about 6.5 GB. No GPU library is installed (no cupy, torch or jax), and Clarabel and SCS are CPU builds. A GPU SDP path would need a new dependency and would have to evict Qwen from the GPU, which stops all coding work. Rejected for now; the user can ask for it.
 - Speed-up by symmetry instead: H conserves S_z and the PQG set is invariant under spin rotation, so the full SDP has a block-diagonal optimum. Splitting the PSD cones into spin blocks (D, Q: 15/36/15 for n = 6 instead of 66; G: 72/36/36 instead of 144) gives the same bound. Task v4w1-sdpblock, whose test requires equality with the full bound to 1e-5. Once it passes, the remaining sample regions switch to it, and rows already computed with the full solver are kept (same value). This is not a change to any pre-registered quantity.
+
+## D34 W1 viability verdicts (2026-11-18, Dev-core with v4 signals, data/v4/dataset_default_aug4.csv.gz; results/v4/gate_dI_dev.json, gate_cert_probe_dev.json, gate_O4_dev.json)
+- ΔI (partial Spearman with the CA5H+ residual per cost, controlling for its prediction per cost; 3,211 validation rows; ML seed 20261007; 95% cluster bootstrap over base_id, 1,000 replicates):
+  - O3: kf_c −0.000 [−0.039, 0.037], rmax_c −0.002, kf_j −0.011, rmax_j −0.012. Max |ΔI| 0.012 < 0.10: DROP.
+  - O5: p0 −0.061 [−0.091, −0.030], gap_clip +0.034 [0.000, 0.067] < 0.10: DROP. Its probe-cost ratio, median 5.7e-4, would have passed.
+  - O11: feedback evidence +0.029 [−0.011, 0.065] < 0.10: DROP.
+  - O6 (reported only, not a gate term): Krylov gain +0.006, sigma² −0.007.
+- O6 certificate: E_UHF − E_K ≥ 0.07·n fires on 1,100 regions, all of them critical: coverage 21.3% of 5,168 critical regions (≥ 20%), 0 violations; probe-cost ratio 1.3e-12 at P_mid. PASS.
+- O9 tiers (P_mid medians, without SDP until the O7 sample is done): UHF 1.31e-12, MP2 1.31e-12, Krylov 1.32e-12, phase estimation 5.7e-4; phase estimation over Krylov is far above 3x. PASS. Consequence for T4: the classical tiers are effectively free, so T4 differs from T1 only through the phase-estimation probe and the O6/O7 certificates.
+- O4: PASS (D29).
+- Pending: O7 (sample running, D33); O1, O2, O8, O10 (router-level gates, from the T1 development run).
+- Consequences: T1 keeps O1, O2, O7, O8 (O3 and O11 dropped). T4 keeps O6, O7, O8, O9 (O5 dropped). T5 keeps O4. T2 waits on O2 and O10.

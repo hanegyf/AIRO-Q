@@ -1,6 +1,6 @@
-# v4 checkpoint 2026-11-19 07:01:58 EST
+# v4 checkpoint 2026-11-19 07:13:26 EST
 
-battery 79% Not charging; reason: 07:05 final checkpoint before unplug
+battery 79% Not charging; reason: periodic
 
 - O7 sample rows: 999 of 999
 - O7 full Dev-core rows: 15816

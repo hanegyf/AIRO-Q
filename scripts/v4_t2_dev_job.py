@@ -23,6 +23,9 @@ os.makedirs("results/v4/t2_dev", exist_ok=True)
 if os.path.exists(path):
     sys.exit(0)
 dev = pd.read_csv("data/v4/dataset_default_aug4.csv.gz")
+c_, n_ = dev["quantum_cost"].to_numpy(float), dev["n_sites"].to_numpy(float)
+# the span-program bit signals (fixed ratios, no learned parameter) are ML inputs too, one query each, as the SP counts them (D48)
+dev = dev.assign(sig_m=dev["m_mp2"] / c_, sig_i=dev["spin_contamination"] * n_ / c_, sig_g=dev["g_spread"] / c_, sig_c=dev["corr_index"] * n_ / c_, sig_tn=dev["t_ub"] / c_)
 tr, va, te = (dev[dev["split"] == s].reset_index(drop=True) for s in ("train", "val", "test"))
 cand = [c for c in primitive_inputs(dev) if c not in EXCLUDE_T2]
 cv, ct = va["quantum_cost"].to_numpy(float), te["quantum_cost"].to_numpy(float)

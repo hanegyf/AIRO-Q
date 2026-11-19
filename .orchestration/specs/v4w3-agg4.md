@@ -31,6 +31,20 @@ def to_result(Z, extra, test, targets, area, seed, pairs=None, name="core") -> d
 ```
 extra is a dict router -> None or a (K, N) array of per-region read charges in quantum_cost units (missing keys mean None).
 </interface>
+<attempt_1_failure>
+Attempt 1 failed with "IndentationError: unexpected indent" at `U = (~z) * e` (line 12): the comment lines of the interface were joined wrongly. The loop body is:
+    for r in routers:
+        z = np.asarray(Z[r], bool)
+        x = 0.0 if extra.get(r) is None else np.asarray(extra[r], float)
+        U = (~z) * e
+        err_r = _sums(U, bidx, G)
+        if pairs is not None:
+            openp = ~(z[:, pairs["ii"]] & z[:, pairs["jj"]])
+            err_r = err_r + _sums(openp * pairs["kappa"], bidx[pairs["ii"]], G)
+        err.append(err_r)
+        cost.append(_sums(z * c + x, bidx, G))
+        cnt.append(_sums(z.astype(float), bidx, G))
+</attempt_1_failure>
 <tests>tests/test_v4_agg4.py (exists, do not edit). Acceptance command:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v4_agg4.py -q</tests>
 <constraints>numpy only. Do not edit tests or any other file. Work only inside the current directory with relative paths. Create NO other file anywhere, not even a temporary script; to check your work run only the acceptance command. Do not copy the spec comments into the code. Style: no section-header comments, no dashed comment lines, spaces around operators and after commas, one blank line after a function ends, no blank line after `def`. Under 45 lines.</constraints>

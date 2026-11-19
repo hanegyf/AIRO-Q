@@ -310,3 +310,8 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - The user asked to stop O7 after 20 more minutes (the laptop was not charging under the load) and to use the current results for now. Stopped with 186 of 999 regions saved (data/v4/sdp_sample_dev.csv, full PQG solver). The run resumes from that file later, with the block solver (D37).
 - Partial-sample gate (results/v4/gate_O7_dev_partial.json): 186/186 optimal; e_sdp > E_ED in 0 regions; the safe-skip certificate E_UHF − (e_sdp − 1e-4·n) ≤ 0.07·n fires on 98 regions, all non-critical: coverage 83.1% of 118 non-critical regions, 0 violations. Tightness: median (E_ED − e_sdp)/n = 0.0000, P90 0.018. Coverage by size: n = 3 59/62, n = 5 22/28, n = 6 17/28.
 - Verdict: O7 PASS (provisional). The sample is biased by the stop: no n = 4 rows, and n = 3 over-represented (122 of 186). The verdict becomes final when the 1,000-region sample is complete. As in D31, no O7 router enters champion selection before the full Dev-core pass (about 4 to 5 h with the block solver, D37), which needs the user's go-ahead.
+
+## D39 O8 gate: DROP (2026-11-18; D36 procedure; ML seed 20261007; results/v4/gate_O8_dev.json)
+- Test-row deferral rates: F0 64.7%, F3 65.8%, F3a 64.8%, F4 65.6%, F6k2 65.6%, F7 64.8% (above 60%). On the regions they do decide, their decisions are identical to ML* (same cost and error).
+- F1 (55.5%) and F14 (61.3%) defer within or near range but cost more than ML* on the decided set: F1 1.006e10 vs 9.988e9 (error 16.4 vs 17.9); F14 8.00e9 vs 7.81e9 (error 26.5 vs 30.2). This is a trade-off, not the required strict saving at no more error.
+- No candidate passes: O8 DROP. T1 keeps O2 (running) and O7 (provisional, D38); T4 keeps O6, O7 and O9.

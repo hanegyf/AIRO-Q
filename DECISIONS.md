@@ -337,3 +337,9 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - src/airoq/v4/verdict4.py applies the v3 rule (T1, T4, T5) with v4 parameter counting: CA6+4 is a stack and counts four parameters like CA6 and CA6+ (v3 D21); the v3 counter would have counted it as one. ML-k and ML-tree-b are cost-aware ML members.
 - T2 LOSS, "significantly cheaper": the one-sided upper 95% bootstrap bound of (C_m − C_SP)/C_SP is below 0 for some member with Q_m ≤ Q_SP. T2 point p-values use H0 (C_m − C_SP)/C_SP ≤ 0.005, floored at 1/(B+1).
 - T3: π at error 0.010 against the uncapped ML*; the upper bound is the 95th bootstrap percentile; p is the share of replicates with π ≥ 1.5%, floored at 1/(B+1).
+
+## D44 T4 runner details (recorded before any T4 number)
+- T4 signals: k6, ub7 as D41; the SDP tier price uses the frozen t_SDP(n) table of D42, not the per-region time.
+- Reads: READS in t4/charges.py; any other router reads UHF and MP2, except CU1 to CU3, CA1, CA3, CAS and Oracle, which read nothing. Feedback versions read what their base reads.
+- CA-ACQ4 (D41) always reads UHF and MP2 (its CA5H+-type model is built on UHF features). It then considers Krylov (k_gain, k_sigma2), SDP (ub7) and phase estimation (p0, gap_clip) in that order; the Hamiltonian-only features kf_c, rmax_c, kf_j and rmax_j are always present. The selection is per price pair.
+- Total cost at a target = routing cost fraction + the router's summed tier charges over test regions / the test route-everything cost; charges do not depend on decisions, so decisions are tuned without them.

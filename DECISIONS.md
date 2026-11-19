@@ -286,3 +286,10 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - O4: PASS (D29).
 - Pending: O7 (sample running, D33); O1, O2, O8, O10 (router-level gates, from the T1 development run).
 - Consequences: T1 keeps O1, O2, O7, O8 (O3 and O11 dropped). T4 keeps O6, O7, O8, O9 (O5 dropped). T5 keeps O4. T2 waits on O2 and O10.
+
+## D35 T1 development run: O1 gate and T3 development price (2026-11-18; 5 ML seeds 20261007 to 20261011; results/v4/t1_dev/seed_*.json, results/v4/t1_dev_summary.json)
+- O1 gate: the best amplitude router is O1:F3a, with mean d_rel vs CA6+ of +0.95% over A4. Other O1 variants run from +1.04% (O1:F11) to +13.5% (O1:F14). The gate needs ≤ 0.5%: O1 DROP.
+- The v4-informed ML routers are the strongest: CA5H+4 and CA6+4 at −0.21% vs CA6+ (identical, because the NNLS stack puts all weight on the CA5H+4 score). The oracle ranking is 0.75% below CA5H+4: the room left for any router.
+- Boolean span programs (context): best F11 at +1.26% vs CA5H+4; v3 pattern unchanged.
+- T3 development price at error 0.010: the best exhaustively checkable program is F14 (5 bits on m, i, g, c, tn; no ML score) at 0.5417, against ML* = CA5H+4 at 0.5197: π = +4.24% (per-seed +4.21% to +4.27%). The V1 to V4 programs do worse (V4 +5.9%). The pre-registered threshold is an upper bound ≤ 1.5%. Development expectation: T3 NOT SUPPORTED.
+- T1 candidates left: O2 (runner in progress), O7 (sample in progress), O8 (gate next).

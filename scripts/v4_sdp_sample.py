@@ -1,5 +1,6 @@
 # O7 viability job (D31, D32, D33): PQG SDP lower bound on a 1,000-region stratified validation sample of Dev-core.
-# usage: PYTHONPATH=src python scripts/v4_sdp_sample.py --max-workers 16 --max-big 4 --reserve-gb 8
+# usage: PYTHONPATH=src python scripts/v4_sdp_sample.py --max-workers 16 --max-big 4 --reserve-gb 8 [--scope sample|all]
+# --scope all: every Dev-core region into data/v4/sdp_dev_full.csv; rows already in the sample file are copied, not recomputed.
 # Resumable: one row is appended to data/v4/sdp_sample_dev.csv per finished region; regions already in the file are skipped.
 # Memory-aware admission: a region starts only when MemAvailable covers its measured peak (by size) plus a reserve,
 # and at most --max-big 6-site regions run at once. Each worker keeps one compiled cvxpy problem: the cache is cleared
@@ -12,7 +13,8 @@ from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 import numpy as np
 import pandas as pd
 
-OUT = "data/v4/sdp_sample_dev.csv"
+SAMPLE_OUT = "data/v4/sdp_sample_dev.csv"
+FULL_OUT = "data/v4/sdp_dev_full.csv"
 COLS = ["mat_id", "frag_id", "n_sites", "e_sdp", "sdp_time", "sdp_status"]
 NEED_GB = {3: 0.3, 4: 0.5, 5: 0.8, 6: 1.2}  # spin-block solver: 6-site peak 0.8 GB (D37); full solver needed 7.5 GB
 _last = [None]
@@ -56,8 +58,15 @@ def main():
     ap.add_argument("--max-workers", type=int, default=16)
     ap.add_argument("--max-big", type=int, default=4)
     ap.add_argument("--reserve-gb", type=float, default=8.0)
+    ap.add_argument("--scope", choices=["sample", "all"], default="sample")
     a = ap.parse_args()
     S = sample()
+    OUT = SAMPLE_OUT
+    if a.scope == "all":
+        OUT = FULL_OUT
+        S = pd.read_csv("data/processed/dataset_default_aug.csv.gz", usecols=["mat_id", "frag_id", "base_id", "system", "prototype", "n_sites", "N_el"])
+        if not os.path.exists(OUT) and os.path.exists(SAMPLE_OUT):
+            pd.read_csv(SAMPLE_OUT)[COLS].to_csv(OUT, index=False)  # seed the full file with the finished sample rows
     if os.path.exists(OUT):
         prev = pd.read_csv(OUT)
         done = set(zip(prev["mat_id"], prev["frag_id"]))

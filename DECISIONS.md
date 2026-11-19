@@ -315,3 +315,8 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - Test-row deferral rates: F0 64.7%, F3 65.8%, F3a 64.8%, F4 65.6%, F6k2 65.6%, F7 64.8% (above 60%). On the regions they do decide, their decisions are identical to ML* (same cost and error).
 - F1 (55.5%) and F14 (61.3%) defer within or near range but cost more than ML* on the decided set: F1 1.006e10 vs 9.988e9 (error 16.4 vs 17.9); F14 8.00e9 vs 7.81e9 (error 26.5 vs 30.2). This is a trade-off, not the required strict saving at no more error.
 - No candidate passes: O8 DROP. T1 keeps O2 (running) and O7 (provisional, D38); T4 keeps O6, O7 and O9.
+
+## D40 T2 input pool (recorded before any T2 number)
+- The T2 primitive-input pool is primitive_inputs(Dev-core v4) minus p0 and gap_sec: 62 inputs. p0 and gap_sec are ED-derived outputs of the dropped probe O5. As free primitive inputs they would give ML-k exact ground-state information that no router may read unpriced.
+- In T1, CA5H+4 keeps p0 and gap_clip as features, as pre-registered (ACCEPTANCE_V4 section 5). This can only strengthen the comparator. The v3 CA5H+, which lacks them, is reported in every T1 table, so a reader can see both.
+- T2 span-program side: the O2 learned programs (results/v4/o2_dev). Query count: W(P) of the learned program. Classical inputs: a bit on an ML score (r, q, u) costs all inputs of that model (ACCEPTANCE_V4 section 7), so only programs whose bits use fixed physics ratios (F14: m, i, g, c, tn = 7 distinct inputs) have a small classical input count.

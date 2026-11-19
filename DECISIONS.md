@@ -363,3 +363,9 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 
 ## D49 T4 dev run started (05:40 Nov 19)
 - t4_dev.py (Sonnet, after 2 Qwen failures) is merged. The augmented Dev-core file carries an empty e_sdp column (augment4 placeholder), so the runner's merge produced e_sdp_x and e_sdp_y. The dev run uses data/v4/dataset_default_aug4_t4in.csv.gz (the same file with that column dropped). Before any held-out run, main() is fixed to drop existing e_sdp and sdp_status columns before the merge (Qwen edit task).
+
+## D50 Development results at the 07:00 checkpoint (Nov 19)
+- O2 final (5 seeds): best λ = 0 candidate F0 is +1.09% against CA6+ (mean over A4); all candidates are above 0.5%. O2 is DROPPED.
+- T2 dev rerun with ratio signals available to ML (D48; results/v4/t2_dev): ML-k1 now selects sig_m. V2 (W(P) = √3) wins points 2 to 4 by point estimate: at error 0.010 it costs 0.5525, against 0.5590 for ML-k1 (+1.2%) and 0.5651 for ML-tree-b with Adv± ≤ √3. At error 0.005 it loses to ML-k1 (0.6744 against 0.6672). V1, V3 and V4 win no points: V3 and V4 have W ≥ 2, which admits ML-k2. V2 is the T2 development champion, 3 of 4 points by point estimate; the bootstrap p is not computed yet.
+- T4 dev (5 seeds; results/v4/t4_dev): CA-ACQ4 acquires Krylov and SDP (not phase estimation) at every price pair. The best SP, T4b, is +1.56% against CA-ACQ4 at all three prices: TIE or LOSS expected. Prices do not change the ordering (classical tiers cost about 1e-12 of a solve, as expected in FEASIBILITY_V4).
+- v4w3-t4load (the load_dev4 fix needed for held-out T4) failed Qwen twice on scope violations (CHANGES.md, test_import.py): escalate to Sonnet next session.

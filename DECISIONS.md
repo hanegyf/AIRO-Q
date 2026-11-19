@@ -332,3 +332,8 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - t_SDP(n) median wall times in seconds, measured on these rows with one thread per worker: n=3 1.50, n=4 0.68, n=5 7.11, n=6 42.0. This table is the O7 probe price of ACCEPTANCE_V4 section 6 and is frozen now, before any held-out row exists.
 - Per section 11, violations are recounted on all Dev-core rows when the full pass (data/v4/sdp_dev_full.csv) ends; any violation drops O7.
 - Checkpointing: scripts/v4_guard.sh commits outputs every 30 min and stops all jobs below 20% battery (user request, 00:10 Nov 19).
+
+## D43 Verdict module details (recorded before any held-out row)
+- src/airoq/v4/verdict4.py applies the v3 rule (T1, T4, T5) with v4 parameter counting: CA6+4 is a stack and counts four parameters like CA6 and CA6+ (v3 D21); the v3 counter would have counted it as one. ML-k and ML-tree-b are cost-aware ML members.
+- T2 LOSS, "significantly cheaper": the one-sided upper 95% bootstrap bound of (C_m − C_SP)/C_SP is below 0 for some member with Q_m ≤ Q_SP. T2 point p-values use H0 (C_m − C_SP)/C_SP ≤ 0.005, floored at 1/(B+1).
+- T3: π at error 0.010 against the uncapped ML*; the upper bound is the 95th bootstrap percentile; p is the share of replicates with π ≥ 1.5%, floored at 1/(B+1).

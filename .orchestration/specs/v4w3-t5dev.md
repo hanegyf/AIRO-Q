@@ -55,6 +55,22 @@ def main():
 ```
 End the file with `if __name__ == "__main__": main()`.
 </interface>
+<attempt_1_failure>
+Attempt 1 never created the file: "ModuleNotFoundError: No module named 'airoq.experiments.t5_dev'". Create src/airoq/experiments/t5_dev.py with the Write tool first, then run the acceptance command. It must start with exactly these imports:
+import argparse
+import json
+import numpy as np
+import pandas as pd
+from airo_qs.evaluation.protocol import interp_cost_at_error
+from airoq.evalx3.plus import fit_reg, oof_predict, predict_reg
+from airoq.experiments.gates4a import ml_star_predict
+from airoq.spv4.region_graph import cluster_route, region_graph_route
+from airoq.suite.direct import direct_features
+from airoq.t5.greedy5 import greedy_order, prefix_decisions, tune_prefix
+from airoq.t5.nb4 import fit_kappa, nb_gain_model, nb_gain_predict, pair_features, predict_kappa
+from airoq.t5.objective import coupled_curve, neighbours, pair_index, pair_kappa
+from airoq.t5.tune5 import apply_two5, tune_score5, tune_two5
+</attempt_1_failure>
 <tests>tests/test_v4_t5_dev.py (exists, do not edit). Acceptance command:
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v4_t5_dev.py -q</tests>
 <constraints>numpy, pandas, json, argparse plus the imports named above. Do not edit tests or any other file. Work only inside the current directory with relative paths. Create NO other file anywhere, not even a temporary script; to check your work run only the acceptance command. Do not copy the spec comments into the code. Style: no section-header comments, no dashed comment lines, spaces around operators and after commas, one blank line after a function ends, no blank line after `def`. Under 80 lines.</constraints>

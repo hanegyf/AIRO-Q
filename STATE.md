@@ -27,3 +27,7 @@ Updated 2026-11-18. v1 to v3 are closed negative results (docs/FINAL_REPORT_V3.m
 
 ## Qwen lessons (unchanged)
 - About half of single-file tasks pass first time. Tasks above about 80 lines, or needing a second file read, fail. Forbid scratch files. Merge only on status pass, with scripts/gate.sh for new files and scripts/gate_edit.sh for edits.
+
+## Crash and battery recovery (00:13 Nov 19)
+
+scripts/v4_guard.sh runs in the background: it commits a checkpoint every 30 min and, below 20% battery, checkpoints, stops all jobs and checkpoints again. The latest state and the exact resume commands are in results/v4/CHECKPOINT.md. Resume granularity: O7 per region, J1 per chunk, O2/T2/T1/T5 per seed, Qwen tasks per task (rerun with the same QWEN_ATTEMPT).

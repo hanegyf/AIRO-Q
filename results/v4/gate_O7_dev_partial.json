@@ -1,0 +1,16 @@
+{
+ "rows": 186,
+ "optimal": 186,
+ "by_n": {
+  "3": 122,
+  "5": 36,
+  "6": 28
+ },
+ "bound_above_E0": 0,
+ "non_critical": 118,
+ "fires": 98,
+ "coverage": 0.8305084745762712,
+ "violations": 0,
+ "gate_pass_on_partial_sample": true,
+ "median_gap_per_site": 2.9634061130915748e-09
+}

@@ -4,10 +4,10 @@ Updated 2026-11-19 05:00 EST. v1 to v3 are closed negative results (docs/FINAL_R
 
 ## Done
 - W0 planning (D26). W1 viability and W2 oracle/SP modules merged (see DECISIONS D27 to D41).
-- Gates. PASS: O4 (coupling share 0.734), O6 (Krylov, 21.3% of critical, 0 violations), O7 (all 15,816 Dev-core rows: 78.6% of non-critical, 0 violations, D47), O9 (tiers), O10 (k = 31 inputs, D46). DROP: O1, O3, O5, O8, O11. O2: provisional FAIL on 2 seeds (+1.12% vs CA6+ at best, D45), 3 seeds running.
+- Gates. PASS: O4 (coupling share 0.734), O6 (Krylov, 21.3% of critical, 0 violations), O7 (all 15,816 Dev-core rows: 78.6% of non-critical, 0 violations, D47), O9 (tiers), O10 (k = 31 inputs, D46). DROP: O1, O2 (+1.09% vs CA6+ at best, 5 seeds, D50), O3, O5, O8, O11.
 - Dev numbers: T1 best Boolean SP F11 +1.26% vs CA5H+4 (D35); T3 π = +4.24% (NOT SUPPORTED expected); T5 O4-cl +6.72% vs CA-NB4 (LOSS expected); T2: O2 candidates read the ML score r, so their count includes every model input (D45); T2 SP candidates without score bits are V1 to V4.
 - W3 harness merged: agg4 (Qwen), return_z in t1_dev/t5_dev (Sonnet, after 2 Qwen timeouts), t4/charges (Qwen), v4/verdict4 (Qwen, a2), ml4 feats4 (Qwen, a1r after an orchestrator test fix), t4/acq4 (Qwen).
-- Data: data/v4/sdp_dev_full.csv (e_sdp, all Dev-core rows), results/v4/t1_dev, t5_dev, t2_dev (5 seeds each), o2_dev (2 of 5).
+- Data: data/v4/sdp_dev_full.csv (e_sdp, all Dev-core rows), results/v4/t1_dev, t5_dev, t2_dev (rerun, D48), t2_dev_prim (first run), t4_dev, o2_dev (5 seeds each).
 
 ## Checkpoint 07:05 Nov 19 (laptop unplugged at 07:30; nothing is running)
 - All dev jobs finished and are committed: O2 (5 seeds, DROP), T2 rerun (5 seeds), T4 (5 seeds), O7 full pass, O10. No job is half-done, so nothing needs resuming.

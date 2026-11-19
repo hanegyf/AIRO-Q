@@ -43,3 +43,31 @@ candidates:
       C: {signal: c, kind: side, q: [0.5, 0.7, 0.9], 'off': .inf}
     order: []
     note: verifiable
+  T4a:
+    class: sp
+    names: [K, A]
+    tree: [or, K, A]
+    bits:
+      A: {signal: r, kind: primary}
+      K: {signal: k6, kind: side, q: [0.5, 0.7, 0.8, 0.9, 0.95], 'off': .inf}
+    order: []
+    note: T4, O6 must-route certificate bit (k6 = (E_UHF - E_K) / (0.07 n); the certificate is k6 >= 1)
+  T4b:
+    class: sp
+    names: [U, A]
+    tree: [and, U, A]
+    bits:
+      A: {signal: r, kind: primary}
+      U: {signal: ub7, kind: side, q: [0.05, 0.1, 0.2, 0.3, 0.5], 'off': -.inf}
+    order: []
+    note: T4, O7 safe-skip bit (ub7 = (E_UHF - e_sdp + 1e-4 n) / (0.07 n); skip is certified when ub7 <= 1)
+  T4c:
+    class: sp
+    names: [K, U, A]
+    tree: [or, K, [and, U, A]]
+    bits:
+      A: {signal: r, kind: primary}
+      K: {signal: k6, kind: side, q: [0.5, 0.7, 0.8, 0.9, 0.95], 'off': .inf}
+      U: {signal: ub7, kind: side, q: [0.05, 0.1, 0.2, 0.3, 0.5], 'off': -.inf}
+    order: []
+    note: T4, O9 tiered certificates (O6 must-route, O7 safe-skip, ML score in between)

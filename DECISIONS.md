@@ -326,3 +326,9 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - Charges (src/airoq/t4/charges.py): each router pays, for every test region, each tier it reads (READS table), at each price pair, in execution units. CA5H+4 pays the phase-estimation tier, because it reads p0 and gap (O5's probe outputs).
 - ML pool for T4: CAS (no reads), CA5H+, CA6+, CA5H+4, CA6+4, CA-ALL4 (CA5H+4 plus k6 and ub7 as features, reading all tiers), and CA-ACQ4.
 - CA-ACQ4 interpretation, the tier-level form of ACCEPTANCE_V4 section 5. Tiers are considered in the order UHF, MP2, Krylov, SDP, phase estimation. A tier is read for all regions when its estimated reduction in validation routing cost at error 0.010 (CA5H+-type model with and without the tier's features) exceeds its mean validation charge. Per-region acquisition is not used: with every classical tier at about 1e-12 of a solve, the per-region and tier-level rules agree on the classical tiers, and only the phase-estimation decision is non-trivial.
+
+## D42 O7 gate on the full 1,000-region sample (00:25 Nov 19)
+- 999 of 999 sample regions solved, all optimal (spin-block solver, D37). Coverage 77.8% of the 657 non-critical regions, 0 violations, 0 bounds above E_ed; median E_ed − E_sdp is 0.0088 per site. The sample gate passes (results/v4/gate_O7_dev_sample.json; it replaces the provisional D38 numbers).
+- t_SDP(n) median wall times in seconds, measured on these rows with one thread per worker: n=3 1.50, n=4 0.68, n=5 7.11, n=6 42.0. This table is the O7 probe price of ACCEPTANCE_V4 section 6 and is frozen now, before any held-out row exists.
+- Per section 11, violations are recounted on all Dev-core rows when the full pass (data/v4/sdp_dev_full.csv) ends; any violation drops O7.
+- Checkpointing: scripts/v4_guard.sh commits outputs every 30 min and stops all jobs below 20% battery (user request, 00:10 Nov 19).

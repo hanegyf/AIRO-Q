@@ -1,0 +1,26 @@
+{
+ "n_rows": 999,
+ "fires": 511,
+ "coverage": 0.7777777777777778,
+ "violations": 0,
+ "rows": 999,
+ "optimal": 999,
+ "by_n": {
+  "3": 122,
+  "4": 298,
+  "5": 352,
+  "6": 227
+ },
+ "bound_above_E0": 0,
+ "e0_col": "E_ed",
+ "non_critical": 657,
+ "median_gap_per_site": 0.008826145610959202,
+ "t_sdp_median_s": {
+  "3": 1.504,
+  "4": 0.675,
+  "5": 7.108,
+  "6": 42.021
+ },
+ "gate_pass_on_sample": true,
+ "note": "sample gate (ACCEPTANCE_V4 s.11); violations are recounted on all Dev-core rows when the full pass ends"
+}

@@ -1,0 +1,28 @@
+........................................................................ [ 21%]
+........................................................................ [ 43%]
+........................................................................ [ 65%]
+........................................................................ [ 86%]
+............................................                             [100%]
+=============================== warnings summary ===============================
+tests/test_augment.py: 48 warnings
+tests/test_data.py: 8 warnings
+tests/test_v4_augment4.py: 12 warnings
+tests/test_v4_pair_build.py: 38 warnings
+tests/test_v4_pairs.py: 78 warnings
+  /home/squid2010/Projects/airo-q-v2/.venv/lib/python3.14/site-packages/ase/atoms.py:432: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    a.shape = (-1,) + shape
+
+tests/test_dev_baseline.py::test_run_seed_shape_and_range
+tests/test_run_eval.py::test_run_setting_and_round_trip
+  /home/squid2010/Projects/airo-q-v2/.venv/lib/python3.14/site-packages/sklearn/ensemble/_forest.py:589: UserWarning: Some inputs do not have OOB scores. This probably means too few trees were used to compute any reliable OOB estimates.
+    warn(
+
+tests/test_v3_run_v3.py::test_build_cells_covers_every_area
+tests/test_v3_run_v3.py::test_build_cells_covers_every_area
+  /home/squid2010/Projects/airo-q-v2/src/airoq/evalx3/cells_core.py:11: RuntimeWarning: invalid value encountered in scalar divide
+    e0 = test["E_c"].sum() / test["n_sites"].sum()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+pytest exit=0

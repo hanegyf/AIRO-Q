@@ -1,11 +1,11 @@
-# v4 checkpoint 2026-11-19 19:45:34 EST
+# v4 checkpoint 2026-11-19 20:15:35 EST
 
 battery 80% Not charging; reason: periodic
 
 - O7 sample rows: 999 of 999
 - O7 full Dev-core rows: 15816
 - O2 seeds saved: 5
-- T2 seeds saved: 5
+- T2 seeds saved: 0
 
 ## Running when written
 ```

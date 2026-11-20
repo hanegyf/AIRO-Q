@@ -66,3 +66,16 @@ def test_t2_point_rule():
     Q0 = dict(Q, SPX=[0] * 4)
     r3 = t2_points(cells(cheap), "SPX", ["ML-k3", "ML-k1", "CA5H+4"], Q0, 200, 7)
     assert r3["won"] == [True] * 4 and r3["p_point"] == [0.0] * 4 and r3["p_area"] == 0.0
+
+
+def test_t2_rival_tolerance():
+    Q = {"SPX": [1 - 1e-9] * 4, "ML-k1": [1.0] * 4}
+    r = t2_points(cells(dict(BASE, **{"ML-k1": 0.8})), "SPX", ["ML-k1"], Q, 100, 7)
+    assert r["wins"] == 0 and r["loss"]
+
+
+def test_t3_ml_star_at_the_point():
+    sc = dict(BASE, **{"CA-X": np.array([1.3, 1.3, 0.8, 1.3, 1.3])})
+    assert evaluate4(cells(sc), "SPX", CANDS, 100, 7, k_cap=10 ** 9)["ml_star"] == "CA6+4"
+    t = t3_price(cells(sc), "SPX", CANDS, 100, 7)
+    assert t["ml_star"] == "CA-X" and t["pi"] > 0.05 and not t["supported"]

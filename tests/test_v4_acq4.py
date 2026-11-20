@@ -1,6 +1,6 @@
 import numpy as np
 
-from airoq.t4.acq4 import FREE4, T_SDP, TIERS_ACQ, acq_select, reads_of, t4_signals
+from airoq.t4.acq4 import FREE4, T_SDP, TIER_FEATS, TIERS_ACQ, acq_select, reads_of, t4_signals
 from airoq.t4.charges import TIERS
 from airoq.v4.ml4 import add_v4, fit_predict_plus4
 from v4_small import small_dev
@@ -27,6 +27,7 @@ def test_reads():
     assert reads_of("CA5H") == ["uhf", "mp2"] and reads_of("CA5H+-F") == ["uhf", "mp2"] and reads_of("F11") == ["uhf", "mp2"]
     assert reads_of("T4c") == ["uhf", "mp2", "krylov", "sdp"] and reads_of("CA-ALL4") == TIERS
     assert TIERS_ACQ == ["krylov", "sdp", "qpe"]
+    assert TIER_FEATS["krylov"] == ["k_gain", "k_sigma2", "k6"]
 
 
 def test_acq_select_extremes():

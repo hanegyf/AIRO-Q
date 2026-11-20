@@ -19,6 +19,9 @@ def test_signals():
     assert np.allclose(d["k6"], (d["E_uhf"] - d["e_k"]) / (0.07 * n))
     assert np.allclose(d["ub7"], (d["E_uhf"] - d["e_sdp"] + 1e-4 * n) / (0.07 * n))
     assert np.allclose(d["sdp_time"], [T_SDP[int(k)] for k in n])
+    c = d["quantum_cost"].to_numpy(float)
+    lb, ub = np.clip(d["E_uhf"] - d["e_k"], 0, None) / c, np.clip(d["E_uhf"] - d["e_sdp"], 0, None) / c
+    assert np.allclose(d["lb"], lb) and np.allclose(d["ub"], ub) and np.allclose(d["mid"], (lb + ub) / 2)
     assert T_SDP == {3: 1.504, 4: 0.675, 5: 7.108, 6: 42.021}
 
 
@@ -27,7 +30,7 @@ def test_reads():
     assert reads_of("CA5H") == ["uhf", "mp2"] and reads_of("CA5H+-F") == ["uhf", "mp2"] and reads_of("F11") == ["uhf", "mp2"]
     assert reads_of("T4c") == ["uhf", "mp2", "krylov", "sdp"] and reads_of("CA-ALL4") == TIERS
     assert TIERS_ACQ == ["krylov", "sdp", "qpe"]
-    assert TIER_FEATS["krylov"] == ["k_gain", "k_sigma2", "k6"]
+    assert TIER_FEATS["krylov"] == ["k_gain", "k_sigma2", "k6", "lb"] and TIER_FEATS["sdp"] == ["ub7", "ub", "mid"]
 
 
 def test_acq_select_extremes():

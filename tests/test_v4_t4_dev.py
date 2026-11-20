@@ -19,14 +19,14 @@ def dev_sdp(n_bases):
 
 def test_run_seed4():
     d = dev_sdp(60)
-    res = run_seed4(d, load_config("configs/v3.yaml"), {k: CANDS[k] for k in ("T4a", "T4b", "T4c")}, 20261007, return_z=True)
+    res = run_seed4(d, load_config("configs/v3.yaml"), {k: CANDS[k] for k in ("T4a", "T4b", "T4c", "B1", "B7")}, 20261007, return_z=True)
     assert res["targets"] == TARGETS4 == [0.010, 0.020] and res["prices"] == PRICES == ["P_lo", "P_mid", "P_hi"]
     te = t4_signals(d)
     te = te[te["split"] == "test"].reset_index(drop=True)
     tot = te["quantum_cost"].sum()
     for p in PRICES:
         c, rd = res["costs"][p], res["reads"][p]
-        for name in ("CA5H+", "CA6+", "CAS", "CU1", "CA5H+4", "CA6+4", "CA-ALL4", "CA-ACQ4", "T4a", "T4b", "T4c", "Oracle"):
+        for name in ("CA5H+", "CA6+", "CAS", "CU1", "CA5H+4", "CA6+4", "CA-ALL4", "CA-ACQ4", "T4a", "T4b", "T4c", "B1", "B7", "Oracle"):
             assert name in c and len(c[name]) == 2, name
         assert rd["CA-ACQ4"] == ["uhf", "mp2"] + res["acq"][p] and set(res["acq"][p]) <= {"krylov", "sdp", "qpe"}
         ch = tier_charges(te, p)

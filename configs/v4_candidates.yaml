@@ -83,3 +83,48 @@ candidates:
       Tn: {signal: tn, kind: side, q: [0.01, 0.02, 0.05, 0.1, 0.2, 0.3], 'off': -.inf}
     order: []
     note: copied unchanged from configs/v3_candidates.yaml (D51), physics only, exhaustively checkable (T3 candidate)
+  B0:
+    class: sp
+    names: [A]
+    tree: A
+    bits:
+      A: {signal: lb, kind: primary}
+    order: []
+    note: Krylov lower bound on E_c per cost, (E_UHF - E_K)/c (O6); no ML score (D54)
+  B1:
+    class: sp
+    names: [A]
+    tree: A
+    bits:
+      A: {signal: ub, kind: primary}
+    order: []
+    note: SDP upper bound on E_c per cost, (E_UHF - e_SDP)/c (O7); no ML score (D54)
+  B2:
+    class: sp
+    names: [A]
+    tree: A
+    bits:
+      A: {signal: mid, kind: primary}
+    order: []
+    note: midpoint of the Krylov and SDP bounds per cost (O6, O7); no ML score (D54)
+  B6:
+    class: sp
+    names: [A, B, M]
+    tree: [or, A, [and, B, M]]
+    bits:
+      A: {signal: ub, kind: primary}
+      B: {signal: ub, kind: side, q: [0.2, 0.4, 0.6, 0.8], 'off': -.inf}
+      M: {signal: m, kind: side, q: [0.5, 0.7, 0.8, 0.9, 0.95], 'off': .inf}
+    order: []
+    note: SDP bound with an MP2 side bit; no ML score (D54)
+  B7:
+    class: sp
+    names: [A, B, M, I]
+    tree: [or, A, [and, B, [or, M, I]]]
+    bits:
+      A: {signal: ub, kind: primary}
+      B: {signal: ub, kind: side, q: [0.2, 0.4, 0.6, 0.8], 'off': -.inf}
+      M: {signal: m, kind: side, q: [0.5, 0.7, 0.8, 0.9, 0.95], 'off': .inf}
+      I: {signal: i, kind: side, q: [0.5, 0.7, 0.8, 0.9, 0.95], 'off': .inf}
+    order: []
+    note: SDP bound with MP2 and spin-contamination side bits; no ML score (D54)

@@ -152,7 +152,8 @@ def report(a, paths):
         json.dump(champs, open(champs_f, "w"), indent=1)
     else:
         champs = json.load(open(champs_f))  # frozen at the FREEZE v4 commit; never re-picked after it
-    members = [n for n in Q if n not in T2_CANDS]
+    # only members with Q_m <= Q_SP at some point can be rivals; the others never enter the T2 rule (speed only, same result)
+    members = [n for n in Q if n not in T2_CANDS and "T2" in champs and min(np.array(Q[n]) - np.array(Q[champs["T2"]])) <= 1e-6]
     rep = verdicts(data, champs, CANDS, Q, members, a.n_boot, 778)
     rep["champions"], rep["seeds"], rep["t2_Q"] = champs, seeds, Q
     json.dump(rep, open(f"{out}/verdicts.json", "w"), indent=1)

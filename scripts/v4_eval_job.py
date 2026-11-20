@@ -141,7 +141,7 @@ def report(a, paths):
         rs, Q = t2_cells(out, t2dir, seeds, test_frame(core_frame(paths)))
         data["T2"] = {"core": rs}
     champs_f = "results/v4/eval_dev/champions.json"
-    frozen = "FREEZE v4" in open("DECISIONS.md").read()
+    frozen = any(l.startswith("## FREEZE v4") for l in open("DECISIONS.md"))  # the freeze record is a heading
     if a.tag == "dev" and not frozen:
         champs = pick(data, Q)
         json.dump(champs, open(champs_f, "w"), indent=1)

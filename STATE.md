@@ -9,15 +9,15 @@ Updated 2026-11-19 05:00 EST. v1 to v3 are closed negative results (docs/FINAL_R
 - W3 harness merged: agg4 (Qwen), return_z in t1_dev/t5_dev (Sonnet, after 2 Qwen timeouts), t4/charges (Qwen), v4/verdict4 (Qwen, a2), ml4 feats4 (Qwen, a1r after an orchestrator test fix), t4/acq4 (Qwen).
 - Data: data/v4/sdp_dev_full.csv (e_sdp, all Dev-core rows), results/v4/t1_dev, t5_dev, t2_dev (rerun, D48), t2_dev_prim (first run), t4_dev, o2_dev (5 seeds each).
 
-## Checkpoint 07:05 Nov 19 (laptop unplugged at 07:30; nothing is running)
-- All dev jobs finished and are committed: O2 (5 seeds, DROP), T2 rerun (5 seeds), T4 (5 seeds), O7 full pass, O10. No job is half-done, so nothing needs resuming.
-- Dev summary (D50): T1 TIE/LOSS expected (F11 +1.26%); T2 dev champion V2 wins 3 of 4 points by point estimate (query model only); T3 π = +4.24% (NOT SUPPORTED expected); T4 T4b +1.56% vs CA-ACQ4; T5 O4-cl +6.72% vs CA-NB4.
+## FREEZE v4 (Nov 20): DECISIONS.md "## FREEZE v4", commit f0fd7d7, tag v4-freeze (frozen code bd4b08e, 332 tests pass)
+- Champions: T1 B1, T2 V1, T3 B6, T4 B2, T5 O4-cl. Dev expectation: T1, T2, T4, T5 LOSS; T3 SUPPORTED on dev (π +1.13%, upper 1.42%), about 35% on held-out data.
+- Work since 07:05 Nov 19: B0 to B7 bound programs (D53, D54), non-ML champion pools (user), T2 counting by stored columns (user, D52), three T2 fairness fixes (D55 raw bounds and c counted for ML, D56 the ML-1 family), two opus reviews (D52, D57).
 
 ## Next (resume here)
-1. Escalate v4w3-t4load to sonnet-implementer (prompt line "ESCALATION: v4w3-t4load"; results v4w3-t4load-a1 and -a2 are scope violations; spec .orchestration/specs/v4w3-t4load.md, test tests/test_v4_t4_load.py). Cherry-pick its commit.
-2. T2 dev bootstrap: a T2 dev job that stores decisions (ML-k, ML-tree-b and V2 with return_z) so that verdict4.t2_points can give dev p-values. Optional: the dev verdict tables for T1/T4/T5 via verdict4.evaluate4.
-3. W4: champion per test (section 3 rule) on dev; held-out driver (HO4-core: t1_dev.run_seed, t4_dev.run_seed4, T2 job, all with return_z, then agg4.to_result, verdict4, Holm; HO4-C: t5_dev.run_seed5); FREEZE v4 in DECISIONS before any held-out row; opus-reviewer batch review of W3 files (agg4, verdict4, charges, acq4, t4_dev, t1_dev/t5_dev return_z, ml4 feats4).
-4. W5: ask the user before J5 (HO4-core build + augmentation + SDP, seed 20261301; the SDP takes about 3.5 to 4.5 h at 17 workers) and J6 (HO4-C, seed 20261302).
+1. The user approves J5 and J6 (held-out builds). Nothing held-out exists yet.
+2. J5 HO4-core: build_dataset with configs/v4_ho_core.yaml, the v3 augmentation, the v4 augmentation (scripts/v4_augment_job.py), then the SDP pass on all rows (scripts/v4_sdp_sample.py needs data and output path arguments; the computation is unchanged).
+3. J6 HO4-C: build with configs/v4_ho_c4.yaml, pair solves, and the T5 signal columns, as for Dev-C4 (D29).
+4. Held-out evaluation, one time: scripts/v4_eval_job.py run --tag ho (5 seeds) with --ho-core, --ho-sdp, --ho-c4, --ho-pairs; the T2 job and the T2_SINGLE job in held-out mode (argv 4 and 6); then report --tag ho --t2 DIR. Then docs/FINAL_REPORT_V4.md and docs/BUSINESS_SCORECARD_V4.md.
 
 ## Risks
 - T4 may collapse to T1 (classical tiers cost about 1e-12 of a solve); T2 likely LOSS or TIE once score bits are counted; the HO4-core SDP pass is long.

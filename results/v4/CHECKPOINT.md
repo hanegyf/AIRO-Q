@@ -1,6 +1,6 @@
-# v4 checkpoint 2026-11-20 06:15:41 EST
+# v4 checkpoint 2026-11-20 07:32:40 EST
 
-battery 79% Not charging; reason: periodic
+battery 79% Not charging; reason: guard start
 
 - O7 sample rows: 999 of 999
 - O7 full Dev-core rows: 15816

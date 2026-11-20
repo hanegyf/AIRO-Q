@@ -393,3 +393,11 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - The user asked for SP candidates that read no ML score. Prototype: scripts/v4_proto_nonml.py, the same spv3 tune/decide as the runner, tuned on Dev val and scored on Dev test (no ML fitting, so no seed).
 - New primary signals from oracles that passed: UB = (E_UHF − e_SDP)/c, an upper bound on E_c (O7), and LB = (E_UHF − E_K)/c, a lower bound (O6). Single-signal rankings, mean over A4 against CA5H+4 (dev t1, 5 seeds): M/c +13.1%, LB +8.6%, UB +1.34%, MID = (LB + UB)/2 +1.17%, GEO +2.6%.
 - Programs: B1 [UB] +1.28%; B2 [MID] +1.11%; B3 or(K, UB) +1.37%; B4 and(U, UB) +1.79%; B5 or(K, and(U, MID)) +1.94%; B6 or(UB, and(UB', M)) +1.44%; B7 or(UB, and(UB', or(M, I))) +1.31% (+0.71% at error 0.010); B8 or(UB, and(UB', gap)) +1.42%; B9 or(MID, and(MID', chi)) +1.46%. On the same rows CA-ALL4 is −0.4% and the Oracle −0.75% against CA5H+4.
+
+## D54 Bound programs added; champion pools without ML-score programs (20:15 Nov 19; user decision; before the freeze)
+- User decision: span programs that read an ML score cannot beat the ML router that sees the same signals, so the champion pools hold only programs with no ML score bit. T4a, T4b, T4c and the v3 F programs that read r stay in the runs as context rows.
+- Added to configs/v4_candidates.yaml: B0 [LB], B1 [UB], B2 [MID], B6 or(UB, and(UB', M)), B7 or(UB, and(UB', or(M, I))) (dev numbers in D53). LB = (E_UHF − E_K)/c (O6), UB = (E_UHF − e_SDP)/c (O7), MID = (LB + UB)/2.
+- Pools: T1 = B0, B1, B2, B6, B7; T3 = V1 to V4, F14, B0, B1, B2, B6, B7; T4 = B0, B1, B2, B6, B7; T2 = V1 to V4, F14, B0, B1, B2; T5 unchanged.
+- Fairness (rule 4): lb, ub and mid are CA-ALL4 features and CA-ACQ4 tier features (Krylov: lb; SDP: ub, mid), and ML-k / ML-tree-b candidate inputs in T2. T4 charges B programs for the tiers they read (READS: B0 uhf, krylov; B1 uhf, sdp; B2 uhf, krylov, sdp; B6 and B7 uhf, mp2, sdp).
+- T2 counts: a bit reads its stored columns: m, i, g, c, tn 2; lb, ub 3; mid 4. The same counts apply to ML-k and ML-tree-b.
+- Development predictions, held-out (recorded before any held-out row): T1 LOSS 90%, TIE 10%; T2 TIE 70%, LOSS 25%, WIN 5%; T3 SUPPORTED 35%; T4 LOSS 85%, TIE 15%; T5 LOSS.

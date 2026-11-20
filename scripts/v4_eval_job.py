@@ -29,13 +29,13 @@ from airoq.v4.ml4 import V4_FEATS
 from airoq.v4.verdict4 import tables4
 
 CANDS = yaml.safe_load(open("configs/v4_candidates.yaml"))["candidates"]
-RUN_CANDS = ["V1", "V2", "V3", "V4", "T4a", "T4b", "T4c", "F14"]
-T1_CANDS = ["T4a", "T4b", "T4c"]  # SP routers whose oracles passed (O6, O7), D52
-T3_CANDS = ["V1", "V2", "V3", "V4", "F14"]  # exhaustively checkable: <= 6 bits, no ML score bit
-T4_CANDS = ["T4a", "T4b", "T4c"]
+RUN_CANDS = ["V1", "V2", "V3", "V4", "T4a", "T4b", "T4c", "F14", "B0", "B1", "B2", "B6", "B7"]
+T1_CANDS = ["B0", "B1", "B2", "B6", "B7"]  # no ML score bit; bound signals from O6 and O7, which passed (D54)
+T3_CANDS = ["V1", "V2", "V3", "V4", "F14", "B0", "B1", "B2", "B6", "B7"]  # exhaustively checkable: <= 6 bits, no ML score bit
+T4_CANDS = ["B0", "B1", "B2", "B6", "B7"]  # T4a to T4c read the ML score: context only (D54)
 T5_CANDS = ["O4-nb", "O4-cl"]
-T2_CANDS = ["V1", "V2", "V3", "V4", "F14"]
-RATIO_SIG = {"m", "i", "g", "c", "tn"}  # bits on a ratio of two stored columns cost 2 queries (D52)
+T2_CANDS = ["V1", "V2", "V3", "V4", "F14", "B0", "B1", "B2"]
+SIG_INPUTS = {"m": 2, "i": 2, "g": 2, "c": 2, "tn": 2, "lb": 3, "ub": 3, "mid": 4}  # stored columns a bit reads (D52, D54)
 DEV = {"core": "data/v4/dataset_default_aug4_t4in.csv.gz", "sdp": "data/v4/sdp_dev_full.csv", "c4": "data/processed/dataset_v4_c4dev.csv.gz",
        "pairs": "data/v4/pairs_v4_c4dev.csv.gz"}
 KEYS = ["core", "sdp", "c4", "pairs", "ho_core", "ho_sdp", "ho_c4", "ho_pairs", "t2"]
@@ -65,7 +65,7 @@ def c4_frames(paths):
 
 
 def q_mult(name):
-    return max(2 if b["signal"] in RATIO_SIG else 1 for b in CANDS[name]["bits"].values())
+    return max(SIG_INPUTS.get(b["signal"], 1) for b in CANDS[name]["bits"].values())
 
 
 def w_p(name):

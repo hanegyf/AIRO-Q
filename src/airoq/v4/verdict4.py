@@ -55,13 +55,16 @@ def evaluate4(cells, champion, cands, n_boot, boot_seed, k_cap=None) -> dict:
             "champion_metric": metric[i].tolist(), "ml_metric": metric[j].tolist(), "oracle_metric": metric[names.index("Oracle")].tolist() if "Oracle" in names else None}
 
 def t3_price(cells, champion, cands, n_boot, boot_seed, point=1, bound=0.015) -> dict:
-    e = evaluate4(cells, champion, cands, n_boot, boot_seed, k_cap=10 ** 9)
-    m = np.array(e["ml_metric"])
-    rel = e["boot"][:, point] / m[point]
-    pi = e["d"][point] / m[point]
+    names, metric, void = tables4(cells)
+    pool = [n for n in names if is_ml4(n, cands)]
+    ml_star = min(pool, key=lambda n: metric[names.index(n), point])  # strongest uncapped member at the test's point (D52)
+    m = metric[names.index(ml_star)]
+    d = metric[names.index(champion)] - m
+    rel = boot_d(cells, champion, ml_star, n_boot, boot_seed)[:, point] / m[point]
+    pi = d[point] / m[point]
     upper = float(np.percentile(rel, 95))
     p = max(float(np.mean(rel >= bound)), 1 / (n_boot + 1))
-    return {"ml_star": e["ml_star"], "pi": float(pi), "pi_all": (np.array(e["d"]) / m).tolist(), "upper95": upper, "p": p, "supported": bool(upper <= bound)}
+    return {"ml_star": ml_star, "pi": float(pi), "pi_all": (d / m).tolist(), "upper95": upper, "p": p, "supported": bool(upper <= bound)}
 
 def t2_points(cells, champion, members, Q, n_boot, boot_seed, tau=0.005) -> dict:
     names, metric, void = tables4(cells)
@@ -74,7 +77,7 @@ def t2_points(cells, champion, members, Q, n_boot, boot_seed, tau=0.005) -> dict
     cheaper = []
 
     for p in range(P):
-        rivals = [m for m in members if Q[m][p] <= Q[champion][p]]
+        rivals = [m for m in members if Q[m][p] <= Q[champion][p] + 1e-6]  # Adv± comes from an SDP (D52)
         reach = metric[i, p] < 1.0
         ok = all(metric[names.index(m), p] > (1 + tau) * metric[i, p] for m in rivals)
         won_point = bool(reach and ok)

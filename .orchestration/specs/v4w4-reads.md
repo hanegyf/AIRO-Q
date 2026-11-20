@@ -12,4 +12,5 @@ Change nothing else.</interface>
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v4_t4_charges.py -q</tests>
 <constraints>Do not edit tests or any other file.</constraints>
 <paths>Edit ONLY the RELATIVE path src/airoq/t4/charges.py inside your current directory. Never use a path that starts with /home. Create NO file at all: no test_import.py, no notes, no CHANGES.md, no scripts. Make the edit, run the acceptance command once, and finish.</paths>
+<attempt2>Attempt 1 was rejected because it created test_import.py. Do not create test_import.py or any other file. To check your work, run only the acceptance command.</attempt2>
 <stop_conditions>If line 8 is not as shown, stop and explain.</stop_conditions>

@@ -1,16 +1,2 @@
 saved results/v4/eval_dev/core_20261009.pkl
-Traceback (most recent call last):
-  File "/home/squid2010/Projects/airo-q-v2/scripts/v4_eval_job.py", line 161, in <module>
-    main()
-    ~~~~^^
-  File "/home/squid2010/Projects/airo-q-v2/scripts/v4_eval_job.py", line 157, in main
-    run(a, paths) if a.mode == "run" else report(a, paths)
-    ~~~^^^^^^^^^^
-  File "/home/squid2010/Projects/airo-q-v2/scripts/v4_eval_job.py", line 61, in run
-    t5 = to_result(res5["Z"], {}, te5, res5["targets"], "T5", a.seed, pairs=res5["test_pairs"])
-  File "/home/squid2010/Projects/airo-q-v2/src/airoq/v4/agg4.py", line 33, in to_result
-    "base_ids": bases, "err": np.stack(err), "cost": np.stack(cost), "cnt": np.stack(cnt), "atoms": np.bincount(bidx, weights=n, minlength=G),
-                              ~~~~~~~~^^^^^
-  File "/home/squid2010/Projects/airo-q-v2/.venv/lib/python3.14/site-packages/numpy/_core/shape_base.py", line 458, in stack
-    raise ValueError('all input arrays must have the same shape')
-ValueError: all input arrays must have the same shape
+saved results/v4/eval_dev/t5_20261009.pkl

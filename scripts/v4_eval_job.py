@@ -117,6 +117,11 @@ def t2_cells(out, t2dir, seeds, te):
         assert (ids.astype(str) == part["ids"].astype(str)).all(), "T2 and core test rows differ"
         Z = dict(part["Z_t2"])
         Z.update({k: z[k] for k in z.files if k not in ("base_id", "mat_id", "frag_id")})
+        z1 = np.load(f"{t2dir}/seed_{s}_single_z.npz", allow_pickle=True)  # ML-1:f family (D56)
+        assert (np.column_stack([z1["base_id"], z1["mat_id"], z1["frag_id"]]).astype(str) == part["ids"].astype(str)).all(), "ML-1 rows differ"
+        Z.update({k: z1[k] for k in z1.files if k not in ("base_id", "mat_id", "frag_id")})
+        for m in json.load(open(f"{t2dir}/seed_{s}_single.json"))["ml1"]:
+            acc.setdefault("ML-1:" + m["f"], []).append([float(m["q"])] * 4)
         rs.append(to_result(Z, {}, te, A4, "T2", s))
         for m in js["mlk"]:
             acc.setdefault("ML-k%d" % len(m["feats"]), []).append([float(m["q"])] * 4)
@@ -137,7 +142,7 @@ def report(a, paths):
         data["T5"] = {"core": [pickle.load(open(f"{out}/t5_{s}.pkl", "rb")) for s in seeds]}
     Q = {}
     t2dir = paths.get("t2") or ("results/v4/t2_dev" if a.tag == "dev" else None)
-    if t2dir and all(os.path.exists(f"{t2dir}/seed_{s}_z.npz") for s in seeds):
+    if t2dir and all(os.path.exists(f"{t2dir}/seed_{s}_z.npz") and os.path.exists(f"{t2dir}/seed_{s}_single_z.npz") for s in seeds):
         rs, Q = t2_cells(out, t2dir, seeds, test_frame(core_frame(paths)))
         data["T2"] = {"core": rs}
     champs_f = "results/v4/eval_dev/champions.json"

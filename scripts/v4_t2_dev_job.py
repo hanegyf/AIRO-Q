@@ -21,11 +21,12 @@ TARGETS = [0.005, 0.01, 0.02, 0.03]
 EXCLUDE_T2 = {"p0", "gap_sec"}  # ED-derived probe outputs of the dropped oracle O5: not free primitive inputs (D40)
 SIG_COLS = {"sig_m": ["m_mp2", "quantum_cost"], "sig_i": ["spin_contamination", "quantum_cost"], "sig_g": ["g_spread", "quantum_cost"],
             "sig_c": ["corr_index", "quantum_cost"], "sig_tn": ["t_ub", "quantum_cost"],  # a ratio bit reads 2 stored columns (D52)
-            "sig_lb": ["E_uhf", "e_k", "quantum_cost"], "sig_ub": ["E_uhf", "e_sdp", "quantum_cost"], "sig_mid": ["E_uhf", "e_k", "e_sdp", "quantum_cost"]}  # bound signals (D54)
+            "sig_lb": ["E_uhf", "e_k", "quantum_cost"], "sig_ub": ["E_uhf", "e_sdp", "quantum_cost"], "sig_mid": ["E_uhf", "e_k", "e_sdp", "quantum_cost"],  # bound signals (D54)
+            "raw_lb": ["E_uhf", "e_k"], "raw_ub": ["E_uhf", "e_sdp"], "raw_mid": ["E_uhf", "e_k", "e_sdp"]}  # raw bounds, not divided by c (D55)
 
 
 def n_cols(feats):
-    return len({c for f in feats for c in SIG_COLS.get(f, [f])})
+    return len({c for f in feats for c in SIG_COLS.get(f, [f])} | {"quantum_cost"})  # the cost-aware score reads c (D55)
 
 seed = int(sys.argv[1])
 data = sys.argv[2] if len(sys.argv) > 2 else "data/v4/dataset_default_aug4_t4in.csv.gz"
@@ -45,7 +46,8 @@ c_, n_ = dev["quantum_cost"].to_numpy(float), dev["n_sites"].to_numpy(float)
 # the span-program bit signals (fixed ratios, no learned parameter) are ML inputs too (D48); each reads 2 stored columns (D52)
 dev = dev.assign(sig_m=dev["m_mp2"] / c_, sig_i=dev["spin_contamination"] * n_ / c_, sig_g=dev["g_spread"] / c_, sig_c=dev["corr_index"] * n_ / c_, sig_tn=dev["t_ub"] / c_,
                  sig_lb=np.clip(dev["E_uhf"] - dev["e_k"], 0, None) / c_, sig_ub=np.clip(dev["E_uhf"] - dev["e_sdp"], 0, None) / c_)
-dev = dev.assign(sig_mid=(dev["sig_lb"] + dev["sig_ub"]) / 2)
+dev = dev.assign(sig_mid=(dev["sig_lb"] + dev["sig_ub"]) / 2, raw_lb=dev["sig_lb"] * c_, raw_ub=dev["sig_ub"] * c_)
+dev = dev.assign(raw_mid=(dev["raw_lb"] + dev["raw_ub"]) / 2)
 tr, va, te = (dev[dev["split"] == s].reset_index(drop=True) for s in ("train", "val", "test"))
 cand = [c for c in primitive_inputs(dev.select_dtypes(include="number")) if c not in EXCLUDE_T2]  # sdp_status is a string column
 cv, ct = va["quantum_cost"].to_numpy(float), te["quantum_cost"].to_numpy(float)

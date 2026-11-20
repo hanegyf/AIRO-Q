@@ -29,3 +29,9 @@ def test_reads_and_charge_matrix():
     M = charge_matrix(["uhf", "qpe"], ch, 3)
     assert M.shape == (3, 2) and np.allclose(M[0], ch["uhf"] + ch["qpe"]) and np.allclose(M[2], M[0])
     assert np.allclose(charge_matrix([], ch, 2), 0.0)
+
+
+def test_reads_of_bound_programs():
+    from airoq.t4.charges import READS
+    assert READS["B0"] == ["uhf", "krylov"] and READS["B1"] == ["uhf", "sdp"] and READS["B2"] == ["uhf", "krylov", "sdp"]
+    assert READS["B6"] == ["uhf", "mp2", "sdp"] and READS["B7"] == ["uhf", "mp2", "sdp"]

@@ -46,4 +46,17 @@ comparator = ml_star (or "-"); statistic = stat for T1/T4/T5, "wins/4" for T2 (f
 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -m pytest tests/test_v4_report4.py -q</tests>
 <constraints>No new dependencies. Do not edit tests or any other file. Style: spaces around operators and after commas; no section-header comments.</constraints>
 <paths>Create the file at the RELATIVE path src/airoq/v4/report4.py inside your current directory. Never use a path that starts with /home: a file written to the main tree is invisible to the tests and fails the task. Create NO other file: no notes, no CHANGES.md, no test_import.py, no scripts.</paths>
+<attempt2>Attempt 1 failed: `assert rep["T4"]["status"] == "LOSS" and rep["T4"]["points"] == 8 and rep["T4"]["p_holm"] is None` gave p_holm 0.0249, because it put every test into the Holm family. Only claiming tests enter the family:
+```python
+family = {}
+for t in ("T1", "T4", "T5"):
+    if t in rep and rep[t]["claim"]:
+        family[t] = rep[t]["p"]
+if "T2" in rep and rep["T2"]["claim"]:
+    family["T2"] = rep["T2"]["p_area"]
+if "T3" in rep and rep["T3"]["supported"]:
+    family["T3"] = rep["T3"]["p"]
+adj = holm(family)
+```
+Then rep[t]["p_holm"] = adj.get(t) (None for a test not in the family). Write the file only at the relative path src/airoq/v4/report4.py.</attempt2>
 <stop_conditions>If an imported function does not behave as described, stop and explain; do not improvise.</stop_conditions>

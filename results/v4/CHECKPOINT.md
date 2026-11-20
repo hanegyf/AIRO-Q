@@ -1,20 +1,14 @@
-# v4 checkpoint 2026-11-19 21:45:36 EST
+# v4 checkpoint 2026-11-19 22:15:37 EST
 
 battery 80% Not charging; reason: periodic
 
 - O7 sample rows: 999 of 999
 - O7 full Dev-core rows: 15816
 - O2 seeds saved: 5
-- T2 seeds saved: 5
+- T2 seeds saved: 10
 
 ## Running when written
 ```
-209783 /usr/bin/zsh -c source /home/squid2010/.claude/shell-snapshots/snapshot-zsh-1795131923018-33mubg.sh 2>/dev/null || true && \builtin s
-209789 .venv/bin/python scripts/v4_t2_dev_job.py 20261007
-209790 .venv/bin/python scripts/v4_t2_dev_job.py 20261008
-209791 .venv/bin/python scripts/v4_t2_dev_job.py 20261009
-209792 .venv/bin/python scripts/v4_t2_dev_job.py 20261010
-209793 .venv/bin/python scripts/v4_t2_dev_job.py 20261011
 ```
 
 ## Resume (each job skips finished units: O7 per region, O2 and T2 per seed)

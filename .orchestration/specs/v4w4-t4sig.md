@@ -22,4 +22,5 @@ Change nothing else.</interface>
 The first test runs the T4 runner on a small data set and takes several minutes; run it once.</tests>
 <constraints>Do not edit tests or any other file.</constraints>
 <paths>Edit ONLY the RELATIVE path src/airoq/experiments/t4_dev.py inside your current directory. Never use a path that starts with /home. Create NO file at all: no test_import.py, no notes, no CHANGES.md, no scripts.</paths>
+<attempt2>Attempt 1 was rejected because it created CHANGES.md. Do not create CHANGES.md, test_import.py or any other file. Make the two edits, run the acceptance command once, and finish.</attempt2>
 <stop_conditions>If the lines shown do not exist as shown, stop and explain.</stop_conditions>

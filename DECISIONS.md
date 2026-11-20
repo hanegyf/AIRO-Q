@@ -374,3 +374,17 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - scripts/v4_eval_job.py runs the same code on development data (champions by the section 4 rule, development expectation) and later on held-out data. Per seed it runs run_seed4 (all routers, return_z), builds T1 (A4, no charges) and T4 (A2 × 3 prices, tier charges) with v4/ho_core, and T5 with run_seed5 and agg4 (pairs included). T2 joins the SP decisions with the ML-k and ML-tree-b decisions saved by the T2 job (same test rows, checked by base_id). Verdicts and Holm come from v4/report4 (10,000 replicates, boot seed 778).
 - Candidates (configs/v4_candidates.yaml): T1 = V1 to V4, T4a to T4c and F14; T3 = the exhaustively checkable ones, V1 to V4 and F14 (no ML score bit); T4 = T4a to T4c; T5 = O4-nb, O4-cl; T2 = V1 to V4 and F14. F14 is copied unchanged from the v3 catalogue (it was the T3 development champion in D35).
 - T2 quantum counts: SP = Adv± of the formula (V1 1, V2 √3, V3 2, V4 √5, F14 √5); ML-k = k; ML-tree-b = the stored Adv± per point (mean over seeds); CA5H+4 = its number of primitive inputs.
+
+## D52 Review of W3/W4 (opus-reviewer, REQUEST CHANGES) and the user's T2 counting decision (19:50 Nov 19, before the freeze)
+- User decision (T2, section 7): a bit on a ratio of two stored quantities costs 2 primitive queries. It supersedes the 1-per-bit count of D48. SP count = W(P) × the largest per-bit input count (2 for the V1 to V4 and F14 ratio bits). ML-k count = the number of distinct stored columns its features read (sig_m = M and c, and so on). ML-tree-b count = Adv± × the largest per-bit input count of its bits. The 1-per-bit count is reported as context only.
+- Fixes, all before the freeze:
+  1. Held-out mode. Models are fitted and tuned on development train and val rows only; every held-out row is a test row (section 2). The drivers concatenate the Dev train and val rows with the held-out rows relabelled split = "test", and assert that the two sets share no base_id.
+  2. T5 ragged operating grids (Oracle has 201 points, the others 13): the driver pads each router's decisions to the largest K by repeating its last row, which leaves the interpolated metric unchanged.
+  3. T2 rival test: Q_m ≤ Q_SP + 1e-6 (Adv± comes from an SDP).
+  4. The T2 job tunes on the 17-value eps grid of configs/v3.yaml (it had a 16-value list without 0.005). The ML-tree Adv± operating point is chosen on the validation curve.
+  5. Alignment is checked on (mat_id, frag_id), not only on base_id; the SDP merge asserts unique keys and an unchanged row count; sdp_time is asserted finite.
+  6. T3: ML* is the strongest uncapped cost-aware member at error 0.010 (the test's point), not over all of A4.
+  7. CA-ACQ4's Krylov tier features gain k6 (rule 4: every SP signal is an ML feature).
+  8. Champion pick: mean over non-void points; the dev report refuses to overwrite champions.json after the freeze; CA5H+4's T2 count is its own input count.
+  9. T1 candidates are restricted to routers whose oracles passed: T4a (O6), T4b (O7), T4c (O6 and O7). The physics-only programs (no v4 oracle) stay in T2 and T3, which section 4 allows.
+- Kept as is and documented: the bootstrap ratio uses the point-estimate denominator (v3 rule, D43).

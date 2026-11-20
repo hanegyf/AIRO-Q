@@ -427,3 +427,17 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
   - The T2 Q of ML-k and ML-1 members is the mean over seeds.
   - The operating grid is the 17-value eps grid of configs/v3.yaml (ACCEPTANCE_V4 section 3 says 16).
   - π for the best ML-tree-b (T3 context row) is not computed.
+
+## FREEZE v4 (Nov 20, before any held-out row exists)
+- Frozen code, configs and report code: commit bd4b08e (scripts/v4_eval_job.py, scripts/v4_t2_dev_job.py, src/airoq/, configs/v4_candidates.yaml, configs/v3.yaml eps grid). Tests: 332 passed, pytest exit 0 (results/v4/pytest_prefreeze.log). This entry is added in the next commit with no other change.
+- Champions (results/v4/eval_dev/champions.json, section 4 rule on Dev test rows): T1 B1 [UB]; T2 V1; T3 B6 or(UB, and(UB', M)); T4 B2 [MID]; T5 O4-cl.
+- Comparator suite: as D41, D52, D54 to D56. CA-ALL4 (with k6, ub7, lb, ub, mid and the raw bounds), CA-ACQ4, CA5H+4, CA6+4, the v3 suite, CA-NB4 (T5), and for T2 ML-k (k = 1 to 12), ML-1:f (every single input), ML-tree-b (b ≤ 6) and CA5H+4. ML* is chosen mechanically on the held-out run.
+- Grids, prices and seeds: the 17-value eps grid of configs/v3.yaml; A4, A2, R3; P_lo, P_mid, P_hi (ACCEPTANCE_V4 section 6); t_SDP(n) table (D42); ML seeds 20261007 to 20261011; bootstrap 10,000 replicates, seed 778; Holm at 0.05. Held-out: HO4-core seed 20261301 (configs/v4_ho_core.yaml, 1,000 bases), HO4-C seed 20261302 (configs/v4_ho_c4.yaml, 300 bases).
+- T2 counting (user decision, D52; extended in D54 and D55): a bit reads its stored columns; ML counts include c.
+- Development expectation (results/v4/eval_dev/verdicts.json):
+  - T1 LOSS: B1 +1.74% [1.46, 2.09] vs CA-ALL4. Held-out: LOSS about 90%.
+  - T2 LOSS: V1 0 of 4 points. Held-out: LOSS or TIE.
+  - T3 SUPPORTED on dev: π = +1.13% vs CA-ALL4 at 0.010, upper 95% 1.42%, p = 0.018. Held-out: SUPPORTED about 35%, because B6 was picked among 10 candidates on the same dev rows.
+  - T4 LOSS: B2 +1.57% vs CA-ACQ4. Held-out: LOSS about 85%.
+  - T5 LOSS: O4-cl +6.72% vs CA-NB4. Held-out: LOSS.
+- After this entry: no change to a champion, comparator, grid, price, seed, tolerance or code path of the evaluation. The held-out builds (J5, J6) wait for the user's approval.

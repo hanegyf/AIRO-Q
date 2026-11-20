@@ -20,7 +20,6 @@ from airoq.experiments.t5_dev import run_seed5
 from airoq.spv3.formula import truth_table
 from airoq.v4.agg4 import to_result
 from airoq.v4.ho_core import A4, core_results, test_frame
-from airoq.v4.report4 import markdown, verdicts
 
 CANDS = yaml.safe_load(open("configs/v4_candidates.yaml"))["candidates"]
 SEEDS = [20261007, 20261008, 20261009, 20261010, 20261011]
@@ -85,6 +84,7 @@ def t2_cells(out, paths, seeds):
 
 
 def report(a, paths):
+    from airoq.v4.report4 import markdown, verdicts  # imported here so that the run phase does not need it
     out = f"results/v4/eval_{a.tag}"
     seeds = sorted(int(f.split("_")[-1][:-4]) for f in glob.glob(f"{out}/core_*.pkl"))
     parts = [pickle.load(open(f"{out}/core_{s}.pkl", "rb")) for s in seeds]

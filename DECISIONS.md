@@ -388,3 +388,8 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
   8. Champion pick: mean over non-void points; the dev report refuses to overwrite champions.json after the freeze; CA5H+4's T2 count is its own input count.
   9. T1 candidates are restricted to routers whose oracles passed: T4a (O6), T4b (O7), T4c (O6 and O7). The physics-only programs (no v4 oracle) stay in T2 and T3, which section 4 allows.
 - Kept as is and documented: the bootstrap ratio uses the point-estimate denominator (v3 rule, D43).
+
+## D53 Non-ML span programs: development exploration (20:30 Nov 19; dev rows only; no candidate added yet)
+- The user asked for SP candidates that read no ML score. Prototype: scripts/v4_proto_nonml.py, the same spv3 tune/decide as the runner, tuned on Dev val and scored on Dev test (no ML fitting, so no seed).
+- New primary signals from oracles that passed: UB = (E_UHF − e_SDP)/c, an upper bound on E_c (O7), and LB = (E_UHF − E_K)/c, a lower bound (O6). Single-signal rankings, mean over A4 against CA5H+4 (dev t1, 5 seeds): M/c +13.1%, LB +8.6%, UB +1.34%, MID = (LB + UB)/2 +1.17%, GEO +2.6%.
+- Programs: B1 [UB] +1.28%; B2 [MID] +1.11%; B3 or(K, UB) +1.37%; B4 and(U, UB) +1.79%; B5 or(K, and(U, MID)) +1.94%; B6 or(UB, and(UB', M)) +1.44%; B7 or(UB, and(UB', or(M, I))) +1.31% (+0.71% at error 0.010); B8 or(UB, and(UB', gap)) +1.42%; B9 or(MID, and(MID', chi)) +1.46%. On the same rows CA-ALL4 is −0.4% and the Oracle −0.75% against CA5H+4.

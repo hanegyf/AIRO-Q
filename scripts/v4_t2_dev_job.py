@@ -47,7 +47,7 @@ dev = dev.assign(sig_m=dev["m_mp2"] / c_, sig_i=dev["spin_contamination"] * n_ /
                  sig_lb=np.clip(dev["E_uhf"] - dev["e_k"], 0, None) / c_, sig_ub=np.clip(dev["E_uhf"] - dev["e_sdp"], 0, None) / c_)
 dev = dev.assign(sig_mid=(dev["sig_lb"] + dev["sig_ub"]) / 2)
 tr, va, te = (dev[dev["split"] == s].reset_index(drop=True) for s in ("train", "val", "test"))
-cand = [c for c in primitive_inputs(dev) if c not in EXCLUDE_T2]
+cand = [c for c in primitive_inputs(dev.select_dtypes(include="number")) if c not in EXCLUDE_T2]  # sdp_status is a string column
 cv, ct = va["quantum_cost"].to_numpy(float), te["quantum_cost"].to_numpy(float)
 err_w, cost_w = va["E_c"].to_numpy(float) / va["n_sites"].sum(), cv / cv.sum()
 

@@ -5,7 +5,8 @@ from airoq.v4.cost4 import PRICE_PAIRS, cpu_dollars, krylov_core_s, mp2_core_s, 
 TIERS = ["uhf", "mp2", "krylov", "sdp", "qpe"]
 READS = {"CAS": [], "CU1": [], "CA5H+": ["uhf", "mp2"], "CA6+": ["uhf", "mp2"], "CA5H+4": ["uhf", "mp2", "krylov", "qpe"],
          "CA6+4": ["uhf", "mp2", "krylov", "qpe"], "CA-ALL4": ["uhf", "mp2", "krylov", "sdp", "qpe"],
-         "T4a": ["uhf", "mp2", "krylov"], "T4b": ["uhf", "mp2", "sdp"], "T4c": ["uhf", "mp2", "krylov", "sdp"]}
+         "T4a": ["uhf", "mp2", "krylov"], "T4b": ["uhf", "mp2", "sdp"], "T4c": ["uhf", "mp2", "krylov", "sdp"],
+         "B0": ["uhf", "krylov"], "B1": ["uhf", "sdp"], "B2": ["uhf", "krylov", "sdp"], "B6": ["uhf", "mp2", "sdp"], "B7": ["uhf", "mp2", "sdp"]}
 
 def sectors(df):
     # parse sector_uhf strings "(a, b)" into two int arrays Na, Nb: s.strip("()").split(",")

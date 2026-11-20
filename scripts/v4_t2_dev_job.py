@@ -32,7 +32,8 @@ seed = int(sys.argv[1])
 data = sys.argv[2] if len(sys.argv) > 2 else "data/v4/dataset_default_aug4_t4in.csv.gz"
 sdp = sys.argv[5] if len(sys.argv) > 5 else "data/v4/sdp_dev_full.csv"
 outdir = sys.argv[3] if len(sys.argv) > 3 else "results/v4/t2_dev"
-path = os.path.join(outdir, "seed_%d.json" % seed)
+SINGLE = os.environ.get("T2_SINGLE") == "1"  # ML-1:f family, one model per single input (D56)
+path = os.path.join(outdir, ("seed_%d_single.json" if SINGLE else "seed_%d.json") % seed)
 os.makedirs(outdir, exist_ok=True)
 if os.path.exists(path) and os.path.exists(path[:-5] + "_z.npz"):
     sys.exit(0)
@@ -63,6 +64,17 @@ def test_costs(sv, st):
 
 
 ZS = {}
+if SINGLE:
+    out = {"seed": seed, "targets": TARGETS, "ml1": []}
+    for f in cand:
+        m = fit_reg(tr, [f], "hgb", seed)
+        _, _, _, costs, ZS["ML-1:" + f] = test_costs(predict_reg(m, va, [f]) / cv, predict_reg(m, te, [f]) / ct)
+        out["ml1"].append({"f": f, "q": n_cols([f]), "costs": costs})
+        print("ml1", f, costs, flush=True)
+    np.savez_compressed(path[:-5] + "_z.npz", base_id=te["base_id"].to_numpy(), mat_id=te["mat_id"].to_numpy(), frag_id=te["frag_id"].to_numpy(), **ZS)
+    json.dump(out, open(path + ".tmp", "w"))
+    os.replace(path + ".tmp", path)
+    sys.exit(0)
 out = {"seed": seed, "targets": TARGETS, "n_candidates": len(cand), "mlk": [], "mltree": []}
 for p in forward_select(tr, va, cand, 12, seed, 0.010):
     m = fit_reg(tr, p["feats"], "hgb", seed)

@@ -41,10 +41,19 @@ DEV = {"core": "data/v4/dataset_default_aug4_t4in.csv.gz", "sdp": "data/v4/sdp_d
 KEYS = ["core", "sdp", "c4", "pairs", "ho_core", "ho_sdp", "ho_c4", "ho_pairs", "t2"]
 
 
+def relabel_ho(df):
+    # dev and held-out builds both count materials and bases from 0 (b0000v0, base 0): give held-out rows their own ids (review, D57)
+    df = df.assign(mat_id="h" + df["mat_id"].astype(str))
+    return df.assign(base_id=df["base_id"] + 10 ** 6) if "base_id" in df.columns else df
+
+
 def join_ho(dev, ho):
     dev = dev[dev["split"].isin(["train", "val"])]
+    ho = relabel_ho(ho)
     assert not set(dev["mat_id"]) & set(ho["mat_id"]), "held-out materials overlap development"
-    return pd.concat([dev, ho.assign(split="test")[[c for c in dev.columns if c in ho.columns]]], ignore_index=True)
+    assert not set(dev["base_id"]) & set(ho["base_id"]), "held-out bases overlap development"
+    assert set(dev.columns) - {"split"} <= set(ho.columns), "held-out rows lack a development column"
+    return pd.concat([dev, ho.assign(split="test")[list(dev.columns)]], ignore_index=True)
 
 
 def core_frame(paths):
@@ -60,7 +69,7 @@ def c4_frames(paths):
     r, p = pd.read_csv(paths["c4"]), pd.read_csv(paths["pairs"])
     if paths.get("ho_c4"):
         r = join_ho(r, pd.read_csv(paths["ho_c4"]))
-        p = pd.concat([p, pd.read_csv(paths["ho_pairs"])], ignore_index=True)
+        p = pd.concat([p, relabel_ho(pd.read_csv(paths["ho_pairs"]))], ignore_index=True)
     return r, p
 
 
@@ -140,11 +149,18 @@ def report(a, paths):
     data = {"T1": {"core": [p["T1"] for p in parts]}, "T4": {pr: [p["T4"][pr] for p in parts] for pr in parts[0]["T4"]}}
     if all(os.path.exists(f"{out}/t5_{s}.pkl") for s in seeds):
         data["T5"] = {"core": [pickle.load(open(f"{out}/t5_{s}.pkl", "rb")) for s in seeds]}
+    if a.tag != "dev":  # held-out: no test may drop out of the report silently (review, D57)
+        assert "T5" in data, "T5 pickles missing"
+        assert paths.get("t2") and paths.get("ho_core"), "held-out report needs --t2 and --ho-core/--ho-sdp"
     Q = {}
     t2dir = paths.get("t2") or ("results/v4/t2_dev" if a.tag == "dev" else None)
     if t2dir and all(os.path.exists(f"{t2dir}/seed_{s}_z.npz") and os.path.exists(f"{t2dir}/seed_{s}_single_z.npz") for s in seeds):
-        rs, Q = t2_cells(out, t2dir, seeds, test_frame(core_frame(paths)))
+        te = test_frame(core_frame(paths))
+        assert (te[["base_id", "mat_id", "frag_id"]].to_numpy().astype(str) == parts[0]["ids"].astype(str)).all(), "report test rows differ from the run"
+        rs, Q = t2_cells(out, t2dir, seeds, te)
         data["T2"] = {"core": rs}
+    elif a.tag != "dev":
+        raise RuntimeError("T2 inputs missing for the held-out report")
     champs_f = "results/v4/eval_dev/champions.json"
     frozen = any(l.startswith("## FREEZE v4") for l in open("DECISIONS.md"))  # the freeze record is a heading
     if a.tag == "dev" and not frozen:
@@ -176,7 +192,8 @@ def pick(data, Q):
         champs["T5"], info["T5"] = lowest(data["T5"], T5_CANDS)
     tab = cell_table(data["T1"]["core"])
     at = {n: float(tab["metric"][tab["routers"].index(n)][1]) for n in T3_CANDS}  # cost fraction at error 0.010
-    champs["T3"] = min(T3_CANDS, key=lambda n: (at[n], T3_CANDS.index(n)))
+    close = [n for n in T3_CANDS if at[n] <= min(at.values()) + 0.0005]  # section 4 tie rule, as in lowest()
+    champs["T3"] = min(close, key=lambda n: (len(CANDS[n]["names"]), T3_CANDS.index(n)))
     info["T3"] = at
     if "T2" in data:
         from airoq.v4.verdict4 import t2_points

@@ -40,9 +40,12 @@ if os.path.exists(path) and os.path.exists(path[:-5] + "_z.npz"):
 dev = load_dev4(data, sdp)  # e_sdp joined, so the SDP bound is an ML input like the SP's (D54)
 if len(sys.argv) > 4:  # held-out mode (D52): fit and tune on Dev train and val only, every held-out row is a test row
     ho = load_dev4(sys.argv[4], sys.argv[6]).assign(split="test")
+    ho = ho.assign(mat_id="h" + ho["mat_id"].astype(str), base_id=ho["base_id"] + 10 ** 6)  # same relabelling as v4_eval_job.relabel_ho (D57)
     dev = dev[dev["split"].isin(["train", "val"])]
-    assert not set(dev["mat_id"]) & set(ho["mat_id"]), "held-out materials overlap development"
-    dev = pd.concat([dev, ho[[c for c in dev.columns if c in ho.columns]]], ignore_index=True)
+    assert not set(dev["mat_id"]) & set(ho["mat_id"]) and not set(dev["base_id"]) & set(ho["base_id"]), "held-out ids overlap development"
+    assert set(dev.columns) - {"split"} <= set(ho.columns), "held-out rows lack a development column"
+    dev = pd.concat([dev, ho[list(dev.columns)]], ignore_index=True)
+assert not dev.duplicated(["mat_id", "frag_id"]).any(), "duplicate regions after the SDP merge"
 c_, n_ = dev["quantum_cost"].to_numpy(float), dev["n_sites"].to_numpy(float)
 # the span-program bit signals (fixed ratios, no learned parameter) are ML inputs too (D48); each reads 2 stored columns (D52)
 dev = dev.assign(sig_m=dev["m_mp2"] / c_, sig_i=dev["spin_contamination"] * n_ / c_, sig_g=dev["g_spread"] / c_, sig_c=dev["corr_index"] * n_ / c_, sig_tn=dev["t_ub"] / c_,

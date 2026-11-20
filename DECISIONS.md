@@ -412,3 +412,18 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - With raw bounds, ML-k1 picks raw_ub and costs 0.6396 at error 0.005, equal to B1, so B1 no longer wins T2 (as expected in D55).
 - The T2 WIN of V1 is a comparator gap. With columns counted (D52, D55), the forward-selection path has no member with Q ≤ 2: its first step reads 3 columns. V1 (Q = 2) then meets only weak trees as rivals. A one-feature model on M/c (Q = 2) costs 0.6672 against 0.6907 for V1.
 - Fix (never weaken ML; the intent of section 7 is "ML at the same or lower query count"): T2 adds the family ML-1:f, a gradient-boosting model on each single candidate input f, with Q = its stored columns plus c. scripts/v4_t2_single_job.py makes it; the T2 member set is ML-k, ML-1:f, ML-tree-b and CA5H+4.
+
+## D57 Pre-freeze review (opus-reviewer, REQUEST CHANGES with one blocker): fixes and documented limits (Nov 20)
+- Fixed (scripts/v4_eval_job.py, scripts/v4_t2_dev_job.py; test tests/test_v4_eval_job.py):
+  1. Blocker: dev and held-out builds both number materials and bases from 0. Held-out rows, and held-out pairs, are relabelled on load (mat_id "h" + id, base_id + 10^6), and both id sets are asserted disjoint.
+  2. In held-out mode the report raises when the T2 or T5 inputs, --t2 or --ho-core are missing, so no test drops out of the Holm family silently.
+  3. The report asserts that its test frame matches the run's row ids.
+  4. Held-out rows must carry every development column.
+  5. The T2 job asserts unique (mat_id, frag_id) after the SDP merge (core_frame already did).
+  6. The T3 pick uses the section 4 tie rule. On dev, B6 (0.52332) and B7 (0.52339) tie and B6 has fewer bits, so the champion is unchanged.
+- Documented, no change to any result:
+  - mid and mid_raw are SDP-tier features of CA-ACQ4 but contain Krylov information. CA-ACQ4 buys both tiers at every price on dev; if it buys SDP without Krylov on held-out data, the report flags it. The effect can only favour ML.
+  - sig_i and sig_c also read n_sites, but both sides count 2 columns (the same undercount on both sides).
+  - The T2 Q of ML-k and ML-1 members is the mean over seeds.
+  - The operating grid is the 17-value eps grid of configs/v3.yaml (ACCEPTANCE_V4 section 3 says 16).
+  - π for the best ML-tree-b (T3 context row) is not computed.

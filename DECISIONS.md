@@ -446,3 +446,11 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - scripts/v4_build_ho.sh repeats the development builds step by step. J5 HO4-core (configs/v4_ho_core.yaml, seed 20261301): build, v3 augmentation with VQE layers 1 to 3 (as Dev-core), v4 augmentation, then the SDP bound on every row. J6 HO4-C (configs/v4_ho_c4.yaml, seed 20261302): build, v3 augmentation without VQE (as Dev-C4), then pair solves.
 - scripts/v4_sdp_sample.py gains --config, --data and --out. The Hamiltonians are rebuilt from the data set's own config. The solver and the computation are unchanged: on two Dev regions it reproduces the stored e_sdp to 4e-15. This is a data script; no evaluation code path changes after the freeze.
 - The held-out evaluation (scripts/v4_eval_job.py run/report --tag ho) is a separate job of more than 30 minutes and waits for the user's approval.
+
+## D59 Held-out evaluation approved (Nov 20, 22:40; user: "Begin the held-out evaluation as soon as the builds finish")
+- scripts/v4_heldout_eval.sh waits for J5 and J6, then runs the frozen driver once:
+  - scripts/v4_eval_job.py run --tag ho for 5 seeds (T1, T3, T4 and T5);
+  - the T2 job and its ML-1 family in held-out mode (models fitted and tuned on Dev train and val only);
+  - report --tag ho with the frozen champions.
+- Before the start, a load-only test with dev files in the held-out role passed: relabelled ids, column checks, and pairs aligned with regions.
+- Every step resumes from its saved seeds. The result is reported as it comes; nothing frozen changes.

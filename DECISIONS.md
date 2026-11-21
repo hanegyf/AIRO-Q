@@ -465,3 +465,8 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - T1 B1 LOSS +1.63% [1.48, 1.73] vs CA-ALL4; T2 V1 LOSS 0/4; T3 B6 SUPPORTED π +0.89% (upper 0.99%, Holm p 0.0001); T4 B2 LOSS +1.47% [1.34, 1.59] vs CA-ACQ4; T5 O4-cl LOSS +6.71% [5.33, 8.18] vs CA-NB4.
 - Overall: no WIN, so v4 ends as a documented negative result (GOAL_V4 section 6). Reports: docs/FINAL_REPORT_V4.md, docs/BUSINESS_SCORECARD_V4.md.
 - Open pre-registered items: T3 attribution (ingredient removal), near-duplicate report, business sweeps. A follow-up read of the stored held-out pickles was blocked by the permission system, so these wait for the user's approval.
+
+## D62 (Nov 21, user): v4 concluded
+- User: run the open checks only if they matter for v5, else conclude v4. Orchestrator judgment: they do not. v5 design must use development data only; reading the v4 held-out outputs to choose v5 programs would leak into v5, and HO4-core and HO4-C now count as spent (v5 needs new held-out seeds). The lessons for v5 already come from dev data: SDP and Krylov bound bits are the strongest non-ML signals; CA-ALL4 receives the same bounds as features and uses them continuously, so a thresholded Boolean program loses resolution; classical probe tiers are nearly free, so T4 collapses towards T1.
+- Not done, recorded as open: T3 attribution on held-out rows, the near-duplicate report, the business sweeps, and the final opus review. None can change a verdict.
+- v4 closed as a documented negative result (D61). Background guard and lid lock stopped.

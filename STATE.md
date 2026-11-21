@@ -19,8 +19,8 @@ Updated 2026-11-21 12:40 EST. v1 to v3 are closed negative results (docs/FINAL_R
 - D60: one held-out SDP region was retried with SCS (user).
 
 ## Next (resume here)
-1. With the user's approval: T3 attribution (ingredient removal), near-duplicate report, price and risk sweeps on the stored held-out outputs.
-2. opus-reviewer on the final reports; then stop (negative exit).
+1. v4 closed (D62). Open, not needed for v5: T3 held-out attribution, near-duplicate report, business sweeps, final review.
+2. v5: design on dev data only; new held-out seeds (HO4 sets are spent).
 
 ## Risks
 - T4 may collapse to T1 (classical tiers cost about 1e-12 of a solve); T2 likely LOSS or TIE once score bits are counted; the HO4-core SDP pass is long.

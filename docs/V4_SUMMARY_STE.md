@@ -242,6 +242,26 @@ The T3 development result is optimistic. The project selected B6 as the best of 
 
 The classical probe tiers cost approximately 10⁻¹² of a quantum solve. Thus T4 gives approximately the same order of routers as T1.
 
+## 8a. Held-out results (the final verdicts)
+
+The project built two new data sets after the freeze. HO4-core has 32,026 regions from 1,000 bases. HO4-C has 11,733 regions from 300 bases, with 60,255 region pairs. The models were fitted and tuned on the Dev rows only. The evaluation ran one time.
+
+| Test | Champion | Comparator | Held-out result | Status |
+|---|---|---|---|---|
+| T1 | B1 [UB] | CA-ALL4 | +1.63% (95% interval 1.48% to 1.73%), 0 of 4 points | LOSS |
+| T2 | V1 | ML-1, ML-k, trees | 0 of 4 points | LOSS |
+| T3 | B6 | CA-ALL4 | π = +0.89%, upper bound 0.99%, Holm p = 0.0001 | SUPPORTED |
+| T4 | B2 [MID] | CA-ACQ4 | +1.47% (95% interval 1.34% to 1.59%) | LOSS |
+| T5 | O4-cl | CA-NB4 | +6.71% (95% interval 5.33% to 8.18%) | LOSS |
+
+No test gives a WIN. Thus the result of version 4 is a documented negative result. The span program does not beat the strongest cost-aware ML router.
+
+T3 is SUPPORTED. The best checkable span program (B6) costs only 0.89% more than the ML router at error 0.010. This is the price of a router that gives a certificate for each decision. It is not a win.
+
+The held-out results are almost the same as the development results (a difference of 0.25 percentage points or less). The T3 result is better than the expectation of approximately 35%.
+
+During the SDP pass, the Clarabel solver failed on one region (b0705v0, fragment 7). The user approved a retry with the SCS solver for that region only (D60). SCS gave the status "optimal_inaccurate". Thus, by the frozen rule, that region has no bound.
+
 ## 9. Reviews
 
 An independent reviewer (Opus) examined the evaluation code two times before the freeze.
@@ -271,22 +291,22 @@ The computer ran many jobs at the same time. A guard script commits a checkpoint
 
 ## 11. Work that remains
 
-1. Complete the held-out builds:
-   - HO4-core: build, augmentations, and the SDP bound of each region (approximately eight hours).
-   - HO4-C: build, augmentation, and the pair solves.
-2. Get the user's approval for the one-time held-out evaluation.
-3. Run the held-out evaluation, apply Holm, and write docs/FINAL_REPORT_V4.md and docs/BUSINESS_SCORECARD_V4.md.
+1. Attribution for the T3 claim (ACCEPTANCE_V4 section 10): remove one ingredient at a time and measure the change. This step needs the approval of the user.
+2. Report the near-duplicate regions between the Dev and held-out sets.
+3. Do the price sweep and the risk sweep for the business scorecard.
+4. Get an independent review of the final reports.
 
 ## 12. Where to find the evidence
 
 | Item | Location |
 |---|---|
 | Pre-registered rules | spec/GOAL_V4.md, spec/ACCEPTANCE_V4.md |
-| Decisions and the freeze record | DECISIONS.md (D26 to D58, "## FREEZE v4") |
+| Decisions and the freeze record | DECISIONS.md (D26 to D61, "## FREEZE v4") |
 | Gate results | results/v4/gate_*.json |
 | Development runs | results/v4/t1_dev, t2_dev, t4_dev, t5_dev, o2_dev, eval_dev |
 | Development verdicts and champions | results/v4/eval_dev/verdicts.json, champions.json |
 | SDP bounds | data/v4/sdp_dev_full.csv |
 | Evaluation driver | scripts/v4_eval_job.py, src/airoq/v4/ |
+| Held-out verdicts | results/v4/eval_ho/verdicts.json, docs/FINAL_REPORT_V4.md, docs/BUSINESS_SCORECARD_V4.md |
 | Held-out build | scripts/v4_build_ho.sh |
 | Current state | STATE.md |

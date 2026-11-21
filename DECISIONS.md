@@ -460,3 +460,8 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - User chose (options: mark as no bound, retry with SCS, stop): retry with SCS. scripts/v4_sdp_sample.py solve() now retries only on SolverError, with solver="SCS"; every other region keeps Clarabel and its computation is unchanged. The frozen loader still maps any status other than "optimal" to no bound.
 - SCS result for that region: e_sdp -11.12284 (optimal), below E_ed -11.09233, so the bound is valid. One region of 32,026; no criterion, comparator, grid, seed, price or tolerance changes.
 - In the J5 run, SCS returned status optimal_inaccurate for that region (e_sdp -11.12285; the single test run had returned optimal). By the frozen loader rule, that row gets no bound, like the other 30 optimal_inaccurate rows. HO4-core SDP: 32,026 of 32,026 rows, 31,995 optimal.
+
+## D61 (Nov 21): held-out verdicts (one evaluation, frozen driver)
+- T1 B1 LOSS +1.63% [1.48, 1.73] vs CA-ALL4; T2 V1 LOSS 0/4; T3 B6 SUPPORTED π +0.89% (upper 0.99%, Holm p 0.0001); T4 B2 LOSS +1.47% [1.34, 1.59] vs CA-ACQ4; T5 O4-cl LOSS +6.71% [5.33, 8.18] vs CA-NB4.
+- Overall: no WIN, so v4 ends as a documented negative result (GOAL_V4 section 6). Reports: docs/FINAL_REPORT_V4.md, docs/BUSINESS_SCORECARD_V4.md.
+- Open pre-registered items: T3 attribution (ingredient removal), near-duplicate report, business sweeps. A follow-up read of the stored held-out pickles was blocked by the permission system, so these wait for the user's approval.

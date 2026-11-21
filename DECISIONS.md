@@ -454,3 +454,8 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
   - report --tag ho with the frozen champions.
 - Before the start, a load-only test with dev files in the held-out role passed: relabelled ids, column checks, and pairs aligned with regions.
 - Every step resumes from its saved seeds. The result is reported as it comes; nothing frozen changes.
+
+## D60 (Nov 21, user, after FREEZE v4): SCS retry for a Clarabel failure in the held-out SDP pass
+- J5 stopped after 29,940 of 32,026 HO4-core regions: one 3-site region (b0705v0, fragment 7) makes Clarabel raise SolverError on every attempt (diagnostic run on the 2,086 remaining regions: 1 error, 2,079 optimal, 6 optimal_inaccurate). Dev had no such failure (15,799 optimal, 17 optimal_inaccurate).
+- User chose (options: mark as no bound, retry with SCS, stop): retry with SCS. scripts/v4_sdp_sample.py solve() now retries only on SolverError, with solver="SCS"; every other region keeps Clarabel and its computation is unchanged. The frozen loader still maps any status other than "optimal" to no bound.
+- SCS result for that region: e_sdp -11.12284 (optimal), below E_ed -11.09233, so the bound is valid. One region of 32,026; no criterion, comparator, grid, seed, price or tolerance changes.

@@ -31,6 +31,7 @@ def mem_available_gb():
 def solve(task):
     from airo_qs.config import load_config
     from airo_qs.data.dataset import fragment_models
+    import cvxpy as cp
     from airoq.bits4 import sdp_block
     mat_id, fi, b, s, p, cfg_path = task
     cfg = load_config(cfg_path)  # the Hamiltonians are rebuilt from the data set's own config (seed, structures)
@@ -39,7 +40,10 @@ def solve(task):
     if _last[0] != key:
         sdp_block._problem_block.cache_clear()  # keep one compiled problem per worker
         _last[0] = key
-    r = sdp_block.sdp_lower_bound_block(m.h, m.U, m.N_el)  # same optimum as the full PQG bound (D33, D37)
+    try:
+        r = sdp_block.sdp_lower_bound_block(m.h, m.U, m.N_el)  # same optimum as the full PQG bound (D33, D37)
+    except cp.error.SolverError:
+        r = sdp_block.sdp_lower_bound_block(m.h, m.U, m.N_el, solver="SCS")  # D60 (user, after the freeze): retry only a Clarabel failure
     return {"mat_id": mat_id, "frag_id": fi, "n_sites": m.n, "e_sdp": r["e_lb"], "sdp_time": r["time"], "sdp_status": r["status"]}
 
 

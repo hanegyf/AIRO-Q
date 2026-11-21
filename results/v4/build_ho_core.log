@@ -67,3 +67,89 @@ built 32026 fragments from 3000 materials in 86s
   "build_seconds": 88.9
 }
 2026-11-20 22:21:05 v3 augmentation
+rows 32026 max_uhf_diff 3.553e-15 rows_above_1e-8 0 missing 0
+2026-11-20 23:23:45 v4 augmentation
+chunk 0 bases 25
+chunk 1 bases 25
+chunk 2 bases 25
+chunk 3 bases 25
+chunk 4 bases 25
+chunk 5 bases 25
+chunk 6 bases 25
+chunk 7 bases 25
+chunk 8 bases 25
+chunk 9 bases 25
+chunk 10 bases 25
+chunk 11 bases 25
+chunk 12 bases 25
+chunk 13 bases 25
+chunk 14 bases 25
+chunk 15 bases 25
+chunk 16 bases 25
+chunk 17 bases 25
+chunk 18 bases 25
+chunk 19 bases 25
+chunk 20 bases 25
+chunk 21 bases 25
+chunk 22 bases 25
+chunk 23 bases 25
+chunk 24 bases 25
+chunk 25 bases 25
+chunk 26 bases 25
+chunk 27 bases 25
+chunk 28 bases 25
+chunk 29 bases 25
+chunk 30 bases 25
+chunk 31 bases 25
+chunk 32 bases 25
+chunk 33 bases 25
+chunk 34 bases 25
+chunk 35 bases 25
+chunk 36 bases 25
+chunk 37 bases 25
+chunk 38 bases 25
+chunk 39 bases 25
+rows 32026 missing 0 max_uhf_diff 3.55e-15
+2026-11-20 23:25:10 SDP bound, all rows
+sample 32026 done 0 to do 32026
+memory budget 43.4 GB
+saved 10 running 19 queued 31997 mem_avail 41.4 GB wall 47 s
+saved 20 running 19 queued 31987 mem_avail 41.3 GB wall 61 s
+saved 30 running 19 queued 31977 mem_avail 41.3 GB wall 104 s
+saved 40 running 19 queued 31967 mem_avail 41.2 GB wall 126 s
+saved 50 running 19 queued 31957 mem_avail 41.3 GB wall 151 s
+saved 60 running 19 queued 31947 mem_avail 41.2 GB wall 213 s
+saved 70 running 19 queued 31937 mem_avail 41.2 GB wall 236 s
+saved 80 running 19 queued 31927 mem_avail 41.1 GB wall 276 s
+saved 90 running 19 queued 31917 mem_avail 41.0 GB wall 326 s
+saved 100 running 19 queued 31907 mem_avail 41.1 GB wall 345 s
+saved 110 running 19 queued 31897 mem_avail 41.0 GB wall 396 s
+saved 120 running 19 queued 31887 mem_avail 41.0 GB wall 431 s
+saved 130 running 19 queued 31877 mem_avail 41.0 GB wall 468 s
+saved 140 running 19 queued 31867 mem_avail 41.1 GB wall 504 s
+saved 150 running 19 queued 31857 mem_avail 40.9 GB wall 546 s
+/home/squid2010/Projects/airo-q-v2/src/airoq/bits4/sdp_block.py:68: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=solver, **kw)
+saved 160 running 19 queued 31847 mem_avail 41.1 GB wall 571 s
+saved 170 running 19 queued 31837 mem_avail 41.0 GB wall 611 s
+saved 180 running 19 queued 31827 mem_avail 41.0 GB wall 651 s
+saved 190 running 19 queued 31817 mem_avail 41.0 GB wall 683 s
+saved 200 running 19 queued 31807 mem_avail 40.9 GB wall 721 s
+saved 210 running 19 queued 31797 mem_avail 40.9 GB wall 748 s
+saved 220 running 19 queued 31787 mem_avail 40.9 GB wall 798 s
+saved 230 running 19 queued 31777 mem_avail 40.9 GB wall 819 s
+saved 240 running 19 queued 31767 mem_avail 40.9 GB wall 867 s
+saved 250 running 19 queued 31757 mem_avail 40.9 GB wall 895 s
+saved 260 running 19 queued 31747 mem_avail 40.9 GB wall 928 s
+saved 270 running 19 queued 31737 mem_avail 40.8 GB wall 972 s
+saved 280 running 19 queued 31727 mem_avail 40.8 GB wall 1002 s
+saved 290 running 19 queued 31717 mem_avail 40.9 GB wall 1041 s
+saved 300 running 19 queued 31707 mem_avail 40.9 GB wall 1072 s
+saved 310 running 19 queued 31697 mem_avail 40.9 GB wall 1108 s
+saved 320 running 19 queued 31687 mem_avail 40.8 GB wall 1140 s
+saved 330 running 19 queued 31677 mem_avail 40.8 GB wall 1184 s
+saved 340 running 19 queued 31667 mem_avail 40.7 GB wall 1215 s
+saved 350 running 19 queued 31657 mem_avail 40.7 GB wall 1246 s
+saved 360 running 19 queued 31647 mem_avail 40.8 GB wall 1282 s
+saved 370 running 19 queued 31637 mem_avail 40.7 GB wall 1317 s
+saved 380 running 19 queued 31627 mem_avail 40.7 GB wall 1355 s

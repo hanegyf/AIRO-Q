@@ -441,3 +441,8 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
   - T4 LOSS: B2 +1.57% vs CA-ACQ4. Held-out: LOSS about 85%.
   - T5 LOSS: O4-cl +6.72% vs CA-NB4. Held-out: LOSS.
 - After this entry: no change to a champion, comparator, grid, price, seed, tolerance or code path of the evaluation. The held-out builds (J5, J6) wait for the user's approval.
+
+## D58 Held-out builds J5 and J6 started (Nov 20, 22:30; user approval: "Build the held-out data")
+- scripts/v4_build_ho.sh repeats the development builds step by step. J5 HO4-core (configs/v4_ho_core.yaml, seed 20261301): build, v3 augmentation with VQE layers 1 to 3 (as Dev-core), v4 augmentation, then the SDP bound on every row. J6 HO4-C (configs/v4_ho_c4.yaml, seed 20261302): build, v3 augmentation without VQE (as Dev-C4), then pair solves.
+- scripts/v4_sdp_sample.py gains --config, --data and --out. The Hamiltonians are rebuilt from the data set's own config. The solver and the computation are unchanged: on two Dev regions it reproduces the stored e_sdp to 4e-15. This is a data script; no evaluation code path changes after the freeze.
+- The held-out evaluation (scripts/v4_eval_job.py run/report --tag ho) is a separate job of more than 30 minutes and waits for the user's approval.

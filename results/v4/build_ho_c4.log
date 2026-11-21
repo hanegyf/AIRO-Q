@@ -1,0 +1,54 @@
+2026-11-20 22:19:35 build configs/v4_ho_c4.yaml
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:    1.9s
+[Parallel(n_jobs=8)]: Done   9 tasks      | elapsed:    3.4s
+[Parallel(n_jobs=8)]: Done  16 tasks      | elapsed:    4.4s
+[Parallel(n_jobs=8)]: Done  25 tasks      | elapsed:    5.8s
+[Parallel(n_jobs=8)]: Done  34 tasks      | elapsed:    7.1s
+[Parallel(n_jobs=8)]: Done  45 tasks      | elapsed:    8.8s
+[Parallel(n_jobs=8)]: Done  56 tasks      | elapsed:   10.9s
+[Parallel(n_jobs=8)]: Done  69 tasks      | elapsed:   12.7s
+[Parallel(n_jobs=8)]: Done  82 tasks      | elapsed:   14.6s
+[Parallel(n_jobs=8)]: Done  97 tasks      | elapsed:   16.5s
+[Parallel(n_jobs=8)]: Done 112 tasks      | elapsed:   18.4s
+[Parallel(n_jobs=8)]: Done 129 tasks      | elapsed:   20.4s
+[Parallel(n_jobs=8)]: Done 146 tasks      | elapsed:   23.1s
+[Parallel(n_jobs=8)]: Done 165 tasks      | elapsed:   25.4s
+[Parallel(n_jobs=8)]: Done 184 tasks      | elapsed:   28.0s
+[Parallel(n_jobs=8)]: Done 205 tasks      | elapsed:   30.9s
+[Parallel(n_jobs=8)]: Done 226 tasks      | elapsed:   33.4s
+[Parallel(n_jobs=8)]: Done 249 tasks      | elapsed:   36.5s
+[Parallel(n_jobs=8)]: Done 272 tasks      | elapsed:   39.0s
+[Parallel(n_jobs=8)]: Done 300 out of 300 | elapsed:   42.8s finished
+built 11733 fragments from 900 materials in 43s
+{
+  "n_fragments": 11733,
+  "n_materials": 900,
+  "n_base_structures": 300,
+  "critical_fraction": 0.3725389925850166,
+  "critical_fraction_by_system": {
+    "Co-Al": 0.232,
+    "Fe-Al": 0.392,
+    "Fe-Cr": 0.655,
+    "Nb-Mo": 0.472,
+    "Ni-Al": 0.225,
+    "Ni-Co": 0.051,
+    "Ni-Cr": 0.335,
+    "Ni-Fe": 0.095,
+    "Ti-Al": 0.292,
+    "Ti-V": 0.917
+  },
+  "fragments_by_split": {
+    "train": 6425,
+    "test": 2983,
+    "val": 2325
+  },
+  "min_raw_correlation_energy": -2.1316282072803006e-14,
+  "uhf_converged_fraction": 0.9850848035455553,
+  "tolerance_per_site": 0.07,
+  "build_seconds": 44.7
+}
+2026-11-20 22:20:21 v3 augmentation, no VQE
+2026-11-20 22:24:51 pair solves
+pairs: 60255, mean t_pair: 0.1470, min E_c_pair: -0.000000
+2026-11-20 22:43:57 J6 done

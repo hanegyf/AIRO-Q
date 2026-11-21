@@ -13,8 +13,12 @@ Updated 2026-11-19 05:00 EST. v1 to v3 are closed negative results (docs/FINAL_R
 - Champions: T1 B1, T2 V1, T3 B6, T4 B2, T5 O4-cl. Dev expectation: T1, T2, T4, T5 LOSS; T3 SUPPORTED on dev (π +1.13%, upper 1.42%), about 35% on held-out data.
 - Work since 07:05 Nov 19: B0 to B7 bound programs (D53, D54), non-ML champion pools (user), T2 counting by stored columns (user, D52), three T2 fairness fixes (D55 raw bounds and c counted for ML, D56 the ML-1 family), two opus reviews (D52, D57).
 
+## Running (Nov 20, 22:40)
+- J5 and J6 builds (scripts/v4_build_ho.sh core|c4; logs results/v4/build_ho_*.log), approved (D58).
+- scripts/v4_heldout_eval.sh (log results/v4/heldout_eval.log), approved (D59): waits for both builds, then runs the held-out evaluation. To resume after a stop, start the builds and this script again with the same commands; every step skips finished outputs.
+
 ## Next (resume here)
-1. The user approves J5 and J6 (held-out builds). Nothing held-out exists yet.
+1. Builds and evaluation run unattended (above).
 2. J5 HO4-core: build_dataset with configs/v4_ho_core.yaml, the v3 augmentation, the v4 augmentation (scripts/v4_augment_job.py), then the SDP pass on all rows (scripts/v4_sdp_sample.py needs data and output path arguments; the computation is unchanged).
 3. J6 HO4-C: build with configs/v4_ho_c4.yaml, pair solves, and the T5 signal columns, as for Dev-C4 (D29).
 4. Held-out evaluation, one time: scripts/v4_eval_job.py run --tag ho (5 seeds) with --ho-core, --ho-sdp, --ho-c4, --ho-pairs; the T2 job and the T2_SINGLE job in held-out mode (argv 4 and 6); then report --tag ho --t2 DIR. Then docs/FINAL_REPORT_V4.md and docs/BUSINESS_SCORECARD_V4.md.

@@ -1,4 +1,4 @@
-# v4 checkpoint 2026-11-21 07:48:08 EST
+# v4 checkpoint 2026-11-21 08:18:09 EST
 
 battery 80% Not charging; reason: periodic
 
@@ -9,28 +9,6 @@ battery 80% Not charging; reason: periodic
 
 ## Running when written
 ```
-252761 .venv/bin/python scripts/v4_sdp_sample.py --scope all --config configs/v4_ho_core.yaml --data data/processed/dataset_v4_ho_core_aug.c
-252785 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
-252795 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
-252798 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
-252799 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
-252800 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
-252801 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
-252802 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
-252803 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
-252804 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
-252805 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
-252806 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
-252808 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
-252809 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
-252810 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
-252811 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
-252812 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
-252813 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
-252814 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
-252815 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
-252817 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
-252818 /home/squid2010/Projects/airo-q-v2/.venv/bin/python -c import sys; from multiprocessing.forkserver import main; main(11, 12, ['__main
 ```
 
 ## Resume (each job skips finished units: O7 per region, O2 and T2 per seed)

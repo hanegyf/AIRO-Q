@@ -16,7 +16,6 @@
       "Agent(statusline-setup)",
       "Edit(.claude/**)",
       "Edit(reference/**)",
-      "Edit(.orchestration/sonnet_allowlist.txt)",
       "Read(**/*.npy)",
       "Read(**/*.npz)",
       "Read(**/*.pkl)",

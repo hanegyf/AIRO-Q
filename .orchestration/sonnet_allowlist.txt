@@ -1,1 +1,0 @@
-# Task ids the user allows to go to sonnet-implementer without two Qwen failures (user edits only)

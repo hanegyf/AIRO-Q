@@ -1,0 +1,26 @@
+regions 3058 done 0 to do 3058
+saved 1 of 3058 wall 1 s
+saved 201 of 3058 wall 5 s
+saved 401 of 3058 wall 8 s
+saved 601 of 3058 wall 11 s
+/home/user/airo-q/src/airoq/v5/sdp_sector.py:88: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=solver, **kw)
+saved 801 of 3058 wall 14 s
+/home/user/airo-q/src/airoq/v5/sdp_sector.py:88: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=solver, **kw)
+/home/user/airo-q/src/airoq/v5/sdp_sector.py:88: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=solver, **kw)
+/home/user/airo-q/src/airoq/v5/sdp_sector.py:88: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=solver, **kw)
+saved 1001 of 3058 wall 17 s
+saved 1201 of 3058 wall 35 s
+saved 1401 of 3058 wall 51 s
+saved 1601 of 3058 wall 69 s
+saved 1801 of 3058 wall 87 s
+saved 2001 of 3058 wall 104 s
+saved 2201 of 3058 wall 121 s
+saved 2401 of 3058 wall 139 s
+saved 2601 of 3058 wall 159 s
+saved 2801 of 3058 wall 179 s
+saved 3001 of 3058 wall 197 s
+DONE wall 202 s

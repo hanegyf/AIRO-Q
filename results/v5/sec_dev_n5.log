@@ -1,0 +1,10 @@
+regions 5475 done 3058 to do 2417
+saved 1 of 2417 wall 11 s
+/home/user/airo-q/src/airoq/v5/sdp_sector.py:88: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=solver, **kw)
+/home/user/airo-q/src/airoq/v5/sdp_sector.py:88: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=solver, **kw)
+/home/user/airo-q/src/airoq/v5/sdp_sector.py:88: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=solver, **kw)
+/home/user/airo-q/src/airoq/v5/sdp_sector.py:88: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=solver, **kw)

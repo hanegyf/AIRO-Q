@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Status line: model, context use, session cost, subagents running, Qwen tasks done/failed, last 3 orchestration events."""
+"""Status line: model, context use, session cost, subagents running, opus-implementer runs allowed/finished, last 3 orchestration events."""
 import json
 import os
 import sys
@@ -19,7 +19,7 @@ if pct is not None:
 if cost is not None:
     parts.append(f"${cost:.2f}")
 running = 0
-qwen_ok = qwen_bad = 0
+impl_allowed = impl_done = 0
 last = []
 try:
     started = {}
@@ -34,18 +34,17 @@ try:
                 started[e.get("agent_id")] = e.get("agent_type")
             elif ev == "SubagentStop":
                 started.pop(e.get("agent_id"), None)
-            elif ev == "qwen_result":
-                if e.get("status") == "pass":
-                    qwen_ok += 1
-                else:
-                    qwen_bad += 1
-            if ev in ("agent_denied", "bash_denied", "qwen_result", "agent_allowed"):
+                if e.get("agent_type") == "opus-implementer":
+                    impl_done += 1
+            elif ev == "agent_allowed" and e.get("type") == "opus-implementer":
+                impl_allowed += 1
+            if ev in ("agent_denied", "bash_denied", "agent_allowed"):
                 last.append(f"{ev}:{e.get('task') or e.get('type') or ''}")
     running = len(started)
 except OSError:
     pass
 parts.append(f"agents {running}/3")
-parts.append(f"qwen ok {qwen_ok} fail {qwen_bad}")
+parts.append(f"impl allowed {impl_allowed} done {impl_done}")
 if last:
     parts.append("last " + ", ".join(last[-3:]))
 print(" | ".join(parts))

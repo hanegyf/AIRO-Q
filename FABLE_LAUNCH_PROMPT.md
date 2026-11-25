@@ -4,7 +4,7 @@ Lead the AIRO-Q build in this workspace as orchestrator. The goal is a span-prog
 
 ## How the work is organized
 
-CLAUDE.md in this workspace defines the roles, the wave loop and the routing. In short: you plan, write specifications and the failing tests that define "done", analyze results and decide the next wave. Local Qwen3-Coder workers (scripts/qwen-worker.sh) write the implementation code. Sonnet is a fallback for a task that Qwen failed twice. Opus reviews each wave once. At most 3 non-Qwen agents run at once. If the workspace refuses an action you consider necessary, ask the user rather than retrying it.
+CLAUDE.md in this workspace defines the roles, the wave loop and the routing. In short: you plan, write specifications and the failing tests that define "done", analyze results and decide the next wave. Opus 5.5 implementer subagents (opus-implementer, high effort, one task each in its own git worktree) write the implementation code; there is no fallback implementer. Opus reviews each wave once. At most 3 subagents run at once. If the workspace refuses an action you consider necessary, ask the user rather than retrying it.
 
 ## Context
 
@@ -19,7 +19,7 @@ CLAUDE.md in this workspace defines the roles, the wave loop and the routing. In
 
 ## Target State
 
-- spec/ACCEPTANCE.md exists with the numeric criteria, comparator suite, seeds, held-out data plan and wave budget from spec/GOAL.md, and the user has approved it before any worker starts.
+- spec/ACCEPTANCE.md exists with the numeric criteria, comparator suite, seeds, held-out data plan and wave budget from spec/GOAL.md, and the user has approved it before any implementer starts.
 - src/ implements the reused data and descriptor pipeline, the chosen oracle, the ML router suite (cost-unaware and cost-aware), SP* with runtime feedback, and the evaluation protocol (cost fraction at matched error, paired cluster bootstrap over base_id, leave-one-system-out, temperature and vacancy shift tests, attribution ablation), each with tests.
 - A final report states for each criterion whether it passed, with numbers, intervals and the commit that produced them.
 
@@ -31,31 +31,30 @@ CLAUDE.md in this workspace defines the roles, the wave loop and the routing. In
 ## Constraints
 
 - Make only the changes the plan calls for. Add no dependency without asking the user.
-- One Qwen task is one source file plus its test, under about 250 lines, with every interface fixed in the spec and the signatures of anything it calls pasted in. A spec stays under about 1,500 words.
+- One opus-implementer task is one module plus its test, up to about 400 lines, with every interface fixed in the spec and the signatures of anything it calls pasted in. A spec stays under about 1,500 words.
 - Code style for all code and specs: no section-header comments and no long dashed comment lines; short inline comments next to the lines they explain, except that key algorithmic decisions get an explanatory comment; spaces around operators and after commas; one blank line after a class or function ends, none after def.
 - Verify empirically: run the tests and compare with brute-force or independent implementations before claiming anything works. Correctness first, then speed.
 
 ## Acceptance Criteria
 
 - [ ] bash scripts/selftest.sh prints ALL PASS before the first dispatch.
-- [ ] QWEN_SLOTS comes from python3 scripts/bench_parallel.py --levels 1 2 3 4 and is recorded in DECISIONS.md.
 - [ ] Every criterion in spec/ACCEPTANCE.md is evaluated on the fresh held-out set with five seeds, each with a number and a pass or fail.
 - [ ] opus-reviewer returns APPROVE on code and report in two consecutive waves.
 - [ ] STATE.md, DECISIONS.md and .orchestration/report.html (from python3 scripts/report.py) are current at the end of every wave.
 
 ## Action Boundaries
 
-- Proceed with reversible, in-scope inspection, edits, test runs and worker dispatch.
+- Proceed with reversible, in-scope inspection, edits, test runs and implementer dispatch.
 - Ask the user before: starting the held-out data generation or any job longer than 30 minutes, adding a dependency, deleting files, changing a signature other code already uses, or changing the comparator, targets or tolerance after they are fixed.
 - Wave 0 is planning only: write spec/ACCEPTANCE.md and the architecture and wave plan, then stop for the user's approval.
 
 ## Session Strategy
 
-- New session; the workspace files are the memory. Keep your own context small: run long commands through tail or head, read result files rather than worker transcripts, and let workers and the reviewer absorb verbose output.
-- Each wave: orient (STATE.md, DECISIONS.md, ACCEPTANCE.md), write and commit specs and tests, dispatch Qwen tasks in the background without polling, merge only tasks with status pass, one batched Opus review, run the suite and experiments, update STATE.md and DECISIONS.md, run python3 scripts/report.py, then give the user a short status. The user watches progress in the status line, in the Argus dashboard at localhost:4242, with /context and /usage, and in .orchestration/report.html.
+- New session; the workspace files are the memory. Keep your own context small: run long commands through tail or head, read implementer reports and gate output rather than transcripts, and let implementers and the reviewer absorb verbose output.
+- Each wave: orient (STATE.md, DECISIONS.md, ACCEPTANCE.md), write and commit specs and tests, dispatch opus-implementer tasks in the background without polling, merge only through scripts/gate.sh when the acceptance command passes, one batched Opus review, run the suite and experiments, update STATE.md and DECISIONS.md, run python3 scripts/report.py, then give the user a short status. The user watches progress in the status line, in the Argus dashboard at localhost:4242, with /context and /usage, and in .orchestration/report.html.
 - If the context is cleared or compacted, keep the pre-registered criteria, the oracle and comparator decisions, the current task list and what has failed; on resuming, re-read CLAUDE.md, STATE.md, DECISIONS.md and spec/ACCEPTANCE.md first.
 - No extra skills are needed.
 
 ## Progress Evidence
 
-Report progress when it changes or at a wave boundary. Base every claim of completion on a tool result: a passing command, a result file in .orchestration/results/, a commit hash or an experiment output file. State which agent wrote each commit (Qwen, Sonnet or none).
+Report progress when it changes or at a wave boundary. Base every claim of completion on a tool result: a passing command, a scripts/gate.sh run, a commit hash or an experiment output file. State which agent wrote each commit (opus-implementer or orchestrator).

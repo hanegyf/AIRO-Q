@@ -1,33 +1,20 @@
 # State
 
-Updated 2026-11-21 12:40 EST. v1 to v3 are closed negative results (docs/FINAL_REPORT_V3.md, D25). v4 runs under the launch prompt: read spec/GOAL_V4.md for spec/GOAL.md and spec/ACCEPTANCE_V4.md for spec/ACCEPTANCE.md. Decisions D26 to D47 in DECISIONS.md.
+Updated 2026-11-26 16:35 UTC. v1 to v6 are closed. v7 is complete: the pre-registered span program AND WINS on the fresh held-out set HO7-new (docs/FINAL_REPORT_V7.md).
 
-## Done
-- W0 planning (D26). W1 viability and W2 oracle/SP modules merged (see DECISIONS D27 to D41).
-- Gates. PASS: O4 (coupling share 0.734), O6 (Krylov, 21.3% of critical, 0 violations), O7 (all 15,816 Dev-core rows: 78.6% of non-critical, 0 violations, D47), O9 (tiers), O10 (k = 31 inputs, D46). DROP: O1, O2 (+1.09% vs CA6+ at best, 5 seeds, D50), O3, O5, O8, O11.
-- Dev numbers: T1 best Boolean SP F11 +1.26% vs CA5H+4 (D35); T3 π = +4.24% (NOT SUPPORTED expected); T5 O4-cl +6.72% vs CA-NB4 (LOSS expected); T2: O2 candidates read the ML score r, so their count includes every model input (D45); T2 SP candidates without score bits are V1 to V4.
-- W3 harness merged: agg4 (Qwen), return_z in t1_dev/t5_dev (Sonnet, after 2 Qwen timeouts), t4/charges (Qwen), v4/verdict4 (Qwen, a2), ml4 feats4 (Qwen, a1r after an orchestrator test fix), t4/acq4 (Qwen).
-- Data: data/v4/sdp_dev_full.csv (e_sdp, all Dev-core rows), results/v4/t1_dev, t5_dev, t2_dev (rerun, D48), t2_dev_prim (first run), t4_dev, o2_dev (5 seeds each).
+## Done (v7, D69 to D72)
+- User decisions: total cost metric, industry-practice ML comparator (IND), re-test of earlier span programs, prototype due 2026-12-06.
+- Dev re-test of 12 span programs against 5 industry and 6 research-grade ML members (explore/v7/v7_dev.py, results/v7/dev).
+- FREEZE v7 (dd56e8a): champion AND, spec/ACCEPTANCE_V7.md. HO7-new built (scripts/v7_build_ho.sh, seed 20261701, Al-Li, Ti-Zr, Ni-Nb, Ni-W, Ta-W, Nb-Hf).
+- Held-out result: AND 0.2442, 0 misses; IND 0.6903, 4 misses: safety WIN (+0.446 [0.403, 0.489]). WIN against every safe ML member, research-grade included (full-clf-loso +0.0028 [0.0012, 0.0047]).
 
-## FREEZE v4 (Nov 20): DECISIONS.md "## FREEZE v4", commit f0fd7d7, tag v4-freeze (frozen code bd4b08e, 332 tests pass)
-- Champions: T1 B1, T2 V1, T3 B6, T4 B2, T5 O4-cl. Dev expectation: T1, T2, T4, T5 LOSS; T3 SUPPORTED on dev (π +1.13%, upper 1.42%), about 35% on held-out data.
-- Work since 07:05 Nov 19: B0 to B7 bound programs (D53, D54), non-ML champion pools (user), T2 counting by stored columns (user, D52), three T2 fairness fixes (D55 raw bounds and c counted for ML, D56 the ML-1 family), two opus reviews (D52, D57).
+## Held-out data
+- HO7-new is now spent. Files: data/v7/ (not in git; copy in the project folder).
 
-## Held-out result (Nov 21, D61): documented negative result
-- T1 LOSS +1.63%, T2 LOSS 0/4, T3 SUPPORTED π +0.89% (upper 0.99%), T4 LOSS +1.47%, T5 LOSS +6.71%. No WIN.
-- Reports: docs/FINAL_REPORT_V4.md, docs/BUSINESS_SCORECARD_V4.md, docs/V4_SUMMARY_STE.md section 8a. Evidence: results/v4/eval_ho/.
-- D60: one held-out SDP region was retried with SCS (user).
+## Next
+- Independent review of explore/v7 and scripts/v7_eval.py; a prototype for 2026-12-06 (routing service around AND).
+- Larger regions (6 sites and more), where the SDP and quantum hardware matter more.
 
-## Next (resume here)
-1. v4 closed (D62). Open, not needed for v5: T3 held-out attribution, near-duplicate report, business sweeps, final review.
-2. v5: design on dev data only; new held-out seeds (HO4 sets are spent).
-
-## Risks
-- T4 may collapse to T1 (classical tiers cost about 1e-12 of a solve); T2 likely LOSS or TIE once score bits are counted; the HO4-core SDP pass is long.
-- Qwen workers under full CPU load time out at 3000 s and often also write their file into the main tree: move the stray copy to the scratchpad (never merge it) and gate only the worktree.
-
-## Qwen lessons
-- About half of single-file tasks pass first time. Tasks above about 80 lines, or needing a second file read, fail. Forbid scratch files. Merge only on status pass, with scripts/gate.sh for new files and scripts/gate_edit.sh for edits.
-
-## Crash and battery recovery
-scripts/v4_guard.sh runs in the background (see Running). Resume granularity: O7 per region, J1 per chunk, O2/T2/T1/T5/T4 per seed, Qwen tasks per task (rerun with the same QWEN_ATTEMPT). Latest state and exact commands: results/v4/CHECKPOINT.md.
+## Risks and lessons
+- Total cost equals quantum cost at real prices; SDP savings do not matter.
+- The gain over IND is mostly the certificate information; the structural gain over the same-information ML is small.

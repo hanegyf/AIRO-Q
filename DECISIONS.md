@@ -525,3 +525,8 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 
 ## FREEZE v7 (2026-11-26, before any HO7-new row was read)
 - Binding spec: spec/ACCEPTANCE_V7.md. Champion AND, primary comparator IND, metric total cost, rule in section 7. Driver: scripts/v7_eval.py with explore/v7/v7_lib.py and v7_dev.py; dry run on the dev test split passed (results/v7/dryrun_dev, equal to T7-dev). HO7-new is evaluated once, at this commit, after the build ends.
+
+## D72 (2026-11-26 16:25 UTC): v7 held-out result (one run at dd56e8a)
+- HO7-new: 4,080 regions, 841 critical, 180 bases, 6 new systems. AND total cost 0.2442, 0 misses over 5 seeds. IND 0.6903, misses 0, 1, 2, 0, 1 (all in Ni-W, max E_c/n 0.089).
+- Primary: WIN (safety WIN, IND not safe; difference +0.446 [+0.403, +0.489]). Industry family: WIN. All ML members, research-grade included: WIN (full-clf-loso 0.2470, +0.0028 [+0.0012, +0.0047]; full-clf-pooled 0.2473).
+- Not pre-registered, reported only: LIN 0.2419 and WIT 0.2424 (0 misses), SP-C 0.2539 (0 misses), AND-IND 0.2470 (4 misses). Report: docs/FINAL_REPORT_V7.md.

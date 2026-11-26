@@ -24,9 +24,10 @@ from airoq.v5 import certified as C
 
 TAU = 0.07
 SEEDS = [20261007, 20261008, 20261009, 20261010, 20261011]
-DEV, OUT = sys.argv[1], sys.argv[2]
-JOBS = int(sys.argv[3]) if len(sys.argv) > 3 else 4
-NS = int(sys.argv[4]) if len(sys.argv) > 4 else 5
+if __name__ == "__main__":
+    DEV, OUT = sys.argv[1], sys.argv[2]
+    JOBS = int(sys.argv[3]) if len(sys.argv) > 3 else 4
+    NS = int(sys.argv[4]) if len(sys.argv) > 4 else 5
 
 
 def log(m):

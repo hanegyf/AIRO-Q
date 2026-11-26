@@ -493,3 +493,7 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - Scope n <= 5 (6-site SDP costs about 75 CPU-s per region).
 - Rejected: matched-error variants (no headroom, D64); tail-weighted error (ML trains with the same weights); PQG+T2 SDP (cost); quantum-query counting tests (T2 showed that fair counting cancels the advantage).
 - Held-out configs fixed in commit f3930f9 before any held-out row existed. The HO5-new build started on Nov 26 00:52 while the dev expectation was still computing; no held-out output is read before FREEZE v5.
+
+## FREEZE v6 (2026-11-26, before any v6 held-out row was read)
+
+- D67. The user approved pre-registering WIT (primary) and AND (secondary) on 2026-11-26. Binding spec: spec/ACCEPTANCE_V6.md; driver: scripts/v6_eval.py (dry run on dev passed, results/v6/dryrun_dev). Held-out data: the unread partial HO5-new build kept by the v5 thread. Only T6 is tested. Orchestrator wrote the spec and the driver (no implementer: user deadline under one hour).

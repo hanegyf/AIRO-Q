@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIRO-Q routing prototype</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>AIRO-Q routing prototype</h1>
+      <p class="brand-sub">Which regions go to the quantum computer, and why</p>
+    </div>
+    <div class="controls">
+      <label class="field">
+        <span class="field-label">Dataset</span>
+        <select id="dataset-select" data-testid="dataset-select" disabled><option>Loading datasets…</option></select>
+      </label>
+      <label class="field">
+        <span class="field-label">Seed</span>
+        <select id="seed-select" data-testid="seed-select">
+          <option value="all" selected>All seeds</option>
+          <option value="0">Seed 1</option>
+          <option value="1">Seed 2</option>
+          <option value="2">Seed 3</option>
+          <option value="3">Seed 4</option>
+          <option value="4">Seed 5</option>
+        </select>
+      </label>
+      <div class="field">
+        <span class="field-label">Your data</span>
+        <label class="upload-btn" for="upload-input">Upload CSV</label>
+        <input id="upload-input" data-testid="upload-input" class="visually-hidden" type="file" accept=".csv,.gz">
+      </div>
+    </div>
+  </div>
+  <div class="topbar-inner status-row">
+    <p id="upload-status" class="upload-status" hidden></p>
+    <p id="upload-error" data-testid="upload-error" class="banner banner-error" role="alert" hidden></p>
+  </div>
+  <nav class="tabs topbar-inner" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-overview" data-testid="tab-overview" data-tab="overview" aria-selected="true">Overview</button>
+    <button type="button" role="tab" id="tab-regions" data-testid="tab-regions" data-tab="regions" aria-selected="false">Regions</button>
+    <button type="button" role="tab" id="tab-edge" data-testid="tab-edge" data-tab="edge" aria-selected="false">Edge cases</button>
+    <button type="button" role="tab" id="tab-about" data-testid="tab-about" data-tab="about" aria-selected="false">About</button>
+  </nav>
+</header>
+
+<main class="page">
+  <p id="load-status" class="loading" role="status">Loading data…</p>
+  <div id="load-error" class="banner banner-error" role="alert" hidden></div>
+
+  <section id="panel-overview" class="panel" role="tabpanel" aria-labelledby="tab-overview"></section>
+  <section id="panel-regions" class="panel" role="tabpanel" aria-labelledby="tab-regions" hidden>
+    <div class="filters" id="region-filters">
+      <label class="field"><span class="field-label">System</span><select id="filter-system"><option value="">All systems</option></select></label>
+      <label class="field"><span class="field-label">Critical</span>
+        <select id="filter-critical">
+          <option value="">All regions</option>
+          <option value="yes">Critical only</option>
+          <option value="no">Not critical only</option>
+        </select>
+      </label>
+      <label class="field"><span class="field-label">Flag</span>
+        <select id="flag-filter" data-testid="flag-filter">
+          <option value="all">all</option>
+          <option value="near_threshold">near_threshold</option>
+          <option value="near_below">near_below</option>
+          <option value="and_miss">and_miss</option>
+          <option value="ind_miss">ind_miss</option>
+          <option value="disagree">disagree</option>
+          <option value="c_veto_of_ind">c_veto_of_ind</option>
+        </select>
+      </label>
+      <label class="field field-grow"><span class="field-label">Search by id</span><input id="filter-search" type="search" placeholder="for example hb0129v0:3" autocomplete="off"></label>
+      <div class="field">
+        <span class="field-label">Export</span>
+        <a id="export-link" class="btn" href="#" download>Export shown regions</a>
+      </div>
+    </div>
+    <p class="table-key" id="table-key"></p>
+    <div class="table-box"><table class="data regions-table" id="regions-table"><thead></thead><tbody></tbody></table></div>
+    <div class="pager" id="pager"></div>
+  </section>
+  <section id="panel-edge" class="panel" role="tabpanel" aria-labelledby="tab-edge" hidden></section>
+  <section id="panel-about" class="panel prose" role="tabpanel" aria-labelledby="tab-about" hidden></section>
+</main>
+
+<div id="detail-scrim" class="scrim" hidden></div>
+<aside id="region-detail" data-testid="region-detail" class="drawer" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden tabindex="-1"></aside>
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

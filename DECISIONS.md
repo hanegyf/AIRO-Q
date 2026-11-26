@@ -500,3 +500,10 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - The 4-site probe (D65) did not hold with 5-site regions: the classifier calibration improves with more data.
 - The HO5-new build (configs fixed in f3930f9) continues; nothing of it has been read. Freeze waits for the user's choice.
 - Cloud container restarts when the thread is idle; background jobs stop. Long runs now run inside an active turn.
+
+## D68 (Nov 26, user choice on the decision card): tighter certificate first, freeze only if SP-C leads on dev
+- User chose "Tighter certificate first, then freeze".
+- PQG+T2 bound built (task v5t2, opus-implementer, merged c026384): 7 tests pass (brute-force Fock-space map check < 1e-10). About 30 s per 4-site region; out of memory at 5 sites (15 GB).
+- Best case for any tighter 4-site certificate: e_sec set to the exact E_0 for every 4-site region (ML gets it too). T6-dev: SP-C 0.3475 vs clf-loso 0.3457, diff -0.0018 [-0.0034, -0.0002]: still LOSS. results/v5/probe_bestcase4/.
+- Excess cost of SP-C over the perfect router by size: n=3 0.0001, n=4 0.0130, n=5 0.0536.
+- Decision: SP-C does not lead on dev, so v5 is not frozen and no held-out evaluation is run. v5 ends as a documented negative result on dev (docs/FINAL_REPORT_V5.md). The partial HO5-new build is kept unread for a later version.

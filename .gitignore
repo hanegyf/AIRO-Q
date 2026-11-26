@@ -9,3 +9,8 @@ __pycache__/
 data/processed/dataset_v5_ho_*
 data/v5/ho_*
 data/v5/sec_ho_*
+data/processed/dataset_v7_ho_*
+data/v7/
+results/v7_ho_new/
+figures/
+*.egg-info/

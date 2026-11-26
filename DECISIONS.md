@@ -497,3 +497,11 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 ## FREEZE v6 (2026-11-26, before any v6 held-out row was read)
 
 - D67. The user approved pre-registering WIT (primary) and AND (secondary) on 2026-11-26. Binding spec: spec/ACCEPTANCE_V6.md; driver: scripts/v6_eval.py (dry run on dev passed, results/v6/dryrun_dev). Held-out data: the unread partial HO5-new build kept by the v5 thread. Only T6 is tested. Orchestrator wrote the spec and the driver (no implementer: user deadline under one hour).
+
+## v6 held-out result (2026-11-26 15:00 UTC, D68)
+
+- One run of scripts/v6_eval.py at the freeze commit db58615 on HO5-new (3,069 regions, 1,512 critical, 180 bases, 6 new systems). Results: results/v6/eval_ho/.
+- WIT (primary): LOSS. Cost 0.4831, but 4 misses over 5 seeds (1, 0, 0, 1, 2), max missed E_c/n 0.0702.
+- AND (secondary): TIE. Cost 0.4852, 0 misses. vs clf-loso: ML 0.19 points dearer [0.05, 0.37]; vs clf-pooled: ML 0.24 points cheaper [-0.03, +0.50], not significant.
+- SP-C: LOSS (cost 0.4911; clf-pooled 0.4829 and clf-loso 0.4871 are safe and cheaper). Oracle 0.4327.
+- Attribution: the soft OR with the bound leaf (WIT, WIT-bool, LIN) caused the misses; the veto alone (AND) kept 0 misses and was cheaper than its own ML leaf (0.4852 vs 0.4871).

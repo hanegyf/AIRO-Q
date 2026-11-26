@@ -9,7 +9,8 @@ const fail = (m) => { console.error('FAIL: ' + m); process.exit(1); };
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  // the bad upload below answers 400 on purpose; Chromium logs that status as a console error
+page.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource: the server responded with a status of 400')) errors.push(m.text()); });
   await page.goto(base + '/');
   await page.waitForSelector('[data-testid="summary-card"]', { timeout: 15000 });
   const cards = page.locator('[data-testid="summary-card"]');

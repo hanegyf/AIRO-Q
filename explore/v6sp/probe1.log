@@ -1,0 +1,11 @@
+04:27:33 12118 regions, 10 systems
+04:30:29 sp_c         cost 0.3603 miss 0 {}
+04:30:29 sp_2b        cost 0.3602 miss 2 {'Fe-Cr': 2}
+04:30:29 sp_2b_loso   cost 0.3602 miss 2 {'Fe-Cr': 2}
+04:30:29 mono2        cost 0.3603 miss 0 {}
+04:30:29 mono6        cost 0.3584 miss 0 {}
+04:30:29 ml_clf       cost 0.3541 miss 0 {}
+04:30:29 ml_reg       cost 0.4130 miss 1 {'Ti-V': 1}
+04:30:29 hyb_clf      cost 0.3512 miss 0 {}
+04:30:29 hyb_reg      cost 0.3518 miss 1 {'Ti-V': 1}
+04:30:29 hyb_mono2    cost 0.3603 miss 0 {}

@@ -1,0 +1,9 @@
+T6dev or2 bool: cost 0.3602 miss 2
+T7dev or2 bool: cost 0.3688 miss 0 params [0.07, 0.0, inf]
+T6dev or2 witness: cost 0.3602 miss 2
+T7dev or2 witness: cost 0.3688 miss 0 params [0.07, 0.0, inf]
+T6dev and2 bool: cost 0.0668 miss 3099
+T7dev and2 bool: cost 0.0648 miss 788 params [inf, inf, inf]
+T6dev and2 witness: cost 0.0668 miss 3099
+T7dev and2 witness: cost 0.0648 miss 788 params [inf, inf, inf]
+T7dev sp_c {'cost': 0.36878887899648255, 'miss': 0} oracle {'cost': 0.2941583259511874, 'miss': 0}

@@ -1,0 +1,318 @@
+{
+ "T6dev_or2_bool": {
+  "cost": 0.36021635520638823,
+  "miss": 2,
+  "params": {
+   "Ni-Al": [
+    0.07,
+    0.0,
+    Infinity
+   ],
+   "Ni-Cr": [
+    0.07,
+    0.0,
+    Infinity
+   ],
+   "Ni-Fe": [
+    0.07,
+    0.0,
+    Infinity
+   ],
+   "Ni-Co": [
+    0.07,
+    0.0,
+    Infinity
+   ],
+   "Fe-Cr": [
+    0.0725,
+    0.0125,
+    Infinity
+   ],
+   "Fe-Al": [
+    0.07,
+    0.0,
+    Infinity
+   ],
+   "Ti-Al": [
+    0.07,
+    0.0,
+    Infinity
+   ],
+   "Ti-V": [
+    0.07,
+    0.0,
+    Infinity
+   ],
+   "Nb-Mo": [
+    0.07,
+    0.0,
+    Infinity
+   ],
+   "Co-Al": [
+    0.07,
+    0.0,
+    Infinity
+   ]
+  },
+  "miss_by_system": {
+   "Ni-Al": 0,
+   "Ni-Cr": 0,
+   "Ni-Fe": 0,
+   "Ni-Co": 0,
+   "Fe-Cr": 2,
+   "Fe-Al": 0,
+   "Ti-Al": 0,
+   "Ti-V": 0,
+   "Nb-Mo": 0,
+   "Co-Al": 0
+  }
+ },
+ "T7dev_or2_bool": {
+  "cost": 0.36878887899648255,
+  "miss": 0,
+  "params": [
+   0.07,
+   0.0,
+   Infinity
+  ]
+ },
+ "T6dev_or2_witness": {
+  "cost": 0.36021635520638823,
+  "miss": 2,
+  "params": {
+   "Ni-Al": [
+    0.07,
+    0.0,
+    Infinity
+   ],
+   "Ni-Cr": [
+    0.07,
+    0.0,
+    Infinity
+   ],
+   "Ni-Fe": [
+    0.07,
+    0.0,
+    Infinity
+   ],
+   "Ni-Co": [
+    0.07,
+    0.0,
+    Infinity
+   ],
+   "Fe-Cr": [
+    0.0725,
+    0.0125,
+    Infinity
+   ],
+   "Fe-Al": [
+    0.07,
+    0.0,
+    Infinity
+   ],
+   "Ti-Al": [
+    0.07,
+    0.0,
+    Infinity
+   ],
+   "Ti-V": [
+    0.07,
+    0.0,
+    Infinity
+   ],
+   "Nb-Mo": [
+    0.07,
+    0.0,
+    Infinity
+   ],
+   "Co-Al": [
+    0.07,
+    0.0,
+    Infinity
+   ]
+  },
+  "miss_by_system": {
+   "Ni-Al": 0,
+   "Ni-Cr": 0,
+   "Ni-Fe": 0,
+   "Ni-Co": 0,
+   "Fe-Cr": 2,
+   "Fe-Al": 0,
+   "Ti-Al": 0,
+   "Ti-V": 0,
+   "Nb-Mo": 0,
+   "Co-Al": 0
+  }
+ },
+ "T7dev_or2_witness": {
+  "cost": 0.36878887899648255,
+  "miss": 0,
+  "params": [
+   0.07,
+   0.0,
+   Infinity
+  ]
+ },
+ "T6dev_and2_bool": {
+  "cost": 0.06675455858777324,
+  "miss": 3099,
+  "params": {
+   "Ni-Al": [
+    Infinity,
+    Infinity,
+    Infinity
+   ],
+   "Ni-Cr": [
+    Infinity,
+    Infinity,
+    Infinity
+   ],
+   "Ni-Fe": [
+    Infinity,
+    Infinity,
+    Infinity
+   ],
+   "Ni-Co": [
+    Infinity,
+    Infinity,
+    Infinity
+   ],
+   "Fe-Cr": [
+    Infinity,
+    Infinity,
+    Infinity
+   ],
+   "Fe-Al": [
+    Infinity,
+    Infinity,
+    Infinity
+   ],
+   "Ti-Al": [
+    Infinity,
+    Infinity,
+    Infinity
+   ],
+   "Ti-V": [
+    Infinity,
+    Infinity,
+    Infinity
+   ],
+   "Nb-Mo": [
+    Infinity,
+    Infinity,
+    Infinity
+   ],
+   "Co-Al": [
+    Infinity,
+    Infinity,
+    Infinity
+   ]
+  },
+  "miss_by_system": {
+   "Ni-Al": 224,
+   "Ni-Cr": 283,
+   "Ni-Fe": 95,
+   "Ni-Co": 31,
+   "Fe-Cr": 832,
+   "Fe-Al": 274,
+   "Ti-Al": 108,
+   "Ti-V": 648,
+   "Nb-Mo": 429,
+   "Co-Al": 175
+  }
+ },
+ "T7dev_and2_bool": {
+  "cost": 0.0648287468075976,
+  "miss": 788,
+  "params": [
+   Infinity,
+   Infinity,
+   Infinity
+  ]
+ },
+ "T6dev_and2_witness": {
+  "cost": 0.06675455858777324,
+  "miss": 3099,
+  "params": {
+   "Ni-Al": [
+    Infinity,
+    Infinity,
+    Infinity
+   ],
+   "Ni-Cr": [
+    Infinity,
+    Infinity,
+    Infinity
+   ],
+   "Ni-Fe": [
+    Infinity,
+    Infinity,
+    Infinity
+   ],
+   "Ni-Co": [
+    Infinity,
+    Infinity,
+    Infinity
+   ],
+   "Fe-Cr": [
+    Infinity,
+    Infinity,
+    Infinity
+   ],
+   "Fe-Al": [
+    Infinity,
+    Infinity,
+    Infinity
+   ],
+   "Ti-Al": [
+    Infinity,
+    Infinity,
+    Infinity
+   ],
+   "Ti-V": [
+    Infinity,
+    Infinity,
+    Infinity
+   ],
+   "Nb-Mo": [
+    Infinity,
+    Infinity,
+    Infinity
+   ],
+   "Co-Al": [
+    Infinity,
+    Infinity,
+    Infinity
+   ]
+  },
+  "miss_by_system": {
+   "Ni-Al": 224,
+   "Ni-Cr": 283,
+   "Ni-Fe": 95,
+   "Ni-Co": 31,
+   "Fe-Cr": 832,
+   "Fe-Al": 274,
+   "Ti-Al": 108,
+   "Ti-V": 648,
+   "Nb-Mo": 429,
+   "Co-Al": 175
+  }
+ },
+ "T7dev_and2_witness": {
+  "cost": 0.0648287468075976,
+  "miss": 788,
+  "params": [
+   Infinity,
+   Infinity,
+   Infinity
+  ]
+ },
+ "T7dev_sp_c": {
+  "cost": 0.36878887899648255,
+  "miss": 0
+ },
+ "T7dev_oracle": {
+  "cost": 0.2941583259511874,
+  "miss": 0
+ }
+}

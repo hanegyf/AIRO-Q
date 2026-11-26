@@ -110,4 +110,12 @@ The definitions of C, K and M, the formula, the truth table, the total-cost form
 5. Click "Upload CSV" and select the file. The server checks the file and computes the bits. This can take some time for a large file.
 6. If the file is correct, the app adds it as a new dataset and shows it. If the file has an error, the app shows the error message under the header. Correct the file and upload it again.
 
+### Columns that control the bits
+
+- **C** comes from `e_sec` and `sec_status`. ub_site = (E_uhf - e_sec + 0.0001 n) / n, and C = 1 when ub_site is 0.07 or less. The bound counts only when `sec_status` is `optimal`. To test a failed SDP, set `sec_status` to `failed`. Then C = 0.
+- **K** comes from `e_k` (the Krylov energy). lb_site = max(E_uhf - e_k, 0) / n, and K = 1 when lb_site is more than 0.07.
+- **M** comes from the ML leaf. It reads all the feature columns, ub_site and lb_site included. A change to a feature changes the M score.
+- **critical** is the true label. If you change `E_c_site` or `critical`, the misses change, but the decisions do not change.
+- A real bound must be valid. If you set `e_sec` above the true energy, the certificate is false, and AND can miss a critical region. Use this to see why AND needs a valid certificate.
+
 The file must contain all the columns of an export. The label columns E_ed, E_c_site and critical are optional. Without labels, the app shows the decisions but not the misses. The maximum file size is 200 MB.

@@ -470,3 +470,26 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - User: run the open checks only if they matter for v5, else conclude v4. Orchestrator judgment: they do not. v5 design must use development data only; reading the v4 held-out outputs to choose v5 programs would leak into v5, and HO4-core and HO4-C now count as spent (v5 needs new held-out seeds). The lessons for v5 already come from dev data: SDP and Krylov bound bits are the strongest non-ML signals; CA-ALL4 receives the same bounds as features and uses them continuously, so a thresholded Boolean program loses resolution; classical probe tiers are nearly free, so T4 collapses towards T1.
 - Not done, recorded as open: T3 attribution on held-out rows, the near-duplicate report, the business sweeps, and the final opus review. None can change a verdict.
 - v4 closed as a documented negative result (D61). Background guard and lid lock stopped.
+
+## D63 (Nov 25, user): v5 starts; orchestration change
+- User, in the project thread: "Using Claude code cloud, have it run the improvements for v5 to obtain an improvement over the machine learning model. Replace the qwen subagents with opus 5.5 high effort agents, and remove the sonnet 5.5 fallback agents."
+- Done (task kit5, author opus-implementer, merged 7fb046f): opus-implementer (Opus 5.5, high effort) is the only implementer; sonnet-implementer, sonnet_allowlist, qwen-worker.sh, bench_parallel.py and the worker rules are removed; the same change is in Claude outputs/orchestration-kit.sh. Selftests: ALL PASS (repo and kit).
+- Compute: a 4-core cloud container, no GPU (the RTX 5070 machine is not used). This sets the v5 scope (D66).
+- The user's request to run v5 counts as the approval to build the v5 held-out sets after the configs are fixed (CLAUDE.md decision 4).
+
+## D64 (Nov 25): v5 ideas probed on development data only
+- Zero-miss cost (route every critical region), Dev test split, PQG bound: ML q95 0.378, ML regression 0.420, SP [UB/n > 0.07] 0.446, perfect 0.285. With deployed thresholds (val zero-miss): ML regression 0.372 with 4 misses, q95 0.388 with 0 misses, SP 0.448 with 0 misses. Edge-case weighting alone does not help: the PQG bound is too loose.
+- Leave-one-system-out, matched error (T1 metric): ML 0.527, SP 0.532, perfect 0.525. No headroom.
+- Conclusion: under equal information an SP can only match ML in ranking; the remaining levers are a tighter certificate and safety without calibration on unseen systems.
+
+## D65 (Nov 25): sector SDP bound (src/airoq/v5/sdp_sector.py)
+- Adds N_up = ceil(N/2), N_down = floor(N/2) and the spin-resolved contractions to the PQG SDP. Valid lower bound on E_0 because the Hubbard model is SU(2) symmetric (the ground multiplet has an S_z = 0 or 1/2 member). Same cost as the PQG SDP.
+- Dev n <= 4, 3,058 regions not certified by PQG: 0 violations; on a 12-region sample the median gap closed is 42%.
+- Dev n <= 4, in-distribution: SP 0.3625 (0 misses) vs ML deployed 0.347 to 0.354 (0 to 2 misses): LOSS expected for T7.
+- Dev n <= 4, leave-one-system-out with deployed thresholds: SP 0.382, 0 misses in 10 systems. ML regression pooled 0.372 (21 misses), q95 pooled 0.404 (6), classifier pooled 0.370 (14), regression loso 0.411 (0), q95 loso 0.536 (16), classifier loso 0.383 (3). Results/v5/probe_p7_n4.log.
+
+## D66 (Nov 26): v5 design (spec/ACCEPTANCE_V5.md)
+- Tests T6 (6 new alloy systems, HO5-new) and T7 (dev systems, HO5-core) of safe routing; SP-C = OR(K, NOT C) with no tuned parameter; ML pool REG, Q95, CLF x pooled, loso calibration, 5 seeds; rule in section 7.
+- Scope n <= 5 (6-site SDP costs about 75 CPU-s per region).
+- Rejected: matched-error variants (no headroom, D64); tail-weighted error (ML trains with the same weights); PQG+T2 SDP (cost); quantum-query counting tests (T2 showed that fair counting cancels the advantage).
+- Held-out configs fixed in commit f3930f9 before any held-out row existed. The HO5-new build started on Nov 26 00:52 while the dev expectation was still computing; no held-out output is read before FREEZE v5.

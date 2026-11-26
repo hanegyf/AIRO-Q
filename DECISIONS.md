@@ -493,3 +493,10 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - Scope n <= 5 (6-site SDP costs about 75 CPU-s per region).
 - Rejected: matched-error variants (no headroom, D64); tail-weighted error (ML trains with the same weights); PQG+T2 SDP (cost); quantum-query counting tests (T2 showed that fair counting cancels the advantage).
 - Held-out configs fixed in commit f3930f9 before any held-out row existed. The HO5-new build started on Nov 26 00:52 while the dev expectation was still computing; no held-out output is read before FREEZE v5.
+
+## D67 (Nov 26, 04:45 UTC): v5 development expectation is LOSS on both tests; no freeze yet
+- T6-dev (outer leave-one-system-out, 12,118 regions with 3 to 5 sites, seed 20261007, 10,000 replicates): SP-C 0.3603 with 0 misses; clf-loso 0.3541 with 0 misses, diff -0.0063 [-0.0085, -0.0043]: LOSS. Five of the six ML members miss 1 to 15 near-threshold regions (max missed E_c/n 0.0833). results/v5/eval_dev_t6/.
+- T7-dev (dev test split): LOSS (clf members about 2 to 3 points cheaper; the 5-seed tables were lost in a container restart, the 1-seed smoke table is in the v5drv report).
+- The 4-site probe (D65) did not hold with 5-site regions: the classifier calibration improves with more data.
+- The HO5-new build (configs fixed in f3930f9) continues; nothing of it has been read. Freeze waits for the user's choice.
+- Cloud container restarts when the thread is idle; background jobs stop. Long runs now run inside an active turn.

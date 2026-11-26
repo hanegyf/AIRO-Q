@@ -505,3 +505,23 @@ Recorded before any v3 held-out row exists (data/processed holds no file of seed
 - AND (secondary): TIE. Cost 0.4852, 0 misses. vs clf-loso: ML 0.19 points dearer [0.05, 0.37]; vs clf-pooled: ML 0.24 points cheaper [-0.03, +0.50], not significant.
 - SP-C: LOSS (cost 0.4911; clf-pooled 0.4829 and clf-loso 0.4871 are safe and cheaper). Oracle 0.4327.
 - Attribution: the soft OR with the bound leaf (WIT, WIT-bool, LIN) caused the misses; the veto alone (AND) kept 0 misses and was cheaper than its own ML leaf (0.4852 vs 0.4871).
+
+## D69 (2026-11-26, user): v7 starts; metric, comparator, scope
+- User, in the project thread: "Start the next version, to implement the new span program and see if it beats the Machine Learning Model." The earlier 10:30 time limit no longer stands (runs are in the cloud).
+- User decisions: (1) the v7 metric is total cost; (2) the ML comparator is the router that best matches industry practice and prior research, not an ML that mirrors our own design; (3) re-test every earlier span program that can win under these rules on dev data, with many metrics, choose the best, pre-register, then run a fresh held-out set once; (4) working prototype by 2026-12-06.
+- The user's request counts as the approval to build the fresh held-out set (CLAUDE.md decision 4), as in D63. HO7-new config fixed in commit 26c2ed8 before any held-out row existed; the build (scripts/v7_build_ho.sh) started at 15:32 UTC and no output row is read before FREEZE v7.
+- No opus-implementer agent type is available in this session, so the orchestrator wrote the v7 code (explore/v7/, scripts/v7_eval.py), as in v6.
+
+## D70 (2026-11-26): total cost and the industry-practice comparator
+- Total cost = (routed circuit executions x 2.5e-4 QPU-s x 1.60 USD/QPU-s + certificate CPU-s x 0.05 USD/core-hour) / all-quantum cost (spec/ACCEPTANCE_V7.md section 4). IBM pay-as-you-go "$96 USD / minute" read on 2026-11-26.
+- At these prices the SDP is about 3e-8 of the quantum cost, so total cost equals quantum cost to 7 decimals. Consequence: SDP-time savings (lazy leaf 11 to 24%, early stop 13%) are real but do not change total cost. Rejected: an exchange rate that makes SDP time matter (no price basis).
+- Comparator IND: gradient-boosted classifier on the standard cheap descriptors (FEATS_ALL + quantum_cost), validation zero-miss threshold. Citations: Duan et al. JCTC 2020 and JPCL 2020 (ML on cheap descriptors decides when a multireference method is needed), RouteLLM 2024 and FrugalGPT 2023 (learned router with a held-out threshold), Grinsztajn et al. NeurIPS 2022 (boosted trees for tabular data). Rejected as primary: the research-grade v5 members (they read our SDP and Krylov bounds, which is our research, user decision 2); they stay as context.
+
+## D71 (2026-11-26): v7 development re-test and champion
+- Routers re-tested (explore/v7/v7_dev.py, 5 seeds): SP-C, AND, SIZE, WIT, WIT-bool, LIN, FB, AND-IND, OR-IND, AND-FULLP, SP-MID (v4 B2 form), SP-MP2 (v4 B6 form). Not re-tested, with reason: the v1 function I or P or (C and (S or D or U)) routes a superset of its ML bit P, so it cannot cost less than the ML it contains; the v3 F programs on ML score bits are superseded by AND and WIT; the v4 ranking programs B0 to B9 reduce under safe routing to SP-C, SP-MID or SP-MP2; the T2 query-count programs measure query count, which total cost does not contain.
+- Results in spec/ACCEPTANCE_V7.md section 9. T6-dev: every industry member misses critical regions (1 to 16 over 5 seeds) at cost 0.73 to 0.82; safe span programs LIN 0.3502, AND 0.3529, FB 0.3538, SP-C 0.3603.
+- Champion AND (cheapest router with 0 misses on T6-dev, T7-dev and v6 HO5-new). LIN and WIT missed on HO5-new (D68).
+- Most of the gain over IND is the SDP certificate information (AND-IND 0.3598 vs IND 0.7434 on T6-dev); the span-program structure lets that information act as a hard veto with no calibration.
+
+## FREEZE v7 (2026-11-26, before any HO7-new row was read)
+- Binding spec: spec/ACCEPTANCE_V7.md. Champion AND, primary comparator IND, metric total cost, rule in section 7. Driver: scripts/v7_eval.py with explore/v7/v7_lib.py and v7_dev.py; dry run on the dev test split passed (results/v7/dryrun_dev, equal to T7-dev). HO7-new is evaluated once, at this commit, after the build ends.

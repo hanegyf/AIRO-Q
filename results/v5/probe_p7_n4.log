@@ -1,0 +1,36 @@
+sector rows 3058 violations 0 statuses {'optimal': 3048, 'optimal_inaccurate': 10}
+{'sys': 'Co-Al', 'rega_cost': np.float64(0.20659970490274424), 'rega_miss': 2, 'regb_cost': np.float64(0.24801193050365794), 'regb_miss': 0, 'q95a_cost': np.float64(0.2526576271849894), 'q95a_miss': 0, 'q95b_cost': np.float64(0.9209878576358197), 'q95b_miss': 0, 'clfa_cost': np.float64(0.21704563458290688), 'clfa_miss': 0, 'clfb_cost': np.float64(0.22905785770505843), 'clfb_miss': 0, 'SP_cost': np.float64(0.2153039841257268), 'SP_miss': 0}
+{'sys': 'Fe-Al', 'rega_cost': np.float64(0.31816638224084476), 'rega_miss': 1, 'regb_cost': np.float64(0.352772489875218), 'regb_miss': 0, 'q95a_cost': np.float64(0.3454427402843162), 'q95a_miss': 0, 'q95b_cost': np.float64(0.6189637894899555), 'q95b_miss': 0, 'clfa_cost': np.float64(0.29712382569696577), 'clfa_miss': 3, 'clfb_cost': np.float64(0.3142173920653231), 'clfb_miss': 0, 'SP_cost': np.float64(0.3168961173800499), 'SP_miss': 0}
+{'sys': 'Fe-Cr', 'rega_cost': np.float64(0.7381274444803327), 'rega_miss': 1, 'regb_cost': np.float64(0.7848524272165015), 'regb_miss': 0, 'q95a_cost': np.float64(0.75071132551216), 'q95a_miss': 0, 'q95b_cost': np.float64(0.8725722394455084), 'q95b_miss': 0, 'clfa_cost': np.float64(0.7261221872827371), 'clfa_miss': 0, 'clfb_cost': np.float64(0.7363638151052131), 'clfb_miss': 0, 'SP_cost': np.float64(0.7363638151052131), 'SP_miss': 0}
+{'sys': 'Nb-Mo', 'rega_cost': np.float64(0.45870080927369034), 'rega_miss': 10, 'regb_cost': np.float64(0.5341288738012376), 'regb_miss': 0, 'q95a_cost': np.float64(0.6097265448369934), 'q95a_miss': 0, 'q95b_cost': np.float64(0.6044722409465149), 'q95b_miss': 16, 'clfa_cost': np.float64(0.4465238847184138), 'clfa_miss': 7, 'clfb_cost': np.float64(0.5382999961109691), 'clfb_miss': 0, 'SP_cost': np.float64(0.5265167995934974), 'SP_miss': 0}
+{'sys': 'Ni-Al', 'rega_cost': np.float64(0.23448068088297108), 'rega_miss': 3, 'regb_cost': np.float64(0.27942280841125716), 'regb_miss': 0, 'q95a_cost': np.float64(0.2501896695466386), 'q95a_miss': 1, 'q95b_cost': np.float64(0.39237682176181105), 'q95b_miss': 0, 'clfa_cost': np.float64(0.234411308795817), 'clfa_miss': 4, 'clfb_cost': np.float64(0.23735629869665645), 'clfb_miss': 3, 'SP_cost': np.float64(0.2516264571586577), 'SP_miss': 0}
+{'sys': 'Ni-Co', 'rega_cost': np.float64(0.07721411417205729), 'rega_miss': 0, 'regb_cost': np.float64(0.0976550545788235), 'regb_miss': 0, 'q95a_cost': np.float64(0.06959358398539778), 'q95a_miss': 4, 'q95b_cost': np.float64(0.08416193373713478), 'q95b_miss': 0, 'clfa_cost': np.float64(0.07721411417205729), 'clfa_miss': 0, 'clfb_cost': np.float64(0.07721411417205729), 'clfb_miss': 0, 'SP_cost': np.float64(0.07721411417205729), 'SP_miss': 0}
+{'sys': 'Ni-Cr', 'rega_cost': np.float64(0.3245539805388352), 'rega_miss': 0, 'regb_cost': np.float64(0.3592778283563484), 'regb_miss': 0, 'q95a_cost': np.float64(0.33568081806634326), 'q95a_miss': 1, 'q95b_cost': np.float64(0.36739183166153233), 'q95b_miss': 0, 'clfa_cost': np.float64(0.32590740441113947), 'clfa_miss': 0, 'clfb_cost': np.float64(0.3266012570719474), 'clfb_miss': 0, 'SP_cost': np.float64(0.3245539805388352), 'SP_miss': 0}
+{'sys': 'Ni-Fe', 'rega_cost': np.float64(0.0825462314114816), 'rega_miss': 0, 'regb_cost': np.float64(0.09931339463646939), 'regb_miss': 0, 'q95a_cost': np.float64(0.1066930833976988), 'q95a_miss': 0, 'q95b_cost': np.float64(0.10754969830458902), 'q95b_miss': 0, 'clfa_cost': np.float64(0.0825462314114816), 'clfa_miss': 0, 'clfb_cost': np.float64(0.08451244988898039), 'clfb_miss': 0, 'SP_cost': np.float64(0.0825462314114816), 'SP_miss': 0}
+{'sys': 'Ti-Al', 'rega_cost': np.float64(0.31076604358197507), 'rega_miss': 4, 'regb_cost': np.float64(0.36994010350077694), 'regb_miss': 0, 'q95a_cost': np.float64(0.35061068557940667), 'q95a_miss': 0, 'q95b_cost': np.float64(0.3966549178366942), 'q95b_miss': 0, 'clfa_cost': np.float64(0.31716243625957524), 'clfa_miss': 0, 'clfb_cost': np.float64(0.3182903142351905), 'clfb_miss': 0, 'SP_cost': np.float64(0.31716243625957524), 'SP_miss': 0}
+{'sys': 'Ti-V', 'rega_cost': np.float64(0.9693880062770844), 'rega_miss': 0, 'regb_cost': np.float64(0.9806750219318116), 'regb_miss': 0, 'q95a_cost': np.float64(0.9725865618491812), 'q95a_miss': 0, 'q95b_cost': np.float64(0.995959933283621), 'q95b_miss': 0, 'clfa_cost': np.float64(0.9716350047992828), 'clfa_miss': 0, 'clfb_cost': np.float64(0.9716350047992828), 'clfb_miss': 0, 'SP_cost': np.float64(0.9684086202159692), 'SP_miss': 0}
+     sys  rega_cost  rega_miss  regb_cost  regb_miss  q95a_cost  q95a_miss  q95b_cost  q95b_miss  clfa_cost  clfa_miss  clfb_cost  clfb_miss  SP_cost  SP_miss
+0  Co-Al     0.2066          2     0.2480          0     0.2527          0     0.9210          0     0.2170          0     0.2291          0   0.2153        0
+1  Fe-Al     0.3182          1     0.3528          0     0.3454          0     0.6190          0     0.2971          3     0.3142          0   0.3169        0
+2  Fe-Cr     0.7381          1     0.7849          0     0.7507          0     0.8726          0     0.7261          0     0.7364          0   0.7364        0
+3  Nb-Mo     0.4587         10     0.5341          0     0.6097          0     0.6045         16     0.4465          7     0.5383          0   0.5265        0
+4  Ni-Al     0.2345          3     0.2794          0     0.2502          1     0.3924          0     0.2344          4     0.2374          3   0.2516        0
+5  Ni-Co     0.0772          0     0.0977          0     0.0696          4     0.0842          0     0.0772          0     0.0772          0   0.0772        0
+6  Ni-Cr     0.3246          0     0.3593          0     0.3357          1     0.3674          0     0.3259          0     0.3266          0   0.3246        0
+7  Ni-Fe     0.0825          0     0.0993          0     0.1067          0     0.1075          0     0.0825          0     0.0845          0   0.0825        0
+8  Ti-Al     0.3108          4     0.3699          0     0.3506          0     0.3967          0     0.3172          0     0.3183          0   0.3172        0
+9   Ti-V     0.9694          0     0.9807          0     0.9726          0     0.9960          0     0.9716          0     0.9716          0   0.9684        0
+rega_cost    0.3721
+rega_miss    2.1000
+regb_cost    0.4106
+regb_miss    0.0000
+q95a_cost    0.4044
+q95a_miss    0.6000
+q95b_cost    0.5361
+q95b_miss    1.6000
+clfa_cost    0.3696
+clfa_miss    1.4000
+clfb_cost    0.3834
+clfb_miss    0.3000
+SP_cost      0.3817
+SP_miss      0.0000

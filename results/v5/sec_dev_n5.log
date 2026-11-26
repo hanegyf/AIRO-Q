@@ -8,3 +8,13 @@ saved 1 of 2417 wall 11 s
   prob.solve(solver=solver, **kw)
 /home/user/airo-q/src/airoq/v5/sdp_sector.py:88: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
   prob.solve(solver=solver, **kw)
+saved 201 of 2417 wall 916 s
+saved 401 of 2417 wall 1531 s
+saved 601 of 2417 wall 2175 s
+saved 801 of 2417 wall 2805 s
+saved 1001 of 2417 wall 3446 s
+saved 1201 of 2417 wall 4065 s
+regions 5475 done 4406 to do 1069
+saved 1 of 1069 wall 4 s
+saved 201 of 1069 wall 188 s
+saved 401 of 1069 wall 372 s

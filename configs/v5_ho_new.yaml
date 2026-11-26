@@ -1,0 +1,77 @@
+# AIRO-Q v5 HO5-new held-out set: default.yaml with a new seed, 6 new alloy systems and 180 bases. Built only after FREEZE v5.
+seed: 20261501
+tag: v5_ho_new
+
+data:
+  n_base: 180                  # distinct base structures (the unit of train/val/test splitting)
+  variants_per_base: 3        # perturbed variants (T, strain, vacancies) per base structure; never split apart
+  systems:                    # v5 HO5-new: alloy systems that never appear in development data (aerospace alloy families)
+    Al-Cu: [A1]                # 2xxx aluminium alloys
+    Ni-Ti: [B2]                # NiTi shape-memory alloys
+    Ti-Nb: [A2]                # beta titanium alloys
+    Co-Cr: [A1]                # cobalt superalloys
+    Ni-Mo: [A1]                # nickel-molybdenum (Hastelloy-type) alloys
+    Fe-Co: [A2, B2]            # Fe-Co soft magnetic alloys
+  fragment_sizes: {3: 0.1, 4: 0.3, 5: 0.35, 6: 0.25}     # target fragment size (atoms = sites = qubits/2)
+  min_fragment_size: 3
+  vacancy_max: 0.06
+  swap_max: 0.08              # antisite swap fraction in ordered phases
+  strain_max: 0.03            # hydrostatic and shear strain amplitudes
+  T_range: [100.0, 1500.0]    # K
+  sigma_T_ref: 0.045          # rms thermal displacement (Angstrom) at 300 K, scaling as sqrt(T/300)
+  composition_range: [0.10, 0.50]   # fraction of element B in random solid solutions
+  external_dir: data/external # optional user-supplied CIF/POSCAR files (e.g. from Materials Project / JARVIS)
+
+model:                        # one-orbital-per-atom Hubbard-type model (see docs/DESIGN.md section 2)
+  t0: 1.0                     # hopping at the elemental reference bond length (model eV)
+  hop_exponent: 5.0           # Harrison-type r^-5 d-d scaling
+  bond_cutoff_factor: 1.35    # bonded if r <= factor * reference bond length
+  kappa: 2.0                  # on-site energy = -kappa * electronegativity (model eV per Pauling unit)
+  U0: 4.0                     # on-site repulsion scale for 3d metals (model eV)
+  U_period_factor: {4: 1.0, 5: 0.7, 6: 0.55}
+  U_sp_factor: 0.45           # sp metals (e.g. Al)
+  filling_divisor: 6.0        # electrons per site = n_valence / divisor (s+d electrons over ~6 effective orbitals), clipped
+  filling_clip: [0.1, 1.9]
+
+solver:
+  uhf_guesses: 4
+  uhf_max_iter: 200
+  uhf_tol: 1.0e-8
+  max_spin_imbalance: 4       # sectors with N_up - N_down above this are skipped (both solvers)
+
+label:
+  tolerance_per_site: 0.07    # criticality: correlation energy missed by UHF per fragment atom (model eV)
+                              # (a design parameter; see report for class balance and sensitivity)
+
+quantum_cost:                 # modelled costs (assumptions, flagged in the report)
+  precision_fraction: 0.25    # target shot precision = fraction * (tolerance_per_site * n_sites)
+  n_energy_evaluations: 100   # assumed optimiser iterations per VQE solve
+  hva_layers: 3               # layers used for resource accounting
+
+split:
+  train: 0.55
+  val: 0.20
+  test: 0.25
+
+ml:
+  n_estimators: 300
+  min_samples_leaf: 3
+
+experiments:
+  n_seeds: 5                      # independent ML retrainings + router re-tuning (seed, seed+1, ...)
+  n_boot: 1000                    # cluster-bootstrap replicates (resampling base structures)
+  eps_grid: [0.002, 0.003, 0.004, 0.006, 0.008, 0.010, 0.013, 0.016, 0.020, 0.025, 0.030, 0.036, 0.042]
+  targets: [0.005, 0.010, 0.020, 0.030]        # matched-error targets (model-eV per atom) for cost comparison
+  budget_fracs: [0.15, 0.25, 0.35, 0.50]       # equal-budget comparison: fraction of the route-everything cost
+  rel_targets: [0.10, 0.20, 0.40]              # generalisation: target error as a fraction of the all-classical error
+  gate_eps: 0.004                              # operating point of the span-program gate used by the resource-aware router
+  hardware:
+    q_max: [6, 8, 10, 12]
+    depth_quantiles: [0.25, 0.5, 0.75, 1.0]    # D_max as quantiles of the predicted circuit depth
+  noise:
+    p2q: [0.0, 1.0e-6, 1.0e-5, 1.0e-4, 1.0e-3]
+  feature_noise: [0.0, 0.1, 0.25, 0.5]
+  threshold_shift: [-0.10, -0.05, 0.05, 0.10]  # shift of each threshold, in units of training-set quantile
+  shifts:
+    temperature: {col: T, train_max: 700.0, test_min: 1100.0}
+    vacancy: {col: vac_frac, train_max: 0.02, test_min: 0.04}

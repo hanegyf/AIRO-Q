@@ -31,6 +31,7 @@ ROUTERS = ["AND", "IND", "full-clf-loso", "full-clf-pooled", "SP-C", "oracle", "
 SIGNAL_INPUTS = ["E_uhf", "e_k", "gap_sec", "kf_c", "rmax_c", "kf_j", "rmax_j", "p0", "k_sigma2", "m_mp2", "g_count", "g_spread", "t_ub"]
 REQUIRED_COLUMNS = list(dict.fromkeys(E.KEYS + ["system", "base_id", "n_sites", "quantum_cost"] + direct_features() + SIGNAL_INPUTS + ["e_sec", "sec_status"]))
 LABEL_COLUMNS = ["E_ed", "E_c_site", "critical"]
+OPTIONAL_EXPORT = ["e_sdp", "sdp_status", "pqg_time"]  # the PQG bound of the dev frame: C and the SDP cost read it when present
 # display name: (name v7_lib expects, label, family, description)
 INFO = {
     "AND": ("AND", "AND span program (champion)", "span",
@@ -149,7 +150,7 @@ class Store:
         # d: frame after E.with_signals; the raw columns are unchanged by it, so d[cols] is the raw merged frame
         d = d.reset_index(drop=True)
         labels = "critical" in d.columns
-        cols = REQUIRED_COLUMNS + [c for c in LABEL_COLUMNS if c in d.columns] + ["sec_time"]
+        cols = REQUIRED_COLUMNS + [c for c in LABEL_COLUMNS + OPTIONAL_EXPORT if c in d.columns] + ["sec_time"]
         if "sec_time" not in d.columns:
             d["sec_time"] = 0.0
         if "pqg_time" not in d.columns:

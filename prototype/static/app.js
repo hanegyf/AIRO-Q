@@ -168,28 +168,28 @@ function missText(r, si) {
   return tot === 0 ? '0' : r.misses_per_seed.join(', ');
 }
 
-function missChip(r, si) {
-  if (!Array.isArray(r.misses_per_seed)) return '<span class="chip">no labels</span>';
+function missCell(r, si) {
+  if (!Array.isArray(r.misses_per_seed)) return '<span class="dim">no labels</span>';
   const n = si === null ? r.misses_per_seed.reduce((a, b) => a + b, 0) : r.misses_per_seed[si];
-  return n === 0 ? '<span class="chip chip-good">✓ safe</span>' : `<span class="chip chip-bad">✕ ${n} missed</span>`;
+  if (n === 0) return '0';
+  return `<span class="miss">${n}</span>${si === null ? ` <span class="dim">(${r.misses_per_seed.join(', ')})</span>` : ''}`;
 }
 
-function cardHtml(r, si) {
-  const cls = r.name === 'AND' ? ' is-champion' : (r.name === 'IND' ? ' is-industry' : '');
-  const role = ROUTER_ROLE[r.name] || r.family;
-  const chipCls = r.name === 'AND' ? 'chip chip-champion' : (r.name === 'IND' ? 'chip chip-industry' : 'chip');
+function rowHtml(r, si) {
+  const cls = r.name === 'AND' ? ' class="is-champion"' : '';
+  const role = ROUTER_ROLE[r.name] || r.family || '';
   const cost = routerCost(r, si);
-  const maxMiss = isNum(r.max_missed_ec) ? `<dt>Largest missed E_c/site</dt><dd>${fix(r.max_missed_ec)}</dd>` : '';
-  return `<article class="card${cls}" data-testid="summary-card" data-router="${esc(r.name)}">
-    <div class="card-top"><div><div class="card-name">${esc(r.name)}</div>${r.label && r.label !== r.name ? `<div class="card-label">${esc(r.label)}</div>` : ''}</div><span class="${chipCls}">${esc(role)}</span></div>
-    <div class="card-value"><span class="big">${pct(cost)}</span><span class="unit">of all-quantum cost</span></div>
-    <div class="meter" aria-hidden="true"><span style="width:${Math.max(0, Math.min(100, (cost || 0) * 100))}%"></span></div>
-    <dl class="kv">
-      <dt>Misses ${si === null ? '(per seed)' : '(seed ' + (si + 1) + ')'}</dt><dd>${esc(missText(r, si))} ${missChip(r, si)}</dd>
-      <dt>Recall</dt><dd>${isNum(r.recall) ? r.recall.toFixed(3) : 'no labels'}</dd>
-      <dt>Routed to quantum</dt><dd>${pct(r.routed_frac)}</dd>${maxMiss}
-    </dl>
-  </article>`;
+  const w = Math.max(0, Math.min(100, (cost || 0) * 100));
+  const barCls = r.name === 'AND' ? 'and' : (r.name === 'IND' ? 'ind' : '');
+  return `<tr${cls} data-testid="summary-card" data-router="${esc(r.name)}">
+    <td><span class="rname">${esc(r.name)}</span>${r.label && r.label !== r.name ? `<span class="rlabel">${esc(r.label)}</span>` : ''}</td>
+    <td class="dim">${esc(role)}</td>
+    <td class="r cost"><span class="costbar" aria-hidden="true"><span class="${barCls}" style="width:${w}%"></span></span>${pct(cost)}</td>
+    <td class="r">${missCell(r, si)}</td>
+    <td class="r">${isNum(r.recall) ? r.recall.toFixed(3) : '<span class="dim">no labels</span>'}</td>
+    <td class="r">${pct(r.routed_frac)}</td>
+    <td class="r">${isNum(r.max_missed_ec) ? fix(r.max_missed_ec) : '<span class="dim">–</span>'}</td>
+  </tr>`;
 }
 
 function renderOverview() {
@@ -200,28 +200,35 @@ function renderOverview() {
   const lead = s.routers.filter((r) => r.name === 'AND' || r.name === 'IND');
   const rest = s.routers.filter((r) => r.name !== 'AND' && r.name !== 'IND');
   const seedNote = si === null ? 'Total cost is the mean over the 5 seeds.' : `Total cost is for seed ${si + 1} (${state.meta ? state.meta.seeds[si] : ''}).`;
+  const and = s.routers.find((r) => r.name === 'AND');
+  const ind = s.routers.find((r) => r.name === 'IND');
+  const fact = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
   panel.innerHTML = `
-    <div class="dataset-line">
-      <span>Dataset <strong>${esc(s.label)}</strong></span>
-      <span><strong>${int(s.n_regions)}</strong> regions</span>
-      <span>${s.has_labels ? `<strong>${int(s.n_critical)}</strong> critical` : 'no labels: misses are not known'}</span>
+    <dl class="facts summary">
+      ${fact('Dataset', esc(s.label))}
+      ${fact('Regions', int(s.n_regions))}
+      ${fact('Critical', s.has_labels ? int(s.n_critical) : 'no labels')}
+      ${and ? fact('AND total cost', pct(routerCost(and, si))) : ''}
+      ${ind ? fact('IND total cost', pct(routerCost(ind, si))) : ''}
+    </dl>
+    <div class="section">
+      <div class="section-head"><h2>Routers</h2><p class="section-note">${seedNote} Cost is a percent of the all-quantum cost. A miss is a critical region that the router skips.</p></div>
+      <div class="table-box"><table class="data routers-table">
+        <thead><tr><th>Router</th><th>Type</th><th class="r">Total cost</th><th class="r">Misses ${si === null ? '(5 seeds)' : '(seed ' + (si + 1) + ')'}</th><th class="r">Recall</th><th class="r">Routed to quantum</th><th class="r">Largest missed E_c/site</th></tr></thead>
+        <tbody>${s.routers.map((r) => rowHtml(r, si)).join('')}</tbody>
+      </table></div>
     </div>
     <div class="section">
-      <div class="section-head"><h2>Routers</h2><p class="section-note">${seedNote} Recall and routed fraction are means over the 5 seeds. A miss is a critical region that the router skips.</p></div>
-      <div class="cards-lead">${lead.map((r) => cardHtml(r, si)).join('')}</div>
-      <div class="cards-rest">${rest.map((r) => cardHtml(r, si)).join('')}</div>
-    </div>
-    <div class="section">
-      <div class="section-head"><h2>Total cost per router</h2><p class="section-note">Percent of the cost to send every region to quantum hardware. Lower is better.</p></div>
+      <div class="section-head"><h2>Total cost per router</h2><p class="section-note">Lower is better. The dashed line is the oracle, which routes only the critical regions.</p></div>
       <div class="box"><div class="chart" id="cost-chart"></div><div class="chart-legend" id="cost-legend"></div></div>
     </div>
     <div class="section">
-      <div class="section-head"><h2>Per system</h2><p class="section-note">Cost is normalised by the all-quantum cost of the system and is the mean over 5 seeds. Misses are summed over the 5 seeds.</p></div>
+      <div class="section-head"><h2>Per system</h2><p class="section-note">Cost is normalised by the all-quantum cost of the system (mean of 5 seeds). Misses are summed over the 5 seeds and shown only where there are any.</p></div>
       <div class="table-box">${systemTable(s)}</div>
     </div>
     <div class="section">
-      <div class="section-head"><h2>Edge cases</h2><p class="section-note">Counts over all regions. Counts that depend on the seed use seed 1. The Edge cases tab lists the regions.</p></div>
-      <div class="tiles">${edgeTiles(s.edge || {})}</div>
+      <div class="section-head"><h2>Edge cases</h2><p class="section-note">Counts over all regions. Seed-dependent counts use seed 1.</p></div>
+      <div class="table-box edge-box"><table class="data"><thead><tr><th>Case</th><th>Definition</th><th class="r">Regions</th></tr></thead><tbody>${edgeTiles(s.edge || {})}</tbody></table></div>
     </div>`;
   renderChart();
 }
@@ -233,8 +240,8 @@ function systemTable(s) {
     const cells = names.map((n) => {
       const v = (p.routers || {})[n];
       if (!v) return '<td class="r dim">–</td>';
-      const m = isNum(v.misses) ? (v.misses > 0 ? `<span class="miss">${v.misses} missed</span>` : '<span class="dim">0 missed</span>') : '<span class="dim">no labels</span>';
-      return `<td class="r router-cell">${pct(v.total_cost)}<br>${m}</td>`;
+      const m = isNum(v.misses) ? (v.misses > 0 ? `<br><span class="miss">${v.misses} missed</span>` : '') : '<br><span class="dim">no labels</span>';
+      return `<td class="r router-cell">${pct(v.total_cost)}${m}</td>`;
     }).join('');
     return `<tr><td>${esc(p.system)}</td><td class="r">${int(p.n_regions)}</td><td class="r">${isNum(p.n_critical) ? int(p.n_critical) : '–'}</td>${cells}</tr>`;
   }).join('');
@@ -254,7 +261,7 @@ function edgeTiles(e) {
   return tiles.map(([k, label, note, alarm]) => {
     const v = e[k];
     const bad = alarm && isNum(v) && v > 0;
-    return `<div class="tile${bad ? ' alert' : ''}"><span class="tile-value">${isNum(v) ? int(v) : 'no labels'}</span><span class="tile-label">${esc(label)}</span><span class="tile-note">${esc(note)}</span></div>`;
+    return `<tr><td>${esc(label)}</td><td class="dim">${esc(note)}</td><td class="r${bad ? ' miss' : ''}">${isNum(v) ? int(v) : 'no labels'}</td></tr>`;
   }).join('');
 }
 
@@ -283,9 +290,7 @@ function renderChart() {
     const w = Math.max(0, x(v) - x(0));
     const bh = 16;
     const by = y + (rowH - bh) / 2;
-    // bar with a 4 px rounded data end and a square end at the baseline
-    const rr = Math.min(4, w / 2);
-    const path = `M${x(0)},${by} h${w - rr} a${rr},${rr} 0 0 1 ${rr},${rr} v${bh - 2 * rr} a${rr},${rr} 0 0 1 ${-rr},${rr} h${-(w - rr)} Z`;
+    const path = `M${x(0)},${by} h${w} v${bh} h${-w} Z`;
     const strong = r.name === 'AND' || r.name === 'IND';
     svg += `<g class="row" tabindex="0" data-router="${esc(r.name)}" aria-label="${esc(r.name)}: total cost ${pct(v)}, misses ${esc(missText(r, si))}">`;
     svg += `<rect class="hit" x="0" y="${y}" width="${W}" height="${rowH}"/>`;
@@ -298,7 +303,7 @@ function renderChart() {
   });
   if (oracle) {
     const ox = x(routerCost(oracle, si));
-    svg += `<line class="limit" x1="${ox}" x2="${ox}" y1="${top - 8}" y2="${H - 22}"/><text class="limit-label" x="${ox + 4}" y="${top - 12}">oracle = lower limit</text>`;
+    svg += `<line class="limit" x1="${ox}" x2="${ox}" y1="${top - 8}" y2="${H - 22}"/><text class="limit-label" x="${ox + 4}" y="${top - 12}">oracle</text>`;
   }
   box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Horizontal bar chart of total cost per router">${svg}</svg>`;
   const ticks = si === null ? '<span><svg width="10" height="12" aria-hidden="true"><line x1="5" x2="5" y1="0" y2="12" stroke="currentColor" stroke-width="1.5"/></svg> one seed</span>' : '';
@@ -560,7 +565,7 @@ function routerRows(r, s, labels) {
     let misses = '–';
     if (labels) {
       const isMiss = r.critical === true && !on;
-      miss = isMiss ? '<span class="chip chip-bad">✕ miss</span>' : '<span class="crit-no">no</span>';
+      miss = isMiss ? '<span class="miss">miss</span>' : '<span class="crit-no">no</span>';
       misses = r.critical === true ? String(arr.filter((b) => !b).length) : '0';
     }
     return `<tr><td>${esc(name)}</td><td><span class="route ${on ? 'q' : 's'}">${on ? 'Q' : 'S'}</span> ${on ? 'route to quantum' : 'skip (classical)'}</td><td class="r">${n}</td><td>${miss}</td><td class="r">${misses}</td></tr>`;
@@ -589,8 +594,8 @@ function renderDetail() {
   const nlW = Math.max(300, Math.min(580, (box.clientWidth || 580) - 40));
   box.innerHTML = `
     <div class="drawer-head">
-      <div><h2 id="detail-title">${esc(r.id)}</h2><p>System ${esc(r.system)} · ${esc(r.n_sites)} sites · base ${esc(r.base_id)} · fragment ${esc(r.frag_id)}</p></div>
-      <button type="button" class="close-btn" id="detail-close">Close (Esc)</button>
+      <div><h2 id="detail-title">${esc(r.id)}</h2><p>${esc(r.system)}, ${esc(r.n_sites)} sites, base ${esc(r.base_id)}, fragment ${esc(r.frag_id)}</p></div>
+      <button type="button" class="close-btn" id="detail-close">Close</button>
     </div>
     <div class="seed-row"><span>Bits and decisions for</span><div class="seed-seg" role="group" aria-label="Seed">${seedBtns}</div></div>
     <div class="box decision">
@@ -627,7 +632,7 @@ function renderDetail() {
         <div><dt>Share of all-quantum cost</dt><dd>${pct(r.cost_share, 3)}</dd></div>
         <div><dt>Quantum price</dt><dd>${usd === null ? '–' : '$' + int(usd)}</dd></div>
       </dl>
-      <div class="flag-list">${r.flags.length ? r.flags.map((f) => `<span class="chip ${f.endsWith('miss') ? 'chip-bad' : (f.startsWith('near') ? 'chip-warn' : '')}" title="${esc(FLAG_TEXT[f] || f)}">${esc(f)}</span>`).join('') : '<span class="section-note">No flags.</span>'}</div>
+      <div class="flag-list">${r.flags.length ? '<span class="dim">Flags:</span> ' + r.flags.map((f) => `<span class="${f.endsWith('miss') ? 'miss' : ''}" title="${esc(f)}">${esc(FLAG_TEXT[f] || f)}</span>`).join(', ') : '<span class="section-note">No flags.</span>'}</div>
     </div>`;
 }
 

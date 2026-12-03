@@ -1,0 +1,35 @@
+<objective>Write the prototype web server prototype/server.py and the front end prototype/static/ (index.html, app.css, app.js): a local web app in which the user picks a dataset or uploads one and sees, for every region, the C, K and M bits, the AND decision, and the routing of the ML routers, with total cost, misses and edge cases.</objective>
+
+<context>
+Read first: .orchestration/specs/proto-api.md (the binding API and JSON contract), docs/FINAL_REPORT_V7.md (what the numbers mean), spec/ACCEPTANCE_V7.md sections 4 to 6. Another task writes prototype/engine.py (class Store); you do not need it: the tests use a stub store with the same interface. server.py imports `from prototype.engine import Store` only inside main(), so the server module imports without the engine.
+
+Design: before you write the front end, load the design skills with the Skill tool: `artifact-design` (design fundamentals: tokens, type, layout, light and dark theme) and `dataviz` (charts, palette, stat tiles). They are written for claude.ai artifacts; apply their design guidance to this local app and ignore the publishing parts. If a skill does not load, use strong standard front-end practice and say so in your report. The look is a calm, precise engineering tool, not a marketing page.
+
+Users: a high-school research team that presents this project at the Conrad Challenge. All interface text is in Simplified Technical English: short sentences (at most 20 words), active voice, no idioms, the same term for the same concept every time (for example always "region", "critical", "route to quantum", "skip (classical)").
+
+Server (prototype/server.py):
+- `make_server(store, host="127.0.0.1", port=8000) -> http.server.ThreadingHTTPServer` serving the API of proto-api.md and the files in prototype/static/ (index.html at "/"; correct Content-Type for .html, .css, .js, .svg, .json; 404 for unknown paths; no directory listing; refuse paths that leave static/).
+- `main()`: argparse --host (default 127.0.0.1), --port (default 8000), --root (default the repo root = parent of prototype/), --ho7-dir (default None); builds Store(root=..., ho7_dir=...), prints "AIRO-Q prototype: http://HOST:PORT", serve_forever. `python3 prototype/server.py` must work from the repo root (insert the repo root on sys.path).
+- Standard library only. Upload body limit 200 MB (413 above).
+
+Front end (vanilla HTML, CSS, JS; no build step; no network requests except to this server; no external fonts or CDNs, so it works offline):
+1. Header: title "AIRO-Q routing prototype", dataset selector (data-testid="dataset-select", fills from /api/datasets), seed selector (data-testid="seed-select": "Seed 1" to "Seed 5" and "All seeds"; "All seeds" shows per-seed values or counts over seeds), upload control (data-testid="upload-input", input type=file accepting .csv,.gz; on success select the new dataset; on error show the server message in data-testid="upload-error").
+2. Overview tab (data-testid="tab-overview"): one card per router (data-testid="summary-card", data-router="<name>") with total cost (as a percent of all-quantum cost), misses (per seed, or "no labels"), recall, routed fraction; AND and IND highlighted as champion and industry comparator. A horizontal bar chart of total cost per router, the oracle marked as the lower limit. A per-system table (cost and misses per router). Edge-case counters from summary.edge.
+3. Regions tab (data-testid="tab-regions"): a table (one row per region: data-testid="region-row", data-region-id="<id>") with id, system, n_sites, E_c_site, critical, C, K, M, AND, IND, full-clf-pooled; filters for system, critical, flags (data-testid="flag-filter", one option per flag of proto-api.md plus "all"), and text search by id; sorting by column; pagination of 100 rows (4,080 rows must stay fast).
+4. Region detail (data-testid="region-detail"), opened by a click on a row: the span program AND(NOT C, OR(K, M)) drawn as an inline SVG gate diagram whose inputs and gates show their true or false values for the selected seed; the bits as data-testid="bit-C", "bit-K", "bit-M" with text "1" or "0"; the decision as data-testid="decision-AND" with text "route to quantum" or "skip (classical)"; one plain sentence that says why (for example "C = 1: the SDP certificate proves that the region is not critical, so AND skips it."); a number line from 0 to 0.15 that shows lb_site, ub_site, E_c_site (if labels) and the threshold 0.07; the M score against its threshold; a table of every router's decision for this region and whether it is a miss; the region's quantum cost and its share.
+5. Edge cases tab (data-testid="tab-edge"): lists with counts: IND misses (flag ind_miss), AND misses (flag and_miss; show "none" when empty), critical regions near the threshold, non-critical regions near the threshold, regions where C vetoes IND, regions where AND and IND disagree; each item opens the region detail.
+6. About tab (data-testid="tab-about"): in Simplified Technical English, what C, K and M are, the formula, the domain {0,1}^3 and the range {0,1} of the function, the total-cost formula and prices (from /api/meta), and the limits (regions of 3 to 5 sites; modelled quantum cost; the gain over IND is mostly the certificate information; full-clf-loso is the leaf M of AND).
+- Theme: CSS custom properties on :root, a dark theme under prefers-color-scheme: dark, readable at 1280 px and at 390 px width (no horizontal page scroll; tables scroll inside their own box). Keyboard: tabs and rows are focusable and Enter opens a row. Loading and error states for every request.
+</context>
+
+<files>prototype/server.py, prototype/static/index.html, prototype/static/app.css, prototype/static/app.js, prototype/README.md (run instructions in Simplified Technical English: requirements, copy of the HO7-new files to data/v7/ or AIROQ_HO7_DIR, `pip install -r prototype/requirements.txt`, `python3 prototype/engine.py --build` (first run fits the models, a few minutes), `python3 prototype/server.py`, open http://127.0.0.1:8000, how to upload and edit an export, what each tab shows). Nothing else.</files>
+
+<interface>prototype/server.py: make_server(store, host="127.0.0.1", port=8000) -> ThreadingHTTPServer; main(). The stable data-testid attributes listed above are part of the interface (the tests use them).</interface>
+
+<tests>tests/test_proto_server.py and tests/proto_ui_smoke.js (do not edit). Acceptance command:
+`python3 -m pytest -q tests/test_proto_server.py 2>&1 | tail -20`
+The test starts make_server with a stub store on a free port, checks every endpoint, and runs the Node Playwright smoke test (Chromium is pre-installed; `require('playwright')` works; do not install browsers).</tests>
+
+<constraints>No new dependencies (Python standard library for the server; no npm packages in the app). Do not edit the tests or any file outside the list. Code style: CLAUDE.md "Code style" (applies to Python and JS).</constraints>
+
+<stop_conditions>If the contract is ambiguous or contradicts the tests, stop and report; do not invent new API fields.</stop_conditions>

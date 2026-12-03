@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AIRO-Q routing prototype</title>
 <link rel="icon" href="data:,">
+<link rel="preload" href="fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <h1>AIRO-Q routing prototype</h1>
-      <p class="brand-sub">Which regions go to the quantum computer, and why</p>
-    </div>
+  <div class="shell"><div class="topbar-inner shell-inner">
+    <h1 class="product"><b>AIRO-Q</b> Routing</h1>
+    <span class="shell-note">Prototype v7, runs locally</span>
+  </div></div>
+  <div class="topbar-inner toolbar">
     <div class="controls">
       <label class="field">
         <span class="field-label">Dataset</span>
-        <select id="dataset-select" data-testid="dataset-select" disabled><option>Loading datasets…</option></select>
+        <select id="dataset-select" data-testid="dataset-select" disabled><option>Loading datasets</option></select>
       </label>
       <label class="field">
         <span class="field-label">Seed</span>

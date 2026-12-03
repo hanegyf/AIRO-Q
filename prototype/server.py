@@ -11,7 +11,7 @@ STATIC = os.path.join(HERE, "static")
 REPO_ROOT = os.path.dirname(HERE)
 MAX_UPLOAD = 200 * 1024 * 1024
 TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
-         ".svg": "image/svg+xml", ".json": "application/json; charset=utf-8", ".png": "image/png", ".ico": "image/x-icon",
+         ".svg": "image/svg+xml", ".json": "application/json; charset=utf-8", ".png": "image/png", ".woff2": "font/woff2", ".ico": "image/x-icon",
          ".txt": "text/plain; charset=utf-8", ".md": "text/plain; charset=utf-8"}
 
 

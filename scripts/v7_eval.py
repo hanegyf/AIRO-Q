@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
 
-sys.path[:0] = ["src", "versions/v1/airo-qs/src", "scripts", "explore/v7"]
+sys.path[:0] = ["src", "versions/v1/airo-qs/src", "scripts"]
 import v5_eval as E
 import v7_dev as V
 import v7_lib as L

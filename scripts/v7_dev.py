@@ -1,6 +1,6 @@
 # v7 development study (dev rows only): every earlier span-program design that could win under the v7 rules, against
 # the industry-practice ML router (IND) and context ML routers, on total cost and many secondary metrics.
-# usage: PYTHONPATH=src:versions/v1/airo-qs/src python3 explore/v7/v7_dev.py DEV.pkl OUTDIR [JOBS] [NSEEDS]
+# usage: PYTHONPATH=src:versions/v1/airo-qs/src python3 scripts/v7_dev.py DEV.pkl OUTDIR [JOBS] [NSEEDS]
 # Tests: T6-dev = outer leave-one-system-out over the 10 dev systems (the "new alloy" analog); T7-dev = train+val -> test.
 import json
 import os
@@ -12,7 +12,7 @@ import pandas as pd
 from joblib import Parallel, delayed
 from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor, RandomForestClassifier
 
-sys.path[:0] = ["src", "versions/v1/airo-qs/src", "explore/v7"]
+sys.path[:0] = ["src", "versions/v1/airo-qs/src", "scripts"]
 from airoq import certified as C
 from airoq.certified import direct_features
 import v7_lib as L

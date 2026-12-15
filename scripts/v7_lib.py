@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-sys.path[:0] = ["src", "versions/v1/airo-qs/src", "explore/v6sp"]
+sys.path[:0] = ["src", "versions/v1/airo-qs/src", "scripts"]
 from airoq import certified as C
 from airo_qs.evaluation.metrics import cluster_bootstrap_weights
 import probe5 as P

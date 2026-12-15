@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
 
-sys.path[:0] = ["src", "versions/v1/airo-qs/src", "explore/v6sp"]
+sys.path[:0] = ["src", "versions/v1/airo-qs/src", "scripts"]
 sys.argv += ["x", "y"][: max(0, 3 - len(sys.argv))]
 import probe5 as P
 from airoq import certified as C

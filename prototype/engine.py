@@ -14,7 +14,7 @@ import sklearn
 from joblib import Parallel, delayed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path[:0] = [os.path.join(ROOT, p) for p in ("src", "versions/v1/airo-qs/src", "scripts", "explore/v7", "explore/v6sp")]
+sys.path[:0] = [os.path.join(ROOT, p) for p in ("src", "versions/v1/airo-qs/src", "scripts")]
 import v5_eval as E
 import v7_dev as V
 import v7_lib as L

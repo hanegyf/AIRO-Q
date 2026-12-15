@@ -1,5 +1,5 @@
-# v6 evaluation driver (spec/ACCEPTANCE_V6.md): WIT (primary) and AND (secondary) against the six v5 ML members on T6.
-# usage: PYTHONPATH=src:versions/v1/airo-qs/src OMP_NUM_THREADS=1 python3 scripts/v6_eval.py --ho DATA --sec SEC --out DIR
+# v6 evaluation driver (versions/v6/spec/ACCEPTANCE_V6.md): WIT (primary) and AND (secondary) against the six v5 ML members on T6.
+# usage: PYTHONPATH=src:versions/v1/airo-qs/src OMP_NUM_THREADS=1 python3 versions/v6/scripts/v6_eval.py --ho DATA --sec SEC --out DIR
 #        --dry-run evaluates on the dev test split in place of the held-out data (code check only).
 import argparse
 import json

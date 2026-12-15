@@ -19,7 +19,7 @@ from airoq.evalx.speed import best_order, break_even_fraction, lazy_reads, quant
 from airoq.experiments.run_eval import ETA, file_sha256
 from airoq.spstar.function import bits, decide
 from airoq.spstar.tune import tune
-from airoq.suite.direct import fit_direct, predict_energy
+from airoq.certified import fit_direct, predict_energy
 
 EPS_INDEX = (3, 5, 8, 10)  # positions in the eps grid: 0.006, 0.010, 0.020, 0.030
 MODELS_READ = {"SP": ("hgb", "rf_all"), "SP-F": ("hgb", "rf_all"), "CA6": ("hgb", "rf_all"), "CA6-F": ("hgb", "rf_all"),

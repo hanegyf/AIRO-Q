@@ -16,7 +16,7 @@ from joblib import Parallel, delayed
 
 sys.path.insert(0, "src")
 sys.path.insert(0, "versions/v1/airo-qs/src")
-from airoq.v5 import certified as C
+from airoq import certified as C
 
 TAU = 0.07
 SEEDS = [20261007, 20261008, 20261009, 20261010, 20261011]

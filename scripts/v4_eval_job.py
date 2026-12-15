@@ -21,7 +21,7 @@ from airoq.evalx3.stats_points import cell_table
 from airoq.experiments.t4_dev import load_dev4, run_seed4
 from airoq.experiments.t5_dev import run_seed5
 from airoq.spv3.formula import truth_table
-from airoq.suite.direct import direct_features
+from airoq.certified import direct_features
 from airoq.t4.acq4 import t4_signals
 from airoq.v4.agg4 import to_result
 from airoq.v4.ho_core import A4, core_results, test_frame

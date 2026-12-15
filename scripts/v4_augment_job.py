@@ -9,7 +9,7 @@ import pandas as pd
 
 from airo_qs.config import load_config
 from airo_qs.data.dataset import load_dataset, save_dataset
-from airoq.experiments.augment4 import augment_dataset4
+from airoq.augment4 import augment_dataset4
 
 
 def main():

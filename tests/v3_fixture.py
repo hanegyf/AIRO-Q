@@ -3,7 +3,7 @@ import functools
 
 from airo_qs.config import load_config
 from airo_qs.data.dataset import add_labels_and_splits, build_dataset
-from airoq.experiments.augment import augment_dataset
+from airoq.augment import augment_dataset
 
 
 @functools.lru_cache(maxsize=1)

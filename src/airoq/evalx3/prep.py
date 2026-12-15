@@ -3,7 +3,7 @@ from airo_qs.evaluation.protocol import FEATS_STRUCT
 from airoq.bits.conformal import fit_bounds
 from airoq.evalx.build import prepare
 from airoq.evalx3.plus import fit_plus, fit_reg, oof_predict, predict_plus, predict_reg
-from airoq.suite.direct import direct_features
+from airoq.certified import direct_features
 
 SIGNALS = ("r", "rp", "q", "u", "i", "m", "g", "c", "tn", "k", "rmax", "smat", "rs", "r3", "r4", "r5", "r6", "rp3", "rp4", "rp5", "rp6")
 

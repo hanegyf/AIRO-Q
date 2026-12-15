@@ -1,6 +1,6 @@
 from airo_qs.evaluation.protocol import fit_ml, make_split
 from airoq.suite.scores import SCORE_NAMES, score
-from airoq.suite.direct import fit_direct, predict_energy, direct_score
+from airoq.certified import fit_direct, predict_energy, direct_score
 import numpy as np
 
 ROUTER_SCORES = ("CU1", "CU2", "CU3", "CA1", "CA2", "CA3", "CA3A", "CA5H", "CA5R", "Oracle")

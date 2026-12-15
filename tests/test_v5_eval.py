@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from airoq.v5 import certified as C
+from airoq import certified as C
 
 spec = importlib.util.spec_from_file_location("v5_eval", "scripts/v5_eval.py")
 ev = importlib.util.module_from_spec(spec)

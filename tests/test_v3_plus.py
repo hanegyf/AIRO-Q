@@ -1,7 +1,7 @@
 import numpy as np
 
 from airoq.evalx3.plus import NEWF, fit_plus, fit_reg, material_agg, oof_predict, predict_plus, predict_reg
-from airoq.suite.direct import direct_features, fit_direct, predict_energy
+from airoq.certified import direct_features, fit_direct, predict_energy
 from v3_fixture import tiny_aug
 
 

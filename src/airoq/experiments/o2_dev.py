@@ -5,7 +5,7 @@ import json
 import os
 import argparse
 
-from airoq.suite.direct import direct_features
+from airoq.certified import direct_features
 from airoq.evalx3.plus import fit_reg, oof_predict, predict_reg
 from airoq.evalx.matched import cost_at_targets, curve, decisions_from_thresholds, tune_score_router
 from airoq.spv3.formula import build

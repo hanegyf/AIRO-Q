@@ -6,7 +6,7 @@ from airo_qs.evaluation.protocol import interp_cost_at_error
 from airoq.evalx3.plus import fit_reg, oof_predict, predict_reg
 from airoq.experiments.gates4a import ml_star_predict
 from airoq.spv4.region_graph import cluster_route, region_graph_route
-from airoq.suite.direct import direct_features
+from airoq.certified import direct_features
 from airoq.t5.greedy5 import greedy_order, prefix_decisions, tune_prefix
 from airoq.t5.nb4 import fit_kappa, nb_gain_model, nb_gain_predict, pair_features, predict_kappa
 from airoq.t5.objective import coupled_curve, neighbours, pair_index, pair_kappa

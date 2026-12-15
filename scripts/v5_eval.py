@@ -12,7 +12,7 @@ import pandas as pd
 from joblib import Parallel, delayed
 
 from airo_qs.evaluation.metrics import cluster_bootstrap_weights
-from airoq.v5 import certified as C
+from airoq import certified as C
 
 SEEDS = [20261007, 20261008, 20261009, 20261010, 20261011]
 BOOT_SEED = 778

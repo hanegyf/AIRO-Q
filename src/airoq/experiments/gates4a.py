@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 from airo_qs.evaluation.protocol import FEATS_STRUCT
-from airoq.suite.direct import direct_features
+from airoq.certified import direct_features
 from airoq.evalx3.plus import fit_plus, fit_reg, oof_predict, predict_plus, predict_reg
 from airoq.bits4.feedback_ev import feedback_evidence, stream_rank
 from airoq.v4.delta_i import delta_i

@@ -5,7 +5,7 @@ from scipy.stats import spearmanr
 from airo_qs.config import ROOT
 from airo_qs.data.dataset import load_dataset
 from airo_qs.evaluation.protocol import FEATS_ALL
-from airoq.suite.direct import DIRECT_KINDS, direct_features, direct_score, fit_direct, predict_energy
+from airoq.certified import DIRECT_KINDS, direct_features, direct_score, fit_direct, predict_energy
 
 
 @pytest.fixture(scope="module")

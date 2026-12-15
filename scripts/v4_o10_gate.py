@@ -9,7 +9,7 @@ import pandas as pd
 from sklearn.inspection import permutation_importance
 
 from airoq.evalx3.plus import fit_reg
-from airoq.suite.direct import direct_features
+from airoq.certified import direct_features
 
 seeds = [int(s) for s in sys.argv[1:]] or [20261007]
 dev = pd.read_csv("data/v4/dataset_default_aug4.csv.gz")

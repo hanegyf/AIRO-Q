@@ -20,8 +20,8 @@ import v7_dev as V
 import v7_lib as L
 import v7_eval as H
 import probe5 as P
-from airoq.v5 import certified as C
-from airoq.suite.direct import direct_features
+from airoq import certified as C
+from airoq.certified import direct_features
 from v7_build_dev import build_dev_frame
 
 TAU = 0.07

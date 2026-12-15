@@ -5,7 +5,7 @@ import pytest
 
 from airo_qs.config import load_config
 from airo_qs.data.dataset import build_dataset
-from airoq.experiments.augment import augment_base, augment_dataset
+from airoq.augment import augment_base, augment_dataset
 
 NEW = ["E_uhf_rerun", "t_ub", "m_mp2", "g_count", "g_spread", "v_gain1", "v_nfev1"]
 

@@ -1,6 +1,6 @@
 import numpy as np
 from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestRegressor
-from airoq.suite.direct import direct_features
+from airoq.certified import direct_features
 
 NEWF = ["t_ub", "m_mp2", "g_count", "g_spread"]
 

@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 
 from airoq.t5.nb4 import fit_kappa, nb_gain_model, nb_gain_predict, neighbour_aggregates, pair_features, predict_kappa
-from airoq.suite.direct import direct_features
+from airoq.certified import direct_features
 
 
 def test_neighbour_aggregates():

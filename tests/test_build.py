@@ -6,7 +6,7 @@ import pytest
 from airo_qs.config import ROOT, load_config
 from airo_qs.data.dataset import load_dataset
 from airoq.evalx.build import ROUTER_SCORES, prepare
-from airoq.suite.direct import direct_score, fit_direct, predict_energy
+from airoq.certified import direct_score, fit_direct, predict_energy
 
 
 @pytest.fixture(scope="module")

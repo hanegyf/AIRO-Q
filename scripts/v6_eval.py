@@ -12,7 +12,7 @@ from joblib import Parallel, delayed
 
 sys.path[:0] = ["src", "versions/v1/airo-qs/src", "scripts", "explore/v6sp"]
 import v5_eval as E
-from airoq.v5 import certified as C
+from airoq import certified as C
 
 SEEDS = E.SEEDS
 NBOOT = 10000

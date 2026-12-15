@@ -11,7 +11,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 
 sys.path.insert(0, "src")
 sys.path.insert(0, "versions/v1/airo-qs/src")
-from airoq.v5 import certified as C
+from airoq import certified as C
 
 TAU = 0.07
 SEED = 20261007

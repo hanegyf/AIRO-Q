@@ -18,7 +18,7 @@ step() { echo "$(date '+%F %T') $*"; }
 [ -f $AUG ] || { step "v3 augmentation, no VQE"; python3 -W ignore -c "
 from airo_qs.config import load_config
 from airo_qs.data.dataset import load_dataset, save_dataset
-from airoq.experiments.augment import augment_dataset
+from airoq.augment import augment_dataset
 save_dataset(augment_dataset(load_dataset('$RAW'), load_config('$C'), $JOBS, vqe_layers=()), '$AUG')
 "; }
 [ -f $AUG4 ] || { step "v4 augmentation"; python3 -W ignore scripts/v4_augment_job.py --config $C --data $AUG --out $AUG4 --jobs $JOBS; }

@@ -17,7 +17,7 @@ if [ "$1" = core ]; then
   AUG4=data/v4/dataset_v4_ho_core_aug4.csv.gz
   SDP=data/v4/sdp_ho_core.csv
   [ -f $RAW ] || { step "build $C"; $PY scripts/build_dataset.py --config $C --jobs $JOBS; }
-  [ -f $AUG ] || { step "v3 augmentation"; $PY -m airoq.experiments.augment --config $C --data $RAW --out $AUG --jobs $JOBS --layers 1 2 3; }
+  [ -f $AUG ] || { step "v3 augmentation"; $PY -m airoq.augment --config $C --data $RAW --out $AUG --jobs $JOBS --layers 1 2 3; }
   [ -f $AUG4 ] || { step "v4 augmentation"; $PY scripts/v4_augment_job.py --config $C --data $AUG --out $AUG4 --jobs $JOBS; }
   step "SDP bound, all rows"
   $PY scripts/v4_sdp_sample.py --scope all --config $C --data $AUG --out $SDP --max-workers ${SDP_WORKERS:-20} --max-big ${SDP_WORKERS:-20} --reserve-gb 12
@@ -34,7 +34,7 @@ elif [ "$1" = c4 ]; then
 import sys
 from airo_qs.config import load_config
 from airo_qs.data.dataset import load_dataset, save_dataset
-from airoq.experiments.augment import augment_dataset
+from airoq.augment import augment_dataset
 cfg = load_config('$C')
 save_dataset(augment_dataset(load_dataset('$RAW'), cfg, $JOBS, vqe_layers=()), '$OUT')
 "

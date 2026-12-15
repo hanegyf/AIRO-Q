@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 
 from airo_qs.config import load_config
-from airoq.experiments.augment4 import COLS4, augment_dataset4
+from airoq.augment4 import COLS4, augment_dataset4
 
 CFG = load_config("configs/default.yaml")
 

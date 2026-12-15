@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from airoq.v5 import certified as C
+from airoq import certified as C
 
 
 def frame(n=60, seed=0):

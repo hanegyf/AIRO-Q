@@ -2,7 +2,7 @@ import numpy as np
 
 from airo_qs.evaluation.protocol import FEATS_STRUCT
 from airoq.evalx3.plus import fit_plus, fit_reg, oof_predict, predict_plus, predict_reg
-from airoq.suite.direct import direct_features
+from airoq.certified import direct_features
 
 V4_FEATS = ["kf_c", "rmax_c", "kf_j", "rmax_j", "p0", "gap_clip", "k_gain", "k_sigma2"]
 

@@ -1,10 +1,43 @@
+# v7 core model code: the ML feature list and direct models, the certificate span program OR(K, NOT C),
+# the ML leaf calibration, the costs and the verdict.
+# Structure refactor (2026-12-15): this module joins 2 modules. The code of each module follows unchanged,
+# under a header with its old path. Only the import lines moved to the top; the import between these modules was removed.
+
 import numpy as np
+from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestRegressor
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
 
+from airo_qs.evaluation.protocol import FEATS_ALL
 from airo_qs.evaluation.metrics import cluster_bootstrap_weights
-from airoq.suite.direct import direct_features
 
+
+# ----- from src/airoq/suite/direct.py (was module airoq.suite.direct) -----
+DIRECT_KINDS = ("hgb", "rf")
+
+def direct_features() -> list:
+    return FEATS_ALL + ["quantum_cost"]
+
+def fit_direct(train_df, kind, seed, n_jobs=1):
+    if kind not in DIRECT_KINDS:
+        raise KeyError(kind)
+    X = train_df[direct_features()].to_numpy(dtype=np.float64)
+    y = train_df["E_c"].to_numpy(dtype=np.float64)
+    if kind == "hgb":
+        model = HistGradientBoostingRegressor(max_iter=600, learning_rate=0.05, random_state=seed)
+    else:  # kind == "rf"
+        model = RandomForestRegressor(n_estimators=300, min_samples_leaf=3, max_features=0.5, n_jobs=n_jobs, random_state=seed)
+    return model.fit(X, y)
+
+def predict_energy(model, df) -> np.ndarray:
+    X = df[direct_features()].to_numpy(dtype=np.float64)
+    return np.clip(model.predict(X), 1e-6, None).astype(np.float64)
+
+def direct_score(model, df) -> np.ndarray:
+    return predict_energy(model, df) / df["quantum_cost"].to_numpy(dtype=np.float64)
+
+
+# ----- from src/airoq/v5/certified.py (was module airoq.v5.certified) -----
 TAU = 0.07
 MARGIN = 1e-4  # per-site numerical margin of the SDP value
 V5_EXTRA = ["kf_c", "rmax_c", "kf_j", "rmax_j", "p0", "gap_clip", "k_gain", "k_sigma2", "m_mp2", "g_count", "g_spread", "t_ub", "ub_site", "lb_site", "ub", "lb"]

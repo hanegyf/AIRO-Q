@@ -10,7 +10,7 @@ from joblib import Parallel, delayed
 sys.path[:0] = ["src", "versions/v1/airo-qs/src", "explore/v6sp"]
 sys.argv += ["x", "y"][: max(0, 3 - len(sys.argv))]
 import probe5 as P
-from airoq.v5 import certified as C
+from airoq import certified as C
 
 DEV, OUT = sys.argv[1], sys.argv[2]
 SEEDS = P.SEEDS

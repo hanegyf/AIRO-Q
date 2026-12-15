@@ -1,6 +1,6 @@
 import numpy as np
 from sklearn.ensemble import HistGradientBoostingRegressor
-from airoq.suite.direct import direct_features
+from airoq.certified import direct_features
 
 def neighbour_aggregates(v, nb) -> np.ndarray:
     # v = np.asarray(v, float); rows [sum, max, mean] of v over nb[i], or [0, 0, 0] when nb[i] is empty; return shape (len(nb), 3)

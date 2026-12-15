@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 from airoq.evalx3.leakage import audit
-from airoq.suite.direct import direct_features
+from airoq.certified import direct_features
 from airo_qs.data.dataset import load_dataset, save_dataset
 
 

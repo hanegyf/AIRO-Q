@@ -11,7 +11,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 
 sys.path.insert(0, "src")
 sys.path.insert(0, "versions/v1/airo-qs/src")
-from airoq.v5 import certified as C
+from airoq import certified as C
 
 DEV, OUT = sys.argv[1], sys.argv[2]
 SDP_COLS = {"ub_site", "ub"}

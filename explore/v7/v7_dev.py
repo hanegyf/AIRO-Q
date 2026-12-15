@@ -13,8 +13,8 @@ from joblib import Parallel, delayed
 from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor, RandomForestClassifier
 
 sys.path[:0] = ["src", "versions/v1/airo-qs/src", "explore/v7"]
-from airoq.v5 import certified as C
-from airoq.suite.direct import direct_features
+from airoq import certified as C
+from airoq.certified import direct_features
 import v7_lib as L
 
 SEEDS = [20261007, 20261008, 20261009, 20261010, 20261011]

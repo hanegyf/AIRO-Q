@@ -1,4 +1,4 @@
-# v5: S_z-sector PQG SDP lower bound (src/airoq/v5/sdp_sector.py) for a set of regions; resumable, one CSV row per region.
+# v5: S_z-sector PQG SDP lower bound (src/airoq/sdp.py) for a set of regions; resumable, one CSV row per region.
 # usage: PYTHONPATH=src python scripts/v5_sdp_sector.py --data DATA --config CFG --out OUT [--max-n 5] [--only-uncert SDPFILE] [--workers 4]
 import argparse
 import os
@@ -15,7 +15,7 @@ def solve(task):
     from airo_qs.config import load_config
     from airo_qs.data.dataset import fragment_models
     import cvxpy as cp
-    from airoq.v5.sdp_sector import sdp_lower_bound_sector
+    from airoq.sdp import sdp_lower_bound_sector
     mat_id, fi, b, s, p, cfg_path = task
     if cfg_path not in _cfg:
         _cfg[cfg_path] = load_config(cfg_path)

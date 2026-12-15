@@ -7,7 +7,7 @@ from airo_qs.simulation.exact import sector_hamiltonian
 from airoq.signals import graph_signals
 from airoq.signals import det_vector, spectral_signals
 from airoq.signals import krylov_moments
-from airoq.bits4.sdp_rdm import sdp_lower_bound
+from airoq.sdp import sdp_lower_bound
 import joblib
 import argparse
 

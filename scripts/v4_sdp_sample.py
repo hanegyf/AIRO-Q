@@ -32,7 +32,7 @@ def solve(task):
     from airo_qs.config import load_config
     from airo_qs.data.dataset import fragment_models
     import cvxpy as cp
-    from airoq.bits4 import sdp_block
+    from airoq import sdp as sdp_block
     mat_id, fi, b, s, p, cfg_path = task
     cfg = load_config(cfg_path)  # the Hamiltonians are rebuilt from the data set's own config (seed, structures)
     m = next(m for mid, f, m in fragment_models(cfg, int(b), s, p) if mid == mat_id and f == fi)

@@ -1,6 +1,6 @@
 import numpy as np
 
-from airoq.bits4.sdp_maps import g_map, pair_list, q_map, trace_map
+from airoq.sdp import g_map, pair_list, q_map, trace_map
 from bits_util import rand_model
 from v4_fock import fock_ground, rdms
 

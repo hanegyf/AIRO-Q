@@ -1,8 +1,8 @@
 import numpy as np
 
-from airoq.bits4.sdp_block import pair_blocks, sdp_lower_bound_block, spin_of, unit_blocks
-from airoq.bits4.sdp_maps import pair_list
-from airoq.bits4.sdp_rdm import sdp_lower_bound
+from airoq.sdp import pair_blocks, sdp_lower_bound_block, spin_of, unit_blocks
+from airoq.sdp import pair_list
+from airoq.sdp import sdp_lower_bound
 from bits_util import exact_all_sectors, rand_model
 
 

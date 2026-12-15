@@ -20,7 +20,7 @@ def solve(task):
     import cvxpy as cp
     from airo_qs.config import load_config
     from airo_qs.data.dataset import fragment_models
-    from airoq.v5.sdp_sector import _problem_sector
+    from airoq.sdp import _problem_sector
     mat_id, fi, b, s, p = task
     cfg = load_config(CFG)
     m = next(m for mid, f, m in fragment_models(cfg, int(b), s, p) if mid == mat_id and f == fi)

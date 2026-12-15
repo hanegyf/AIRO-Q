@@ -2,7 +2,7 @@ import numpy as np
 
 from airo_qs.simulation.exact import sector_ground_energy
 from airo_qs.simulation.mean_field import uhf_sector
-from airoq.bits.uhfmult import guess_patterns, multiplicity, scf_from_guess
+from airoq.signals import guess_patterns, multiplicity, scf_from_guess
 from bits_util import rand_model
 
 

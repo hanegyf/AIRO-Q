@@ -2,7 +2,7 @@ import numpy as np
 
 from airo_qs.simulation.exact import sector_hamiltonian
 from airo_qs.simulation.mean_field import _energy, occupied_orbitals, uhf_sector
-from airoq.bits4.spectral import det_vector, spectral_signals
+from airoq.signals import det_vector, spectral_signals
 from bits_util import rand_model
 
 

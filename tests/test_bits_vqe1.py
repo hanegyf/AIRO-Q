@@ -3,7 +3,7 @@ import numpy as np
 from airo_qs.simulation.exact import exact_ground, sector_ground_energy
 from airo_qs.simulation.mean_field import occupied_orbitals, uhf_ground
 from airo_qs.simulation.model import FragmentModel
-from airoq.bits.vqe1 import variational_gain
+from airoq.signals import variational_gain
 from bits_util import rand_model
 
 SCFG = {"uhf_guesses": 4, "uhf_max_iter": 200, "uhf_tol": 1e-8, "max_spin_imbalance": 4}

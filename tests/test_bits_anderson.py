@@ -3,7 +3,7 @@ import pytest
 
 from airo_qs.simulation.exact import exact_ground, sector_ground_energy
 from airo_qs.simulation.mean_field import uhf_ground
-from airoq.bits.anderson import anderson_lower_bound, cluster_sector_energies, skip_upper_bound
+from airoq.signals import anderson_lower_bound, cluster_sector_energies, skip_upper_bound
 from bits_util import exact_all_sectors, rand_model
 
 SCFG = {"uhf_guesses": 4, "uhf_max_iter": 200, "uhf_tol": 1e-8, "max_spin_imbalance": 4}

@@ -2,7 +2,7 @@ import numpy as np
 
 from airo_qs.simulation.exact import sector_ground_energy
 from airo_qs.simulation.mean_field import uhf_in_sector
-from airoq.bits.hva_np import SectorHVA, run_vqe
+from airoq.signals import SectorHVA, run_vqe
 from bits_util import rand_model
 
 SCFG = {"uhf_guesses": 4, "uhf_max_iter": 200, "uhf_tol": 1e-8, "max_spin_imbalance": 4}

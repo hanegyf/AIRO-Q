@@ -4,9 +4,9 @@ from airo_qs.config import load_config
 from airo_qs.data.dataset import fragment_models, load_dataset, save_dataset
 from airo_qs.simulation.mean_field import uhf_ground, occupied_orbitals
 from airo_qs.simulation.exact import sector_hamiltonian
-from airoq.bits4.laplacian import graph_signals
-from airoq.bits4.spectral import det_vector, spectral_signals
-from airoq.bits4.krylov import krylov_moments
+from airoq.signals import graph_signals
+from airoq.signals import det_vector, spectral_signals
+from airoq.signals import krylov_moments
 from airoq.bits4.sdp_rdm import sdp_lower_bound
 import joblib
 import argparse

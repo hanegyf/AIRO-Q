@@ -2,7 +2,7 @@ import numpy as np
 
 from airo_qs.simulation.exact import sector_ground_energy
 from airo_qs.simulation.mean_field import uhf_sector
-from airoq.bits.mp2 import mp2_correlation, uhf_orbitals
+from airoq.signals import mp2_correlation, uhf_orbitals
 from bits_util import rand_model
 
 

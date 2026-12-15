@@ -1,7 +1,7 @@
 import numpy as np
 import scipy.sparse as sp
 
-from airoq.bits4.krylov import krylov_moments
+from airoq.signals import krylov_moments
 
 
 def rand_sym(rng, d):

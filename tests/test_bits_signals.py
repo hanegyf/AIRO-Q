@@ -2,7 +2,7 @@ import numpy as np
 
 from airo_qs.simulation.exact import exact_ground
 from airo_qs.simulation.mean_field import uhf_ground
-from airoq.bits.signals import region_signals
+from airoq.signals import region_signals
 from bits_util import rand_model
 
 SCFG = {"uhf_guesses": 4, "uhf_max_iter": 200, "uhf_tol": 1e-8, "max_spin_imbalance": 4}

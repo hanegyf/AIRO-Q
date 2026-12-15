@@ -4,7 +4,7 @@ import pandas as pd
 from joblib import Parallel, delayed
 from airo_qs.config import load_config
 from airo_qs.data.dataset import fragment_models, load_dataset, save_dataset
-from airoq.bits.signals import region_signals
+from airoq.signals import region_signals
 
 def augment_base(task) -> list:
     cfg, base_idx, system, proto, vqe_layers = task

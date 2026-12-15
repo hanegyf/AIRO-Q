@@ -1,6 +1,6 @@
 import numpy as np
 
-from airoq.bits4.laplacian import graph_signals, laplacian, resistance_matrix
+from airoq.signals import graph_signals, laplacian, resistance_matrix
 
 
 def path_h(n, t=1.0):

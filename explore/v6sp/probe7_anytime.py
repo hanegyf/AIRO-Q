@@ -10,7 +10,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 
-sys.path[:0] = ["src", "reference/airo-qs/src"]
+sys.path[:0] = ["src", "versions/v1/airo-qs/src"]
 TAU = 0.07
 CFG = "configs/default.yaml"
 TOLS = [1e-2, 1e-3]

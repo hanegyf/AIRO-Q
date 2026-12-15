@@ -1,5 +1,5 @@
 # v7 held-out evaluation driver (spec/ACCEPTANCE_V7.md): every v7 router and comparator on HO7-new, calibrated on dev.
-# usage: PYTHONPATH=src:reference/airo-qs/src OMP_NUM_THREADS=1 python3 scripts/v7_eval.py --dev DEV.pkl --out DIR [--dry-run]
+# usage: PYTHONPATH=src:versions/v1/airo-qs/src OMP_NUM_THREADS=1 python3 scripts/v7_eval.py --dev DEV.pkl --out DIR [--dry-run]
 # --dry-run evaluates on the dev test split (fit = dev train+val rows) to check the code; it reads no held-out row.
 import argparse
 import json
@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
 
-sys.path[:0] = ["src", "reference/airo-qs/src", "scripts", "explore/v7"]
+sys.path[:0] = ["src", "versions/v1/airo-qs/src", "scripts", "explore/v7"]
 import v5_eval as E
 import v7_dev as V
 import v7_lib as L

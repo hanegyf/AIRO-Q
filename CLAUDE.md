@@ -19,7 +19,7 @@ Read in this order before the first wave: spec/GOAL.md, spec/SPAN_PROGRAM_POSTMO
 
 ## Existing code
 
-`reference/airo-qs/` is a read-only copy of the tested pipeline, the development dataset and the previous results. Reuse it by copying modules into `src/` (see REUSE_MANIFEST.md) rather than rewriting them. Implementers see only the files in their spec, so paste the signatures they call into the spec.
+`versions/v1/airo-qs/` is a read-only copy of the tested pipeline, the development dataset and the previous results. Reuse it by copying modules into `src/` (see REUSE_MANIFEST.md) rather than rewriting them. Implementers see only the files in their spec, so paste the signatures they call into the spec.
 
 ## Who does what
 

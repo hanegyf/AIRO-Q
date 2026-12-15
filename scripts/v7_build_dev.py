@@ -6,7 +6,7 @@ import sys
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path[:0] = [os.path.join(ROOT, p) for p in ("src", "reference/airo-qs/src", "scripts")]
+sys.path[:0] = [os.path.join(ROOT, p) for p in ("src", "versions/v1/airo-qs/src", "scripts")]
 import v5_eval as E
 
 

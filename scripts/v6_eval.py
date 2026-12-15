@@ -1,5 +1,5 @@
 # v6 evaluation driver (spec/ACCEPTANCE_V6.md): WIT (primary) and AND (secondary) against the six v5 ML members on T6.
-# usage: PYTHONPATH=src:reference/airo-qs/src OMP_NUM_THREADS=1 python3 scripts/v6_eval.py --ho DATA --sec SEC --out DIR
+# usage: PYTHONPATH=src:versions/v1/airo-qs/src OMP_NUM_THREADS=1 python3 scripts/v6_eval.py --ho DATA --sec SEC --out DIR
 #        --dry-run evaluates on the dev test split in place of the held-out data (code check only).
 import argparse
 import json
@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
 
-sys.path[:0] = ["src", "reference/airo-qs/src", "scripts", "explore/v6sp"]
+sys.path[:0] = ["src", "versions/v1/airo-qs/src", "scripts", "explore/v6sp"]
 import v5_eval as E
 from airoq.v5 import certified as C
 

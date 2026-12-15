@@ -15,7 +15,7 @@
       "Agent(claude)",
       "Agent(statusline-setup)",
       "Edit(.claude/**)",
-      "Edit(reference/**)",
+      "Edit(versions/v1/airo-qs/**)",
       "Read(**/*.npy)",
       "Read(**/*.npz)",
       "Read(**/*.pkl)",

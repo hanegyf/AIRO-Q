@@ -9,7 +9,7 @@ import time
 import numpy as np
 import pandas as pd
 
-sys.path[:0] = ["src", "reference/airo-qs/src"]
+sys.path[:0] = ["src", "versions/v1/airo-qs/src"]
 from airo_qs.config import load_config
 from airo_qs.data.dataset import fragment_models
 

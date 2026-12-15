@@ -10,7 +10,7 @@ from joblib import Parallel, delayed
 from sklearn.ensemble import HistGradientBoostingClassifier
 
 sys.path.insert(0, "src")
-sys.path.insert(0, "reference/airo-qs/src")
+sys.path.insert(0, "versions/v1/airo-qs/src")
 from airoq.v5 import certified as C
 
 TAU = 0.07

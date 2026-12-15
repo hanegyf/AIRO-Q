@@ -1,5 +1,5 @@
 [tool.pytest.ini_options]
-testpaths = ["tests", "versions/v2/tests"]
-pythonpath = ["src", "versions/v2/src"]
+testpaths = ["tests", "versions/v2/tests", "versions/v3/tests"]
+pythonpath = ["src", "versions/v2/src", "versions/v3/src"]
 addopts = "-q"
 markers = ["slow: slower tests (SDP, dataset-level runs)"]

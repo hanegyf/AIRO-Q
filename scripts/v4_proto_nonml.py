@@ -7,7 +7,7 @@ from airoq.spv3.formula import truth_table
 from airoq.spv3.tune import tune, decide
 from airoq.t4.acq4 import t4_signals
 d = t4_signals(load_dev4("data/v4/dataset_default_aug4_t4in.csv.gz", "data/v4/sdp_dev_full.csv"))
-EPS = sorted(load_config("configs/v3.yaml")["experiments"]["eps_grid"])
+EPS = sorted(load_config("versions/v3/configs/v3.yaml")["experiments"]["eps_grid"])
 A4 = [0.005, 0.010, 0.020, 0.030]
 va, te = (d[d["split"] == s].reset_index(drop=True) for s in ("val", "test"))
 def sig(x):

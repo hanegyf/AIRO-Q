@@ -16,7 +16,7 @@ from airoq.experiments.t4_dev import load_dev4
 from airoq.v4.mlk import forward_select, primitive_inputs
 from airoq.v4.mltree import adv_count, fit_tree, tree_bits
 
-EPS = sorted(load_config("configs/v3.yaml")["experiments"]["eps_grid"])  # the same grid as every other router (D52)
+EPS = sorted(load_config("versions/v3/configs/v3.yaml")["experiments"]["eps_grid"])  # the same grid as every other router (D52)
 TARGETS = [0.005, 0.01, 0.02, 0.03]
 EXCLUDE_T2 = {"p0", "gap_sec"}  # ED-derived probe outputs of the dropped oracle O5: not free primitive inputs (D40)
 SIG_COLS = {"sig_m": ["m_mp2", "quantum_cost"], "sig_i": ["spin_contamination", "quantum_cost"], "sig_g": ["g_spread", "quantum_cost"],

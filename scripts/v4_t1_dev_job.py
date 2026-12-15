@@ -10,11 +10,11 @@ import yaml
 from airo_qs.config import load_config
 from airoq.experiments.t1_dev import run_seed
 
-v3 = yaml.safe_load(open("configs/v3_candidates.yaml"))["candidates"]
+v3 = yaml.safe_load(open("versions/v3/configs/v3_candidates.yaml"))["candidates"]
 v4 = yaml.safe_load(open("configs/v4_candidates.yaml"))["candidates"]
 cands = {k: c for k, c in v3.items() if c["class"] == "sp" and not c.get("order")}
 cands.update(v4)
-cfg = load_config("configs/v3.yaml")
+cfg = load_config("versions/v3/configs/v3.yaml")
 dev = pd.read_csv("data/v4/dataset_default_aug4.csv.gz")
 os.makedirs("results/v4/t1_dev", exist_ok=True)
 for s in map(int, sys.argv[1:]):

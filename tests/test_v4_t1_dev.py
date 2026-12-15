@@ -5,11 +5,11 @@ from airo_qs.config import load_config
 from airoq.experiments.t1_dev import run_seed
 from v4_small import small_dev
 
-CANDS = yaml.safe_load(open("configs/v3_candidates.yaml"))["candidates"]
+CANDS = yaml.safe_load(open("versions/v3/configs/v3_candidates.yaml"))["candidates"]
 
 
 def test_run_seed_routers_and_costs():
-    cfg = load_config("configs/v3.yaml")
+    cfg = load_config("versions/v3/configs/v3.yaml")
     cands = {k: CANDS[k] for k in ("F0", "F11")}
     res = run_seed(small_dev(80), cfg, cands, 20261007)
     assert res["targets"] == [0.005, 0.01, 0.02, 0.03] and res["seed"] == 20261007

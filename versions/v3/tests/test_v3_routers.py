@@ -17,7 +17,7 @@ def setup():
     cfg, df = tiny_aug()
     tr, va, te = (df[df.split == s].reset_index(drop=True) for s in ("train", "val", "test"))
     prep = prepare3(tr, va, te, cfg, 3)
-    allc = yaml.safe_load(open("configs/v3_candidates.yaml"))["candidates"]
+    allc = yaml.safe_load(open("versions/v3/configs/v3_candidates.yaml"))["candidates"]
     cands = {k: allc[k] for k in PICK}
     tts = {k: truth_table(c["tree"], c["names"]) for k, c in cands.items()}
     order = stream_order(len(material_groups(prep["test"]["mat_id"])), 3)

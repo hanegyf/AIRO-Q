@@ -54,7 +54,7 @@ def main():
     parser.add_argument("--outdir", default="results/v4/o2_dev")
     args = parser.parse_args()
 
-    cands = {k: yaml.safe_load(open("configs/v3_candidates.yaml"))["candidates"][k] for k in O2_CANDS}
+    cands = {k: yaml.safe_load(open("versions/v3/configs/v3_candidates.yaml"))["candidates"][k] for k in O2_CANDS}
     dev = pd.read_csv(args.data)
 
     os.makedirs(args.outdir, exist_ok=True)

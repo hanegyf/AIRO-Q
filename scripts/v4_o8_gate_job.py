@@ -15,8 +15,8 @@ from airoq.v4.soft import soft_matrix
 
 SEED = 20261007
 CANDS = ["F0", "F1", "F3", "F3a", "F4", "F6k2", "F7", "F14"]
-cfg = load_config("configs/v3.yaml")
-allc = yaml.safe_load(open("configs/v3_candidates.yaml"))["candidates"]
+cfg = load_config("versions/v3/configs/v3.yaml")
+allc = yaml.safe_load(open("versions/v3/configs/v3_candidates.yaml"))["candidates"]
 dev = add_v4(pd.read_csv("data/v4/dataset_default_aug4.csv.gz"))
 tr, va, te = (dev[dev["split"] == s].reset_index(drop=True) for s in ("train", "val", "test"))
 prep = prepare3(tr, va, te, cfg, SEED, 4)

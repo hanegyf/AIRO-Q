@@ -93,7 +93,7 @@ def main():
     parser.add_argument("--jobs", type=int, default=1)
     args = parser.parse_args()
 
-    cfg = load_config("configs/v3.yaml")
+    cfg = load_config("versions/v3/configs/v3.yaml")
     dev = load_dev4(args.data, args.sdp)
     all_c = yaml.safe_load(open(args.cands))["candidates"]
     cands = {k: all_c[k] for k in ("T4a", "T4b", "T4c")}

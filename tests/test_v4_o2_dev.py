@@ -4,7 +4,7 @@ import yaml
 from airoq.experiments.o2_dev import O2_CANDS, part_signals, run_o2_seed
 from v4_small import small_dev
 
-CANDS = yaml.safe_load(open("configs/v3_candidates.yaml"))["candidates"]
+CANDS = yaml.safe_load(open("versions/v3/configs/v3_candidates.yaml"))["candidates"]
 
 
 def test_candidate_list():

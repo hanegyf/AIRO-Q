@@ -10,12 +10,12 @@ from airoq.t5.objective import coupled_curve
 from airo_qs.evaluation.protocol import interp_cost_at_error
 from v4_small import small_dev
 
-CANDS = yaml.safe_load(open("configs/v3_candidates.yaml"))["candidates"]
+CANDS = yaml.safe_load(open("versions/v3/configs/v3_candidates.yaml"))["candidates"]
 
 
 def test_t1_returns_decisions_consistent_with_costs():
     dev = small_dev(80)
-    res = run_seed(dev, load_config("configs/v3.yaml"), {"F11": CANDS["F11"]}, 20261007, return_z=True)
+    res = run_seed(dev, load_config("versions/v3/configs/v3.yaml"), {"F11": CANDS["F11"]}, 20261007, return_z=True)
     n_test = int((dev["split"] == "test").sum())
     te = dev[dev["split"] == "test"].reset_index(drop=True)
     assert set(res["Z"]) == set(res["costs"])
@@ -24,7 +24,7 @@ def test_t1_returns_decisions_consistent_with_costs():
         assert Z.dtype == bool and Z.shape[1] == n_test
         c = cost_at_targets(*curve(Z, te["E_c"].to_numpy(float), te["n_sites"].to_numpy(float), te["quantum_cost"].to_numpy(float)), res["targets"])
         assert np.allclose(c, res["costs"][name])
-    assert "Z" not in run_seed(dev, load_config("configs/v3.yaml"), {"F11": CANDS["F11"]}, 20261007)
+    assert "Z" not in run_seed(dev, load_config("versions/v3/configs/v3.yaml"), {"F11": CANDS["F11"]}, 20261007)
 
 
 def test_t5_returns_decisions_and_test_pairs():

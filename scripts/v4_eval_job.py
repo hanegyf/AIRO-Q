@@ -95,7 +95,7 @@ def run(a, paths):
     f = f"{out}/core_{a.seed}.pkl"
     if not os.path.exists(f):
         dev = core_frame(paths)
-        res4 = run_seed4(dev, load_config("configs/v3.yaml"), {k: CANDS[k] for k in RUN_CANDS}, a.seed, a.jobs, return_z=True)
+        res4 = run_seed4(dev, load_config("versions/v3/configs/v3.yaml"), {k: CANDS[k] for k in RUN_CANDS}, a.seed, a.jobs, return_z=True)
         te = test_frame(dev)
         part = core_results(res4, te, a.seed)
         part["Z_t2"] = {n: res4["Z"][n] for n in T2_CANDS + ["CA5H+4"]}

@@ -7,7 +7,7 @@ from airoq.experiments.run_v3 import AREAS, build_cells, files_sha, load_cands, 
 from airoq.spv3.formula import truth_table
 from v3_fixture import tiny_aug
 
-FIT = json.load(open("configs/v3_hw_fit.json"))
+FIT = json.load(open("versions/v3/configs/v3_hw_fit.json"))
 
 
 def frames():
@@ -28,14 +28,14 @@ def test_build_cells_covers_every_area():
 
 
 def test_load_cands():
-    cands, tts = load_cands("configs/v3_candidates.yaml", only=["F0", "H15"])
+    cands, tts = load_cands("versions/v3/configs/v3_candidates.yaml", only=["F0", "H15"])
     assert list(cands) == ["F0", "H15", "CA-MAT", "CA-ACQ"] and np.array_equal(tts["F0"], truth_table(cands["F0"]["tree"], cands["F0"]["names"]))
-    assert len(load_cands("configs/v3_candidates.yaml")[0]) == 30
+    assert len(load_cands("versions/v3/configs/v3_candidates.yaml")[0]) == 30
 
 
 def test_run_all_writes_one_file_per_cell_and_seed(tmp_path):
     cfg, dev, test = frames()
-    cands, tts = load_cands("configs/v3_candidates.yaml", only=["F0", "F13"])
+    cands, tts = load_cands("versions/v3/configs/v3_candidates.yaml", only=["F0", "F13"])
     meta = {"commit": "abc", "data_sha": "123"}
     paths = run_all(["S1", "X"], [3], dev, test, None, cfg, FIT, cands, tts, tmp_path, n_jobs=2, keep=["CA5H+", "F0", "F13", "Oracle"], meta=meta)
     assert sorted(p.name for p in paths) == ["S1__core__3.npz", "X__price0.005__3.npz", "X__price0.02__3.npz", "X__price0.05__3.npz"]
@@ -54,7 +54,7 @@ def test_a_formula_that_differs_from_its_span_program_is_refused(tmp_path, monke
     import airoq.experiments.run_v3 as m
     monkeypatch.setattr(m, "mismatches", lambda tree, names: 1)
     with pytest.raises(ValueError):
-        m.load_cands("configs/v3_candidates.yaml", only=["F0"])
+        m.load_cands("versions/v3/configs/v3_candidates.yaml", only=["F0"])
 
 
 

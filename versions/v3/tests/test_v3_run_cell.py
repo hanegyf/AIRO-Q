@@ -15,7 +15,7 @@ PICK = ("F0", "H15", "F13")
 
 def setup():
     cfg, df = tiny_aug()
-    allc = yaml.safe_load(open("configs/v3_candidates.yaml"))["candidates"]
+    allc = yaml.safe_load(open("versions/v3/configs/v3_candidates.yaml"))["candidates"]
     cands = {k: allc[k] for k in PICK}
     tts = {k: truth_table(c["tree"], c["names"]) for k, c in cands.items()}
     return cfg, df, df[df.split == "test"].reset_index(drop=True), cands, tts

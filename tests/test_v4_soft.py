@@ -3,7 +3,7 @@ import yaml
 
 from airoq.v4.soft import ecdf_apply, o1_scores, soft_matrix
 
-CANDS = yaml.safe_load(open("configs/v3_candidates.yaml"))["candidates"]
+CANDS = yaml.safe_load(open("versions/v3/configs/v3_candidates.yaml"))["candidates"]
 
 
 def test_ecdf_apply():

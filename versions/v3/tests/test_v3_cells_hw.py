@@ -8,7 +8,7 @@ from airoq.hw.hw_model import attach_hw_columns
 from airoq.hw.noise_model import identity_coefficient_from_row, quantum_region_error
 from v3_fixture import tiny_aug
 
-FIT = json.load(open("configs/v3_hw_fit.json"))
+FIT = json.load(open("versions/v3/configs/v3_hw_fit.json"))
 
 
 def frames():

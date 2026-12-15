@@ -85,8 +85,8 @@ def main():
         raise RuntimeError("working tree is not clean; commit or stash changes before running")
 
     ap = argparse.ArgumentParser()
-    for name, kw in [("--config", {"default": "configs/v3.yaml"}), ("--cands", {"default": "configs/v3_candidates.yaml"}),
-                     ("--hw-fit", {"default": "configs/v3_hw_fit.json"}), ("--dev", {"required": True}), ("--test", {}),
+    for name, kw in [("--config", {"default": "versions/v3/configs/v3.yaml"}), ("--cands", {"default": "versions/v3/configs/v3_candidates.yaml"}),
+                     ("--hw-fit", {"default": "versions/v3/configs/v3_hw_fit.json"}), ("--dev", {"required": True}), ("--test", {}),
                      ("--test-large", {}), ("--out", {"required": True}), ("--areas", {"nargs": "+", "default": list(AREAS)}),
                      ("--seeds", {"nargs": "+", "type": int, "default": list(range(20261007, 20261012))}),
                      ("--jobs", {"type": int, "default": 1}), ("--keep", {}), ("--only", {"nargs": "+"})]:

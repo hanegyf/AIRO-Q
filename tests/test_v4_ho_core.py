@@ -20,7 +20,7 @@ def dev_sdp(n_bases):
 
 def test_core_results_match_runner():
     d = dev_sdp(60)
-    res = run_seed4(d, load_config("configs/v3.yaml"), {"T4b": CANDS["T4b"]}, 20261007, return_z=True)
+    res = run_seed4(d, load_config("versions/v3/configs/v3.yaml"), {"T4b": CANDS["T4b"]}, 20261007, return_z=True)
     te = frame_of(d)
     assert len(te) == res["Z"]["T4b"].shape[1] and "ub7" in te and "gap_clip" in te
     out = core_results(res, te, 20261007)

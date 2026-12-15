@@ -49,7 +49,7 @@ def run_seed(dev, cfg, cands, seed, n_jobs=1, return_z=False) -> dict:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", required=True)
-    parser.add_argument("--config", default="configs/v3.yaml")
+    parser.add_argument("--config", default="versions/v3/configs/v3.yaml")
     parser.add_argument("--cands", required=True)
     parser.add_argument("--seeds", nargs="+", type=int, default=[20261007, 20261008, 20261009, 20261010, 20261011])
     parser.add_argument("--out", required=True)
@@ -58,7 +58,7 @@ def main():
 
     cfg = load_config(args.config)
     dev = pd.read_csv(args.data)
-    all_c = yaml.safe_load(open("configs/v3_candidates.yaml"))["candidates"]
+    all_c = yaml.safe_load(open("versions/v3/configs/v3_candidates.yaml"))["candidates"]
     cands = {k: all_c[k] for k in args.cands.split(",")}
 
     res = [run_seed(dev, cfg, cands, s, args.jobs) for s in args.seeds]

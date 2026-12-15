@@ -14,8 +14,8 @@ try:
                     "needs 2.1.217) may work, but update before a long run.")
 except Exception:
     pass
-if not os.path.exists(os.path.join(os.environ.get("CLAUDE_PROJECT_DIR", "."), "spec", "ACCEPTANCE.md")):
-    warn.append("spec/ACCEPTANCE.md does not exist yet: this is the planning wave. Read spec/GOAL.md and write ACCEPTANCE.md, then stop for approval.")
+if not os.path.exists(os.path.join(os.environ.get("CLAUDE_PROJECT_DIR", "."), "versions", "v2", "spec", "ACCEPTANCE.md")):
+    warn.append("versions/v2/spec/ACCEPTANCE.md does not exist yet: this is the planning wave. Read versions/v2/spec/GOAL.md and write ACCEPTANCE.md, then stop for approval.")
 if warn:
     print("Workspace check:\n- " + "\n- ".join(warn))
 sys.exit(0)

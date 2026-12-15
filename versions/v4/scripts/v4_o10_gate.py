@@ -1,6 +1,6 @@
 # O10 gate (ACCEPTANCE_V4 section 11): ML* depends on k > W(f) primitive inputs, k = inputs with nonzero permutation importance on validation.
 # k is measured on the base HGB model of CA5H+ (direct features), which every CA5H+-family ML* contains, so it is a lower bound on ML*'s inputs.
-# usage: PYTHONPATH=src python scripts/v4_o10_gate.py [seeds...]
+# usage: PYTHONPATH=src:versions/v2/src:versions/v3/src:versions/v4/src python versions/v4/scripts/v4_o10_gate.py [seeds...]
 import json
 import sys
 

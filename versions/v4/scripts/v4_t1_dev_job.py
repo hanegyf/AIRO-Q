@@ -1,5 +1,5 @@
 # T1 development run (W2 gates O1, O2-at-lambda-0 proxy; T3 development price). One JSON file per ML seed (D32); existing files are skipped.
-# usage: PYTHONPATH=src python scripts/v4_t1_dev_job.py <seed> [<seed> ...]
+# usage: PYTHONPATH=src:versions/v2/src:versions/v3/src:versions/v4/src python versions/v4/scripts/v4_t1_dev_job.py <seed> [<seed> ...]
 import json
 import os
 import sys
@@ -11,7 +11,7 @@ from airo_qs.config import load_config
 from airoq.experiments.t1_dev import run_seed
 
 v3 = yaml.safe_load(open("versions/v3/configs/v3_candidates.yaml"))["candidates"]
-v4 = yaml.safe_load(open("configs/v4_candidates.yaml"))["candidates"]
+v4 = yaml.safe_load(open("versions/v4/configs/v4_candidates.yaml"))["candidates"]
 cands = {k: c for k, c in v3.items() if c["class"] == "sp" and not c.get("order")}
 cands.update(v4)
 cfg = load_config("versions/v3/configs/v3.yaml")

@@ -1,6 +1,6 @@
 # O7 viability job (D31, D32, D33): PQG SDP lower bound on a 1,000-region stratified validation sample of Dev-core.
-# usage: PYTHONPATH=src python scripts/v4_sdp_sample.py --max-workers 16 --max-big 4 --reserve-gb 8 [--scope sample|all]
-#        held-out (D58): --scope all --config configs/v4_ho_core.yaml --data data/processed/dataset_v4_ho_core_aug.csv.gz --out data/v4/sdp_ho_core.csv
+# usage: PYTHONPATH=src:versions/v2/src:versions/v3/src:versions/v4/src python versions/v4/scripts/v4_sdp_sample.py --max-workers 16 --max-big 4 --reserve-gb 8 [--scope sample|all]
+#        held-out (D58): --scope all --config versions/v4/configs/v4_ho_core.yaml --data data/processed/dataset_v4_ho_core_aug.csv.gz --out data/v4/sdp_ho_core.csv
 # --scope all: every Dev-core region into data/v4/sdp_dev_full.csv; rows already in the sample file are copied, not recomputed.
 # Resumable: one row is appended to data/v4/sdp_sample_dev.csv per finished region; regions already in the file are skipped.
 # Memory-aware admission: a region starts only when MemAvailable covers its measured peak (by size) plus a reserve,

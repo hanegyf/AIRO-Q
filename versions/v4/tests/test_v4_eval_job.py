@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-spec = importlib.util.spec_from_file_location("eval_job", "scripts/v4_eval_job.py")
+spec = importlib.util.spec_from_file_location("eval_job", "versions/v4/scripts/v4_eval_job.py")
 ej = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ej)
 

@@ -1,6 +1,6 @@
 # T2 development data (ACCEPTANCE_V4 sections 7, 8): ML-k forward-selection path (k = 1 to 12) and ML-tree-b (b = 1 to 6),
 # test costs at A4 and query counts. The span-program side comes from results/v4/o2_dev. One JSON file per ML seed (D32).
-# usage: PYTHONPATH=src python scripts/v4_t2_dev_job.py <seed> [data.csv.gz] [outdir] [heldout.csv.gz] [sdp.csv] [heldout_sdp.csv]
+# usage: PYTHONPATH=src:versions/v2/src:versions/v3/src:versions/v4/src python versions/v4/scripts/v4_t2_dev_job.py <seed> [data.csv.gz] [outdir] [heldout.csv.gz] [sdp.csv] [heldout_sdp.csv]
 # Also saves the test decisions of every member to <outdir>/seed_<seed>_z.npz (held-out bootstrap, D51).
 import json
 import os

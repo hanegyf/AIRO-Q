@@ -1,5 +1,5 @@
 # W1 viability gates on Dev-core with the v4 signals (ACCEPTANCE_V4 section 9). Each gate group is written to its own JSON file as soon as it is computed.
-# usage: PYTHONPATH=src python scripts/v4_gates_w1.py
+# usage: PYTHONPATH=src:versions/v2/src:versions/v3/src:versions/v4/src python versions/v4/scripts/v4_gates_w1.py
 import json
 import os
 

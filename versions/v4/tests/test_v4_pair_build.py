@@ -6,7 +6,7 @@ from airo_qs.simulation.exact import exact_ground
 from airoq.t5.pair_build import build_pairs, solve_pair
 from airoq.t5.pairs import fragment_pairs
 
-CFG = load_config("configs/v4_c4dev.yaml")
+CFG = load_config("versions/v4/configs/v4_c4dev.yaml")
 
 
 def test_solve_pair_fields():

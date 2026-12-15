@@ -1,5 +1,5 @@
 # T5 development run on Dev-C4. One JSON file per ML seed (D32); existing files are skipped.
-# usage: PYTHONPATH=src python scripts/v4_t5_dev_job.py <seed> [<seed> ...]
+# usage: PYTHONPATH=src:versions/v2/src:versions/v3/src:versions/v4/src python versions/v4/scripts/v4_t5_dev_job.py <seed> [<seed> ...]
 import json
 import os
 import sys

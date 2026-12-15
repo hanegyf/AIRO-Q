@@ -89,7 +89,7 @@ def main():
     parser.add_argument("--sdp", default="data/v4/sdp_dev_full.csv")
     parser.add_argument("--seeds", nargs="+", type=int, default=[20261007, 20261008, 20261009, 20261010, 20261011])
     parser.add_argument("--outdir", default="results/v4/t4_dev")
-    parser.add_argument("--cands", default="configs/v4_candidates.yaml")
+    parser.add_argument("--cands", default="versions/v4/configs/v4_candidates.yaml")
     parser.add_argument("--jobs", type=int, default=1)
     args = parser.parse_args()
 

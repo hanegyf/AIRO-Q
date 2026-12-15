@@ -4,7 +4,7 @@ from airo_qs.config import load_config
 from airo_qs.data.dataset import fragment_models
 from airoq.t5.pairs import adjacent_pairs, fragment_pairs, material_fragments
 
-CFG = load_config("configs/v4_c4dev.yaml")
+CFG = load_config("versions/v4/configs/v4_c4dev.yaml")
 BASES = [(0, "Ni-Al", "A1"), (1, "Fe-Cr", "A2"), (2, "Ti-Al", "A3")]
 
 

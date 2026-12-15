@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # v4 session guard: commits a checkpoint of all resumable outputs every CK_EVERY seconds, and if the battery
 # falls below LOW percent it checkpoints, stops every job (O7, O2, T2, Qwen workers), checkpoints again and exits.
-# usage: bash scripts/v4_guard.sh [LOW=20] [CK_EVERY=1800]
-cd "$(dirname "$0")/.." || exit 1
+# usage: bash versions/v4/scripts/v4_guard.sh [LOW=20] [CK_EVERY=1800]
+cd "$(dirname "$0")/../../.." || exit 1
 LOW=${1:-20}
 CK_EVERY=${2:-1800}
 BAT=$(ls -d /sys/class/power_supply/BAT* | head -1)
-JOBS=("scripts/v4_sdp_sample.py" "airoq.experiments.o2_dev" "scripts/v4_t2_dev_job.py" "scripts/qwen-worker.sh" "^timeout 3000 claude -p" "^claude -p <objective>")
+JOBS=("versions/v4/scripts/v4_sdp_sample.py" "airoq.experiments.o2_dev" "versions/v4/scripts/v4_t2_dev_job.py" "scripts/qwen-worker.sh" "^timeout 3000 claude -p" "^claude -p <objective>")
 PATHS=(data/v4/sdp_sample_dev.csv data/v4/sdp_dev_full.csv data/v4/sdp_sample_dev.log data/v4/sdp_dev_full.log results/v4)
 
 fix_tail() {
@@ -35,10 +35,10 @@ status_md() {
     echo
     echo "## Resume (each job skips finished units: O7 per region, O2 and T2 per seed)"
     echo '```'
-    echo 'export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1 PYTHONPATH=src'
-    echo 'nice -n 15 .venv/bin/python scripts/v4_sdp_sample.py --max-workers 18 --max-big 18 --reserve-gb 16 --scope all 2>&1 | grep --line-buffered -v Warn >> data/v4/sdp_dev_full.log'
+    echo 'export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1 PYTHONPATH=src:versions/v2/src:versions/v3/src:versions/v4/src'
+    echo 'nice -n 15 .venv/bin/python versions/v4/scripts/v4_sdp_sample.py --max-workers 18 --max-big 18 --reserve-gb 16 --scope all 2>&1 | grep --line-buffered -v Warn >> data/v4/sdp_dev_full.log'
     echo 'nice -n 15 .venv/bin/python -m airoq.experiments.o2_dev --data data/v4/dataset_default_aug4.csv.gz --outdir results/v4/o2_dev 2>&1 | grep --line-buffered -v Warn >> results/v4/o2_dev.log'
-    echo 'for s in 20261007 20261008 20261009 20261010 20261011; do OMP_NUM_THREADS=2 nice -n 10 .venv/bin/python scripts/v4_t2_dev_job.py $s >> results/v4/t2_dev_$s.log 2>&1 & done'
+    echo 'for s in 20261007 20261008 20261009 20261010 20261011; do OMP_NUM_THREADS=2 nice -n 10 .venv/bin/python versions/v4/scripts/v4_t2_dev_job.py $s >> results/v4/t2_dev_$s.log 2>&1 & done'
     echo '# Qwen tasks stopped mid-run: rerun scripts/qwen-worker.sh with the same QWEN_ATTEMPT (see STATE.md)'
     echo '```'
   } > results/v4/CHECKPOINT.md

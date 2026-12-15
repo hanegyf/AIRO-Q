@@ -7,7 +7,7 @@ from airoq.t4.acq4 import t4_signals
 from airoq.t4.charges import tier_charges
 from v4_small import small_dev
 
-CANDS = yaml.safe_load(open("configs/v4_candidates.yaml"))["candidates"]
+CANDS = yaml.safe_load(open("versions/v4/configs/v4_candidates.yaml"))["candidates"]
 
 
 def dev_sdp(n_bases):

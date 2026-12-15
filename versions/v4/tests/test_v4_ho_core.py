@@ -8,7 +8,7 @@ from airoq.v4.ho_core import A2, A4, core_results
 from airoq.v4.ho_core import test_frame as frame_of
 from v4_small import small_dev
 
-CANDS = yaml.safe_load(open("configs/v4_candidates.yaml"))["candidates"]
+CANDS = yaml.safe_load(open("versions/v4/configs/v4_candidates.yaml"))["candidates"]
 
 
 def dev_sdp(n_bases):

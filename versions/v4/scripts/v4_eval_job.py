@@ -1,9 +1,9 @@
 # v4 evaluation driver (D51, D52): the same code runs on development data (champions, development expectation) and, after the freeze, on held-out data.
-# run:    PYTHONPATH=src python scripts/v4_eval_job.py run --tag dev --seed 20261007
-#         PYTHONPATH=src python scripts/v4_eval_job.py run --tag ho --seed 20261007 --ho-core HO --ho-sdp HOSDP --ho-c4 HOC --ho-pairs HOP
-# report: PYTHONPATH=src python scripts/v4_eval_job.py report --tag dev|ho [--t2 DIR] [--n-boot 10000]
+# run:    PYTHONPATH=src:versions/v2/src:versions/v3/src:versions/v4/src python versions/v4/scripts/v4_eval_job.py run --tag dev --seed 20261007
+#         PYTHONPATH=src:versions/v2/src:versions/v3/src:versions/v4/src python versions/v4/scripts/v4_eval_job.py run --tag ho --seed 20261007 --ho-core HO --ho-sdp HOSDP --ho-c4 HOC --ho-pairs HOP
+# report: PYTHONPATH=src:versions/v2/src:versions/v3/src:versions/v4/src python versions/v4/scripts/v4_eval_job.py report --tag dev|ho [--t2 DIR] [--n-boot 10000]
 # Held-out mode: models are fitted and tuned on the Dev train and val rows only; every held-out row is a test row (section 2).
-# One pickle per seed and part (resumable). The T2 member decisions come from scripts/v4_t2_dev_job.py (<t2dir>/seed_<s>_z.npz).
+# One pickle per seed and part (resumable). The T2 member decisions come from versions/v4/scripts/v4_t2_dev_job.py (<t2dir>/seed_<s>_z.npz).
 import argparse
 import glob
 import json
@@ -28,7 +28,7 @@ from airoq.v4.ho_core import A4, core_results, test_frame
 from airoq.v4.ml4 import V4_FEATS
 from airoq.v4.verdict4 import tables4
 
-CANDS = yaml.safe_load(open("configs/v4_candidates.yaml"))["candidates"]
+CANDS = yaml.safe_load(open("versions/v4/configs/v4_candidates.yaml"))["candidates"]
 RUN_CANDS = ["V1", "V2", "V3", "V4", "T4a", "T4b", "T4c", "F14", "B0", "B1", "B2", "B6", "B7"]
 T1_CANDS = ["B0", "B1", "B2", "B6", "B7"]  # no ML score bit; bound signals from O6 and O7, which passed (D54)
 T3_CANDS = ["V1", "V2", "V3", "V4", "F14", "B0", "B1", "B2", "B6", "B7"]  # exhaustively checkable: <= 6 bits, no ML score bit

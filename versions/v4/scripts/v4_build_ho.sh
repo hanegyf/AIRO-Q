@@ -12,10 +12,10 @@ JOBS=${2:-8}
 step() { echo "$(date '+%F %T') $*"; }
 if [ "$1" = core ]; then
   C=versions/v4/configs/v4_ho_core.yaml
-  RAW=data/processed/dataset_v4_ho_core.csv.gz
-  AUG=data/processed/dataset_v4_ho_core_aug.csv.gz
-  AUG4=data/v4/dataset_v4_ho_core_aug4.csv.gz
-  SDP=data/v4/sdp_ho_core.csv
+  RAW=data/heldout/v4/dataset_v4_ho_core.csv.gz
+  AUG=data/heldout/v4/dataset_v4_ho_core_aug.csv.gz
+  AUG4=data/heldout/v4/dataset_v4_ho_core_aug4.csv.gz
+  SDP=data/heldout/v4/sdp_ho_core.csv
   [ -f $RAW ] || { step "build $C"; $PY scripts/build_dataset.py --config $C --jobs $JOBS; }
   [ -f $AUG ] || { step "v3 augmentation"; $PY -m airoq.augment --config $C --data $RAW --out $AUG --jobs $JOBS --layers 1 2 3; }
   [ -f $AUG4 ] || { step "v4 augmentation"; $PY scripts/v4_augment_job.py --config $C --data $AUG --out $AUG4 --jobs $JOBS; }
@@ -24,9 +24,9 @@ if [ "$1" = core ]; then
   step "J5 done"
 elif [ "$1" = c4 ]; then
   C=versions/v4/configs/v4_ho_c4.yaml
-  RAW=data/processed/dataset_v4_ho_c4_raw.csv.gz
-  OUT=data/processed/dataset_v4_ho_c4.csv.gz
-  PAIRS=data/v4/pairs_v4_ho_c4.csv.gz
+  RAW=data/heldout/v4/dataset_v4_ho_c4_raw.csv.gz
+  OUT=data/heldout/v4/dataset_v4_ho_c4.csv.gz
+  PAIRS=data/heldout/v4/pairs_v4_ho_c4.csv.gz
   if [ ! -f $OUT ]; then
     [ -f $RAW ] || { step "build $C"; $PY scripts/build_dataset.py --config $C --jobs $JOBS; mv $OUT $RAW; }
     step "v3 augmentation, no VQE"

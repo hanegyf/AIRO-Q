@@ -8,11 +8,11 @@ set -e
 export PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1
 JOBS=${2:-4}
 C=configs/v7_ho_$1.yaml
-RAW=data/processed/dataset_v7_ho_$1.csv.gz
-AUG=data/v7/ho_$1_aug.csv.gz
-AUG4=data/v7/ho_$1_aug4.csv.gz
-SEC=data/v7/sec_ho_$1.csv
-mkdir -p data/v7
+RAW=data/heldout/v7/dataset_v7_ho_$1.csv.gz
+AUG=data/heldout/v7/ho_$1_aug.csv.gz
+AUG4=data/heldout/v7/ho_$1_aug4.csv.gz
+SEC=data/heldout/v7/sec_ho_$1.csv
+mkdir -p data/heldout/v7
 step() { echo "$(date '+%F %T') $*"; }
 [ -f $RAW ] || { step "build $C"; python3 -W ignore scripts/build_dataset.py --config $C --jobs $JOBS; }
 [ -f $AUG ] || { step "v3 augmentation, no VQE"; python3 -W ignore -c "

@@ -5,10 +5,10 @@ cd "$(dirname "$0")/../../.." || exit 1
 export PYTHONPATH=src:versions/v2/src:versions/v3/src:versions/v4/src OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1
 PY=.venv/bin/python
 SEEDS="20261007 20261008 20261009 20261010 20261011"
-HO_CORE=data/v4/dataset_v4_ho_core_aug4.csv.gz
-HO_SDP=data/v4/sdp_ho_core.csv
-HO_C4=data/processed/dataset_v4_ho_c4.csv.gz
-HO_PAIRS=data/v4/pairs_v4_ho_c4.csv.gz
+HO_CORE=data/heldout/v4/dataset_v4_ho_core_aug4.csv.gz
+HO_SDP=data/heldout/v4/sdp_ho_core.csv
+HO_C4=data/heldout/v4/dataset_v4_ho_c4.csv.gz
+HO_PAIRS=data/heldout/v4/pairs_v4_ho_c4.csv.gz
 DEV_CORE=data/v4/dataset_default_aug4_t4in.csv.gz
 DEV_SDP=data/v4/sdp_dev_full.csv
 T2DIR=results/v4/t2_ho

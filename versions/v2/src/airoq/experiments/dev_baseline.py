@@ -56,7 +56,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--seeds", type=int, default=5)
     parser.add_argument("--jobs", type=int, default=20)
-    parser.add_argument("--out", type=str, default="results/dev_baseline.json")
+    parser.add_argument("--out", type=str, default="results/v2/dev_baseline.json")
     args = parser.parse_args()
 
     cfg = load_config()

@@ -115,7 +115,7 @@ class Store:
     def __init__(self, root=".", models_path=None, ho7_dir=None):
         self.root = os.path.abspath(root)
         self.models_path = models_path or os.path.join(self.root, "prototype", "models", "models.joblib")
-        self.ho7_dir = ho7_dir or os.environ.get("AIROQ_HO7_DIR") or os.path.join(self.root, "data", "v7")
+        self.ho7_dir = ho7_dir or os.environ.get("AIROQ_HO7_DIR") or os.path.join(self.root, "data", "heldout", "v7")
         self._dev = None
         self._entries = {}  # id -> {"label", "kind", "load"}; insertion order is the listing order
         self._data = {}  # id -> computed dataset, filled lazily

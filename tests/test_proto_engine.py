@@ -11,7 +11,7 @@ import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-HO7 = os.environ.get("AIROQ_HO7_DIR", os.path.join(ROOT, "data", "v7"))
+HO7 = os.environ.get("AIROQ_HO7_DIR", os.path.join(ROOT, "data", "heldout", "v7"))
 HAVE_HO7 = os.path.exists(os.path.join(HO7, "ho_new_aug4.csv.gz")) and os.path.exists(os.path.join(HO7, "sec_ho_new.csv"))
 
 

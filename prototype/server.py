@@ -143,7 +143,7 @@ def main():
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--root", default=REPO_ROOT, help="repository root (default: the parent of prototype/)")
-    ap.add_argument("--ho7-dir", default=None, help="directory with the HO7-new files (default: data/v7/ or AIROQ_HO7_DIR)")
+    ap.add_argument("--ho7-dir", default=None, help="directory with the HO7-new files (default: data/heldout/v7/ or AIROQ_HO7_DIR)")
     args = ap.parse_args()
     if REPO_ROOT not in sys.path:
         sys.path.insert(0, REPO_ROOT)  # so that "python3 prototype/server.py" finds the prototype package

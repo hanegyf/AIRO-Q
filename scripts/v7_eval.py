@@ -15,7 +15,7 @@ import v5_eval as E
 import v7_dev as V
 import v7_lib as L
 
-HO = ("data/v7/ho_new_aug4.csv.gz", "data/v7/sec_ho_new.csv")
+HO = ("data/heldout/v7/ho_new_aug4.csv.gz", "data/heldout/v7/sec_ho_new.csv")
 
 
 def load_ho7(core, sec):

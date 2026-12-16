@@ -20,7 +20,7 @@ A miss is a critical region that a router skips. "Route to quantum" means that t
    pip install -r prototype/requirements.txt
    ```
 
-3. Copy the HO7-new held-out files to `data/v7/`. You can also put them in another directory. Then set the environment variable `AIROQ_HO7_DIR` to that directory, or start the server with `--ho7-dir DIRECTORY`.
+3. Copy the HO7-new held-out files to `data/heldout/v7/`. You can also put them in another directory. Then set the environment variable `AIROQ_HO7_DIR` to that directory, or start the server with `--ho7-dir DIRECTORY`.
    If the HO7-new files are not there, the app shows only the other datasets.
 
 ## First run: fit the models

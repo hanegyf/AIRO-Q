@@ -47,20 +47,22 @@ python3 prototype/engine.py --build   # fit the models once (a few minutes)
 python3 prototype/server.py           # then open http://127.0.0.1:8000
 ```
 
-The held-out files are not in git. Copy them to `data/v7/`, or pass `--ho7-dir DIRECTORY`. See [`prototype/README.md`](prototype/README.md) for options, the CSV upload format and every view.
+The held-out files are not in git. Copy them to `data/heldout/v7/`, or pass `--ho7-dir DIRECTORY`. See [`prototype/README.md`](prototype/README.md) for options, the CSV upload format and every view.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `src/airoq/` | Routing pipeline by version: bits, span programs, evaluation, hardware cost |
+| `src/airoq/`, `src/airo_qs/` | v7 routing pipeline: signals, SDP bounds, certificate, dataset augmentation |
 | `prototype/` | Local web app (engine, server, static front end) |
-| `explore/v7/`, `scripts/` | v7 experiments and evaluation jobs (`scripts/v7_eval.py`, `scripts/v7_build_ho.sh`) |
-| `spec/` | Pre-registered goals and acceptance criteria |
-| `docs/` | Reports for each version |
-| `results/` | Evaluation outputs |
+| `scripts/` | v7 experiments and evaluation jobs (`scripts/v7_dev.py`, `scripts/v7_eval.py`, `scripts/v7_build_ho.sh`) |
+| `spec/` | v7 pre-registered acceptance criteria |
+| `docs/` | v7 report |
+| `data/` | Development data; held-out sets in `data/heldout/` (read-only) |
+| `results/` | Evaluation outputs, one folder per version |
 | `tests/` | Test suite (`pytest`) |
-| `reference/` | Read-only copy of the earlier pipeline |
+| `versions/` | Code, tests, specs and reports of v1 to v6 (see `versions/README.md`) |
+| `archive/` | Dropped experiments (see `archive/README.md`) |
 
 ## Tests
 
